@@ -1,0 +1,339 @@
+Script iniciado en 2026-12-02 17:11:44-05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="110" LINES="33"]
+]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab2_mesh\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab2_mesh\]666;vte.shell.precmd!\[?2004h]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab2_mesh[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab2_mesh[00m$ [7msource ~/zephyrproject/env.sh[27msource ~/zephyrproject/env.sh
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab2_mesh\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab2_mesh\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab2_mesh[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab2_mesh[00m$ [7mwest espressif monitor -p[27m[7m [27m[7m/dev/ttyACM0[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab2_mesh[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab2_mesh[00m$ west espressif monitor -p /dev/ttyACM0[K1
+[?2004l]133;C\]666;vte.shell.preexec!\[0;33m--- idf_monitor on /dev/ttyACM1 115200 ---[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---[0m
+[00:00:00.044,000] [0m<inf> ieee8ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x48 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200a55e
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12274
+load:0x40812290,len:0x352c
+SHA-256 comparison failed:
+Calculated: ebb40ae0c91c09a38d726563c791fa822c824faf16a13bbe0c8ee54a37badd22
+Expected: 0000000020a80000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  2 2026 17:07:31
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12274h ( 74356)
+I (boot): DRAM	: lma=0001229ch vma=40812290h size=0352ch ( 13612)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0d7e4h ( 55268)
+I (boot): IROM	: lma=00030000h vma=42000000h size=5b7e0h (374752)
+I (boot): libc heap size 324 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.042,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.055,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.055,000] [0m<inf> fs_nvs: alloc wra: 3, ce8[0m
+[1;32muart:~$ [m[8D[J[00:00:00.055,000] [0m<inf> fs_nvs: data wra: 3, 828[0m
+[1;32muart:~$ [m[8D[J[00:00:00.417,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.918,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.918,000] [0m<inf> lab2_mesh: Thread mesh node ready. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot factoryreset
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0xc (SW_CPU),boot:0x48 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200a55e
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12274
+load:0x40812290,len:0x352c
+SHA-256 comparison failed:
+Calculated: ebb40ae0c91c09a38d726563c791fa822c824faf16a13bbe0c8ee54a37badd22
+Expected: 0000000020a80000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  2 2026 17:07:31
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12274h ( 74356)
+I (boot): DRAM	: lma=0001229ch vma=40812290h size=0352ch ( 13612)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0d7e4h ( 55268)
+I (boot): IROM	: lma=00030000h vma=42000000h size=5b7e0h (374752)
+I (boot): libc heap size 324 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.044,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.056,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.056,000] [0m<inf> fs_nvs: alloc wra: 3, c20[0m
+[1;32muart:~$ [m[8D[J[00:00:00.056,000] [0m<inf> fs_nvs: data wra: 3, 8a4[0m
+[1;32muart:~$ [m[8D[J[00:00:00.063,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.563,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.564,000] [0m<inf> lab2_mesh: Thread mesh node ready. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot state
+disabled
+Done
+[1;32muart:~$ [mot extaddr
+82cf0afbbe91fbc9
+Done
+[1;32muart:~$ [mot eui64
+1051dbfffe1bf834
+Done
+[1;32muart:~$ [m# Tarea B
+[1;31m#: command not found
+[m[1;32muart:~$ [mot txpower 0
+Done
+[1;32muart:~$ [mot dataset set active0e0800000000000100004a0300000f35060004001fffe00208c
+6a4ee85306ae7150708fd0c5cc0af9c3d80051055b15938ca20e89cc7fd05140fa07a06030f4f70656e5468726561642d3666326101026f2a04106f7a6e0bea21576ad941754d0bd61f800c0302a0f70
+003000019
+Error 7: InvalidArgs
+[1;32muart:~$ [mot dataset set active <pega aqu el hex de A>[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J[1D[J0e0800000000000100004a0300000f35060004001fffe00208c6a4ee85306ae7150708fd0c5cc0af9c3d80051055b15938ca20e89cc7fd05140fa07a06030f4f70656e5468726561642d3666326101026f2a04106f7a6e0bea21576ad941754d0bd61f800c0302a0f70003000019
+Done
+[1;32muart:~$ [mot ifconfig up
+Done
+[1;32muart:~$ [mot thread start
+Done
+[1;32muart:~$ [m[8D[J[00:08:16.591,000] [0m<inf> lab2_mesh: Thread role: detached[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:08:18.119,000] [0m<inf> lab2_mesh: Thread role: child[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot state
+child
+Done
+[1;32muart:~$ [m[8D[J[00:09:08.900,000] [0m<inf> lab2_mesh: Thread role: router[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m# Tarea C
+[1;31m#: command not found
+[m[1;32muart:~$ [mot ipaddr
+fd0c:5cc0:af9c:3d80:0:ff:fe00:f000
+fd0c:5cc0:af9c:3d80:8221:cad1:4184:95d1
+fe80:0:0:0:80cf:afb:be91:fbc9
+Done
+[1;32muart:~$ [mot ipaddr mleid
+fd0c:5cc0:af9c:3d80:8221:cad1:4184:95d1
+Done
+[1;32muart:~$ [mot ipaddr rloc
+fd0c:5cc0:af9c:3d80:0:ff:fe00:f000
+Done
+[1;32muart:~$ [mot rloc16
+f000
+Done
+[1;32muart:~$ [mot extaddr
+82cf0afbbe91fbc9
+Done
+[1;32muart:~$ [mot ipmaddr
+ff33:40:fd0c:5cc0:af9c:3d80:0:1
+ff32:40:fd0c:5cc0:af9c:3d80:0:1
+ff02:0:0:0:0:0:0:2
+ff03:0:0:0:0:0:0:2
+ff02:0:0:0:0:0:0:1
+ff03:0:0:0:0:0:0:1
+ff03:0:0:0:0:0:0:fc
+Done
+[1;32muart:~$ [mot counters mac reset
+Done
+[1;32muart:~$ [mot counters mac
+TxTotal: 6
+    TxUnicast: 0
+    TxBroadcast: 6
+    TxAckRequested: 0
+    TxAcked: 0
+    TxNoAckRequested: 6
+    TxData: 6
+    TxDataPoll: 0
+    TxBeacon: 0
+    TxBeaconRequest: 0
+    TxOther: 0
+    TxRetry: 0
+    TxErrCca: 0
+    TxErrBusyChannel: 0
+    TxErrAbort: 0
+    TxDirectMaxRetryExpiry: 0
+    TxIndirectMaxRetryExpiry: 0
+RxTotal: 8
+    RxUnicast: 0
+    RxBroadcast: 8
+    RxData: 8
+    RxDataPoll: 0
+    RxBeacon: 0
+    RxBeaconRequest: 0
+    RxOther: 0
+    RxAddressFiltered: 0
+    RxDestAddrFiltered: 0
+    RxDuplicated: 0
+    RxErrNoFrame: 0
+    RxErrNoUnknownNeighbor: 0
+    RxErrInvalidSrcAddr: 0
+    RxErrSec: 0
+    RxErrFcs: 0
+    RxErrOther: 0
+Done
+[1;32muart:~$ [mot counters mac reset
+Done
+[1;32muart:~$ [mot counters mac
+TxTotal: 44
+    TxUnicast: 40
+    TxBroadcast: 4
+    TxAckRequested: 40
+    TxAcked: 40
+    TxNoAckRequested: 4
+    TxData: 44
+    TxDataPoll: 0
+    TxBeacon: 0
+    TxBeaconRequest: 0
+    TxOther: 0
+    TxRetry: 0
+    TxErrCca: 0
+    TxErrBusyChannel: 0
+    TxErrAbort: 0
+    TxDirectMaxRetryExpiry: 0
+    TxIndirectMaxRetryExpiry: 0
+RxTotal: 47
+    RxUnicast: 40
+    RxBroadcast: 7
+    RxData: 47
+    RxDataPoll: 0
+    RxBeacon: 0
+    RxBeaconRequest: 0
+    RxOther: 0
+    RxAddressFiltered: 0
+    RxDestAddrFiltered: 0
+    RxDuplicated: 0
+    RxErrNoFrame: 0
+    RxErrNoUnknownNeighbor: 0
+    RxErrInvalidSrcAddr: 0
+    RxErrSec: 0
+    RxErrFcs: 0
+    RxErrOther: 0
+Done
+[1;32muart:~$ [m[1;31mdevice reports readiness to read but returned no data (device disconnected or multiple access on port?)[0m
+[0;33mWaiting for the device to reconnect[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m[0m
+:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x48 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200a55e
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12274
+load:0x40812290,len:0x352c
+SHA-256 comparison failed:
+Calculated: ebb40ae0c91c09a38d726563c791fa822c824faf16a13bbe0c8ee54a37badd22
+Expected: 0000000020a80000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  2 2026 17:07:31
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12274h ( 74356)
+I (boot): DRAM	: lma=0001229ch vma=40812290h size=0352ch ( 13612)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0d7e4h ( 55268)
+I (boot): IROM	: lma=00030000h vma=42000000h size=5b7e0h (374752)
+I (boot): libc heap size 324 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.042,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.063,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.063,000] [0m<inf> fs_nvs: alloc wra: 4, f90[0m
+[1;32muart:~$ [m[8D[J[00:00:00.063,000] [0m<inf> fs_nvs: data wra: 4, b4[0m
+[1;32muart:~$ [m[8D[J[00:00:00.258,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.758,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.759,000] [0m<inf> lab2_mesh: Thread mesh node ready. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mwest espressif monitor -p /dev/ttyACM1
+[1;31mwest: command not found
+[m[1;32muart:~$ [mot txpower 0
+Done
+[1;32muart:~$ [mot ifconfig up
+Done
+[1;32muart:~$ [mot thread start
+Done
+[1;32muart:~$ [m[8D[J[00:00:35.158,000] [0m<inf> lab2_mesh: Thread role: detached[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:48.860,000] [0m<inf> lab2_mesh: Thread role: child[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot state
+child
+Done
+[1;32muart:~$ [mot ipmaddr
+ff33:40:fd0c:5cc0:af9c:3d80:0:1
+ff32:40:fd0c:5cc0:af9c:3d80:0:1
+ff02:0:0:0:0:0:0:2
+ff03:0:0:0:0:0:0:2
+ff02:0:0:0:0:0:0:1
+ff03:0:0:0:0:0:0:1
+ff03:0:0:0:0:0:0:fc
+Done
+[1;32muart:~$ [m[8D[J[00:01:10.000,000] [0m<inf> lab2_mesh: Thread role: router[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot ipmaddr
+ff33:40:fd0c:5cc0:af9c:3d80:0:1
+ff32:40:fd0c:5cc0:af9c:3d80:0:1
+ff02:0:0:0:0:0:0:2
+ff03:0:0:0:0:0:0:2
+ff02:0:0:0:0:0:0:1
+ff03:0:0:0:0:0:0:1
+ff03:0:0:0:0:0:0:fc
+Done
+[1;32muart:~$ [m[1;31mdevice reports readiness to read but returned no data (device disconnected or multiple access on port?)[0m
+[0;33mWaiting for the device to reconnect[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m[0m
+ld:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x48 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200a55e
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12274
+load:0x40812290,len:0x352c
+SHA-256 comparison failed:
+Calculated: ebb40ae0c91c09a38d726563c791fa822c824faf16a13bbe0c8ee54a37badd22
+Expected: 0000000020a80000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  2 2026 17:07:31
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12274h ( 74356)
+I (boot): DRAM	: lma=0001229ch vma=40812290h size=0352ch ( 13612)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0d7e4h ( 55268)
+I (boot): IROM	: lma=00030000h vma=42000000h size=5b7e0h (374752)
+I (boot): libc heap size 324 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.044,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.064,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.064,000] [0m<inf> fs_nvs: alloc wra: 4, f38[0m
+[1;32muart:~$ [m[8D[J[00:00:00.064,000] [0m<inf> fs_nvs: data wra: 4, 1ec[0m
+[1;32muart:~$ [m[8D[J[00:00:00.321,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.822,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.822,000] [0m<inf> lab2_mesh: Thread mesh node ready. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot txpower 0
+Done[1;32muart:~$ [mot ifconfig up
+Done
+[1;32muart:~$ [mot thread start
+Done
+[1;32muart:~$ [m[8D[J[00:00:14.330,000] [0m<inf> lab2_mesh: Thread role: detached[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:28.264,000] [0m<inf> lab2_mesh: Thread role: child[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:43.630,000] [0m<inf> lab2_mesh: Thread role: router[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[1;31mdevice reports readiness to read but returned no data (device disconnected or multiple access on port?)[0m
+[0;33mWaiting for the device to reconnect[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m[0;33m.[0m

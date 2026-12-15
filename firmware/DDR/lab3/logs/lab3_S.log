@@ -1,0 +1,262 @@
+Script iniciado en 2026-12-03 10:49:34-05:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="110" LINES="33"]
+]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap\]666;vte.shell.precmd!\[?2004h]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap[00m$ [7msource ~/zephyrproject/env.sh[27msource ~/zephyrproject/env.sh
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap[00m$ [7mcd ~/4201327-iot_systems_[27m[7md[27m[7mesign/firmware/lab3_coap/build_usb[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap[00m$ cd ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mwest espressif [27m[7mm[27m[7monitor -p /dev/ttyACM1[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ west espressif monitor -p /dev/ttyACM1
+[?2004l]133;C\]666;vte.shell.preexec!\[0;33m--- idf_monitor on /dev/ttyACM1 115200 ---[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---[0m
+p 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x1c (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200d3a6
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x127e8
+load:0x40812800,len:0x3984
+SHA-256 comparison failed:
+Calculated: 949298de2e99d52daa54c8166641ee45dc34df7ca0b15e3cb90b9d05268a7b50
+Expected: 00000000509e0000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  3 2026 09:28:20
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=127e8h ( 75752)
+I (boot): DRAM	: lma=00012810h vma=40812800h size=03984h ( 14724)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0e374h ( 58228)
+I (boot): IROM	: lma=00030000h vma=42000000h size=642b0h (410288)
+I (boot): libc heap size 313 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.074,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.085,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.085,000] [0m<inf> fs_nvs: alloc wra: 0, c28[0m
+[1;32muart:~$ [m[8D[J[00:00:00.085,000] [0m<inf> fs_nvs: data wra: 0, a1c[0m
+[1;32muart:~$ [m[8D[J[00:00:00.244,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.744,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.745,000] [0m<inf> lab3_coap: SoilSense node ready: CoAP /env/temp and /act/valve on UDP 5683. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot factoryreset
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0xc (SW_CPU),boot:0x1c (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200d3a6
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x127e8
+load:0x40812800,len:0x3984
+SHA-256 comparison failed:
+Calculated: 949298de2e99d52daa54c8166641ee45dc34df7ca0b15e3cb90b9d05268a7b50
+Expected: 00000000509e0000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  3 2026 09:28:20
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=127e8h ( 75752)
+I (boot): DRAM	: lma=00012810h vma=40812800h size=03984h ( 14724)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0e374h ( 58228)
+I (boot): IROM	: lma=00030000h vma=42000000h size=642b0h (410288)
+I (boot): libc heap size 313 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.075,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.084,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.084,000] [0m<inf> fs_nvs: alloc wra: 0, b60[0m
+[1;32muart:~$ [m[8D[J[00:00:00.084,000] [0m<inf> fs_nvs: data wra: 0, a98[0m
+[1;32muart:~$ [m[8D[J[00:00:00.092,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.592,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.594,000] [0m<inf> lab3_coap: SoilSense node ready: CoAP /env/temp and /act/valve on UDP 5683. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot dataset set active 0e0800000000000100004a0300001535060004001fffe00208929412a5616aeca80708fd24cc30f5a17be405105d1364e854c8cd74928fe7c875634f03030f4f70656e5468726561642d383136630102816c04109b0590467d2d05d6cfb6f2da40f2b80e0c0302a0f7
+0003000019
+Done
+[1;32muart:~$ [mot ifconfig up
+Done
+[1;32muart:~$ [mot thread start
+Done
+[1;32muart:~$ [m[8D[J[00:01:55.841,000] [0m<inf> lab3_coap: Thread role: detached[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:01:57.344,000] [0m<inf> lab3_coap: Thread role: child[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot state
+child
+Done
+[1;32muart:~$ [m[8D[J[00:02:43.834,000] [0m<inf> lab3_coap: Thread role: router[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot ipaddr mleid
+fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10
+Done
+[1;32muart:~$ [m[8D[J[00:05:36.460,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 23.82 C, CoAP 17 B (CBOR a16174f94df5), request 15 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m<inf> env_temp: GET /env/temp from : 2.05, 24.xx C, CoAP  B (CBOR ), req
+uest  B
+[1;31m<inf>: command not found
+[m[1;32muart:~$ [m[8D[J[00:10:51.024,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 23.70 C, CoAP 17 B (CBOR a16174f94ded), request 15 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:11:37.008,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN -> 2.04, CoAP 13 B, request 18 B[0m[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:11:52.650,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): CLOSED -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:15:22.226,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.30 C, CoAP 17 B (CBOR a16174f94e53), request 15 B[0m
+[1;32muart:~$ [m[8D[J[00:15:22.795,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.21 C, CoAP 17 B (CBOR a16174f94e4d), request 15 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:15:23.364,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.21 C, CoAP 17 B (CBOR a16174f94e4d), request 15 B[0m
+[1;32muart:~$ [m[8D[J[00:15:23.933,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.11 C, CoAP 17 B (CBOR a16174f94e47), request 15 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:15:24.502,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.11 C, CoAP 17 B (CBOR a16174f94e47), request 15 B[0m
+[1;32muart:~$ [m[8D[J[00:15:25.071,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.02 C, CoAP 17 B (CBOR a16174f94e41), request 15 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:15:25.640,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.03 C, CoAP 17 B (CBOR a16174f94e42), request 15 B[0m
+[1;32muart:~$ [m[8D[J[00:15:26.209,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.03 C, CoAP 17 B (CBOR a16174f94e42), request 15 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:15:26.778,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 24.86 C, CoAP 17 B (CBOR a16174f94e37), request 15 B[0m
+[1;32muart:~$ [m[8D[J[00:15:27.346,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 24.86 C, CoAP 17 B (CBOR a16174f94e37), request 15 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:18:17.535,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: 2.05, 25.39 C, CoAP 17 B (CBOR a16174f94e59), request 15 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:18:45.428,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (observe): 2.05, 23.47 C, CoAP 19 B (CBOR a16174f94dde), request 16 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:18:54.725,000] [0m<inf> env_temp: notify (threshold, NON): T=24.04 C, delta=0.58 C, 9s since last, CoAP 19 B [threshold 1, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:19:00.732,000] [0m<inf> env_temp: notify (threshold, NON): T=24.56 C, delta=0.52 C, 6s since last, CoAP 19 B [threshold 2, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:19:05.738,000] [0m<inf> env_temp: notify (threshold, NON): T=25.16 C, delta=0.60 C, 5s since last, CoAP 19 B [threshold 3, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:19:28.762,000] [0m<inf> env_temp: notify (threshold, NON): T=24.66 C, delta=0.50 C, 23s since last, CoAP 19 B [threshold 4, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:19:33.768,000] [0m<inf> env_temp: notify (threshold, NON): T=24.02 C, delta=0.64 C, 5s since last, CoAP 19 B [threshold 5, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:19:43.779,000] [0m<inf> env_temp: notify (threshold, NON): T=23.52 C, delta=0.50 C, 10s since last, CoAP 19 B [threshold 6, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:19:54.791,000] [0m<inf> env_temp: notify (threshold, NON): T=24.03 C, delta=0.52 C, 11s since last, CoAP 19 B [threshold 7, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:20:00.798,000] [0m<inf> env_temp: notify (threshold, NON): T=24.66 C, delta=0.63 C, 6s since last, CoAP 19 B [threshold 8, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:20:06.805,000] [0m<inf> env_temp: notify (threshold, NON): T=25.20 C, delta=0.53 C, 6s since last, CoAP 19 B [threshold 9, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:20:27.827,000] [0m<inf> env_temp: notify (threshold, NON): T=24.65 C, delta=0.55 C, 21s since last, CoAP 19 B [threshold 10, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:20:33.834,000] [0m<inf> env_temp: notify (threshold, NON): T=24.05 C, delta=0.60 C, 6s since last, CoAP 19 B [threshold 11, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:20:42.844,000] [0m<inf> env_temp: notify (threshold, NON): T=23.46 C, delta=0.59 C, 9s since last, CoAP 19 B [threshold 12, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:20:54.857,000] [0m<inf> env_temp: notify (threshold, NON): T=23.98 C, delta=0.52 C, 12s since last, CoAP 19 B [threshold 13, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:21:00.864,000] [0m<inf> env_temp: notify (threshold, NON): T=24.57 C, delta=0.59 C, 6s since last, CoAP 19 B [threshold 14, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:21:05.870,000] [0m<inf> env_temp: notify (threshold, NON): T=25.15 C, delta=0.57 C, 5s since last, CoAP 19 B [threshold 15, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:21:29.895,000] [0m<inf> env_temp: notify (threshold, NON): T=24.55 C, delta=0.59 C, 24s since last, CoAP 19 B [threshold 16, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:21:34.901,000] [0m<inf> env_temp: notify (threshold, NON): T=24.02 C, delta=0.53 C, 5s since last, CoAP 19 B [threshold 17, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:21:41.909,000] [0m<inf> env_temp: notify (threshold, NON): T=23.51 C, delta=0.51 C, 7s since last, CoAP 19 B [threshold 18, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:21:54.923,000] [0m<inf> env_temp: notify (threshold, NON): T=24.09 C, delta=0.58 C, 13s since last, CoAP 19 B [threshold 19, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:22:00.930,000] [0m<inf> env_temp: notify (threshold, NON): T=24.66 C, delta=0.57 C, 6s since last, CoAP 19 B [threshold 20, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:22:06.937,000] [0m<inf> env_temp: notify (threshold, NON): T=25.17 C, delta=0.52 C, 6s since last, CoAP 19 B [threshold 21, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:22:27.959,000] [0m<inf> env_temp: notify (threshold, NON): T=24.63 C, delta=0.55 C, 21s since last, CoAP 19 B [threshold 22, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:22:33.966,000] [0m<inf> env_temp: notify (threshold, NON): T=24.01 C, delta=0.62 C, 6s since last, CoAP 19 B [threshold 23, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:22:42.976,000] [0m<inf> env_temp: notify (threshold, NON): T=23.44 C, delta=0.57 C, 9s since last, CoAP 19 B [threshold 24, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:22:54.989,000] [0m<inf> env_temp: notify (threshold, NON): T=24.03 C, delta=0.59 C, 12s since last, CoAP 19 B [threshold 25, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:23:00.996,000] [0m<inf> env_temp: notify (threshold, NON): T=24.58 C, delta=0.54 C, 6s since last, CoAP 19 B [threshold 26, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:23:06.002,000] [0m<inf> env_temp: notify (threshold, NON): T=25.10 C, delta=0.52 C, 5s since last, CoAP 19 B [threshold 27, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:23:30.027,000] [0m<inf> env_temp: notify (threshold, NON): T=24.52 C, delta=0.58 C, 24s since last, CoAP 19 B [threshold 28, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:23:35.033,000] [0m<inf> env_temp: notify (threshold, NON): T=24.01 C, delta=0.51 C, 5s since last, CoAP 19 B [threshold 29, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:23:44.043,000] [0m<inf> env_temp: notify (threshold, NON): T=23.50 C, delta=0.52 C, 9s since last, CoAP 19 B [threshold 30, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:23:55.055,000] [0m<inf> env_temp: notify (threshold, NON): T=24.09 C, delta=0.59 C, 11s since last, CoAP 19 B [threshold 31, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:24:02.063,000] [0m<inf> env_temp: notify (threshold, NON): T=24.65 C, delta=0.57 C, 7s since last, CoAP 19 B [threshold 32, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:24:06.068,000] [0m<inf> env_temp: notify (threshold, NON): T=25.18 C, delta=0.52 C, 4s since last, CoAP 19 B [threshold 33, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:24:13.852,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (cancel): 2.05, 25.47 C, CoAP 17 B (CBOR a16174f94e5e), request 17 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:26:20.938,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:26:33.391,000] [0m<inf> valve: GET /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: OPEN -> 2.05, CoAP 13 B, request 16 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:27:05.303,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN, no change -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:27:14.638,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN, no change -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:27:34.466,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): CLOSED -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:28:51.703,000] [1;33m<wrn> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: payload not {"v": 0|1} or "0"/"1" -> 4.00[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot thread stop
+Done
+[1;32muart:~$ [m[8D[J[00:29:35.301,000] [0m<inf> lab3_coap: Thread role: disabled[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot thread start
+Done
+[1;32muart:~$ [m[8D[J[00:33:36.134,000] [0m<inf> lab3_coap: Thread role: detached[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:33:48.922,000] [0m<inf> lab3_coap: Thread role: child[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:33:58.422,000] [0m<inf> lab3_coap: Thread role: router[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m# Tarea E
+[1;31m#: command not found
+[m[1;32muart:~$ [mot mode -
+Done
+[1;32muart:~$ [mot pollperiod 1000[26D[J[00:34:57.248,000] [0m<inf> lab3_coap: Thread role: detached[0m
+[1;32muart:~$ [mot pollperiod 1000[26D[J[1;32muart:~$ [mot pollperiod 1000[26D[J[00:34:58.305,000] [0m<inf> lab3_coap: Thread role: child[0m
+[1;32muart:~$ [mot pollperiod 1000[26D[J[1;32muart:~$ [mot pollperiod 1000
+Done
+[1;32muart:~$ [mot state
+child
+Done
+[1;32muart:~$ [mot ipmaddr
+ff33:40:fd24:cc30:f5a1:7be4:0:1
+ff32:40:fd24:cc30:f5a1:7be4:0:1
+ff02:0:0:0:0:0:0:1
+ff03:0:0:0:0:0:0:1
+ff03:0:0:0:0:0:0:fc
+Done
+[1;32muart:~$ [mot pollperiod 5000
+Done
+[1;32muart:~$ [mot pollperiod 15000
+Done
+[1;32muart:~$ [mot pollperiod 5000
+Done
+[1;32muart:~$ [m[8D[J[00:39:07.046,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:39:22.050,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): CLOSED -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[00:39:22.167,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): CLOSED, no change -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:39:32.163,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:39:47.167,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): CLOSED -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[00:39:47.284,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): CLOSED, no change -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:39:57.281,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[00:39:57.398,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN, no change -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot mode rdn
+Done
+[1;32muart:~$ [mot pollperiod 0[23D[J[00:41:39.487,000] [0m<inf> lab3_coap: Thread role: detached[0m
+[1;32muart:~$ [mot pollperiod 0[23D[J[00:41:40.515,000] [0m<inf> lab3_coap: Thread role: child[0m
+[1;32muart:~$ [mot pollperiod 0[23D[J[1;32muart:~$ [mot pollperiod 0
+Done
+[1;32muart:~$ [mot state
+child
+Done
+[1;32muart:~$ [m[8D[J[00:43:12.133,000] [0m<inf> lab3_coap: Thread role: router[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:43:43.366,000] [0m<inf> env_temp: GET /env/temp from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (observe): 2.05, 23.44 C, CoAP 19 B (CBOR a16174f94ddc), request 16 B[0m
+[1;32muart:~$ [m[8D[J[00:43:43.372,000] [0m<inf> valve: GET /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5: OPEN -> 2.05, CoAP 13 B, request 16 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:43:55.257,000] [0m<inf> env_temp: notify (threshold, NON): T=24.02 C, delta=0.59 C, 11s since last, CoAP 19 B [threshold 34, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:00.263,000] [0m<inf> env_temp: notify (threshold, NON): T=24.60 C, delta=0.58 C, 5s since last, CoAP 19 B [threshold 35, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:07.271,000] [0m<inf> env_temp: notify (threshold, NON): T=25.22 C, delta=0.62 C, 7s since last, CoAP 19 B [threshold 36, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:23.303,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN, no change -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:27.292,000] [0m<inf> env_temp: notify (threshold, NON): T=24.71 C, delta=0.51 C, 20s since last, CoAP 19 B [threshold 37, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[00:44:27.435,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN, no change -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:31.846,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN, no change -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:33.299,000] [0m<inf> env_temp: notify (threshold, NON): T=24.13 C, delta=0.58 C, 6s since last, CoAP 19 B [threshold 38, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:40.307,000] [0m<inf> env_temp: notify (threshold, NON): T=23.53 C, delta=0.60 C, 7s since last, CoAP 19 B [threshold 39, heartbeat 0][0m[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:49.770,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): CLOSED -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:44:56.324,000] [0m<inf> env_temp: notify (threshold, NON): T=24.20 C, delta=0.66 C, 16s since last, CoAP 19 B [threshold 40, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:45:02.331,000] [0m<inf> env_temp: notify (threshold, NON): T=24.79 C, delta=0.60 C, 6s since last, CoAP 19 B [threshold 41, heartbeat 0][0m[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:45:10.340,000] [0m<inf> env_temp: notify (threshold, NON): T=25.36 C, delta=0.57 C, 8s since last, CoAP 19 B [threshold 42, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:45:27.358,000] [0m<inf> env_temp: notify (threshold, NON): T=24.68 C, delta=0.69 C, 17s since last, CoAP 19 B [threshold 43, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:45:34.366,000] [0m<inf> env_temp: notify (threshold, NON): T=24.07 C, delta=0.60 C, 7s since last, CoAP 19 B [threshold 44, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:45:41.374,000] [0m<inf> env_temp: notify (threshold, NON): T=23.57 C, delta=0.51 C, 7s since last, CoAP 19 B [threshold 45, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:45:56.390,000] [0m<inf> env_temp: notify (threshold, NON): T=24.07 C, delta=0.50 C, 15s since last, CoAP 19 B [threshold 46, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:46:00.395,000] [0m<inf> env_temp: notify (threshold, NON): T=24.57 C, delta=0.50 C, 4s since last, CoAP 19 B [threshold 47, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:46:06.402,000] [0m<inf> env_temp: notify (threshold, NON): T=25.19 C, delta=0.62 C, 6s since last, CoAP 19 B [threshold 48, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:46:29.426,000] [0m<inf> env_temp: notify (threshold, NON): T=24.63 C, delta=0.56 C, 23s since last, CoAP 19 B [threshold 49, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:46:33.431,000] [0m<inf> env_temp: notify (threshold, NON): T=24.09 C, delta=0.54 C, 4s since last, CoAP 19 B [threshold 50, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:46:40.439,000] [0m<inf> env_temp: notify (threshold, NON): T=23.52 C, delta=0.57 C, 7s since last, CoAP 19 B [threshold 51, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:46:56.456,000] [0m<inf> env_temp: notify (threshold, NON): T=24.19 C, delta=0.67 C, 16s since last, CoAP 19 B [threshold 52, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:47:02.463,000] [0m<inf> env_temp: notify (threshold, NON): T=24.79 C, delta=0.61 C, 6s since last, CoAP 19 B [threshold 53, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:47:10.472,000] [0m<inf> env_temp: notify (threshold, NON): T=25.46 C, delta=0.66 C, 8s since last, CoAP 19 B [threshold 54, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:47:26.489,000] [0m<inf> env_temp: notify (threshold, NON): T=24.84 C, delta=0.61 C, 16s since last, CoAP 19 B [threshold 55, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:47:32.496,000] [0m<inf> env_temp: notify (threshold, NON): T=24.26 C, delta=0.58 C, 6s since last, CoAP 19 B [threshold 56, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:47:38.503,000] [0m<inf> env_temp: notify (threshold, NON): T=23.69 C, delta=0.58 C, 6s since last, CoAP 19 B [threshold 57, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:47:57.523,000] [0m<inf> env_temp: notify (threshold, NON): T=24.20 C, delta=0.51 C, 19s since last, CoAP 19 B [threshold 58, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:48:01.528,000] [0m<inf> env_temp: notify (threshold, NON): T=24.75 C, delta=0.55 C, 4s since last, CoAP 19 B [threshold 59, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:48:07.417,000] [0m<inf> valve: PUT /act/valve from fd24:cc30:f5a1:7be4:748b:729a:a0c0:23c5 (CON): OPEN -> 2.04, CoAP 13 B, request 18 B[0m
+[1;32muart:~$ [m[8D[J[00:48:07.535,000] [0m<inf> env_temp: notify (threshold, NON): T=25.25 C, delta=0.50 C, 6s since last, CoAP 19 B [threshold 60, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:48:27.556,000] [0m<inf> env_temp: notify (threshold, NON): T=24.74 C, delta=0.51 C, 20s since last, CoAP 19 B [threshold 61, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:48:32.562,000] [0m<inf> env_temp: notify (threshold, NON): T=24.17 C, delta=0.57 C, 5s since last, CoAP 19 B [threshold 62, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:48:40.571,000] [0m<inf> env_temp: notify (threshold, NON): T=23.53 C, delta=0.64 C, 8s since last, CoAP 19 B [threshold 63, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:48:55.587,000] [0m<inf> env_temp: notify (threshold, NON): T=24.06 C, delta=0.53 C, 15s since last, CoAP 19 B [threshold 64, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:49:01.594,000] [0m<inf> env_temp: notify (threshold, NON): T=24.62 C, delta=0.55 C, 6s since last, CoAP 19 B [threshold 65, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:49:05.599,000] [0m<inf> env_temp: notify (threshold, NON): T=25.15 C, delta=0.53 C, 4s since last, CoAP 19 B [threshold 66, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:49:29.624,000] [0m<inf> env_temp: notify (threshold, NON): T=24.59 C, delta=0.56 C, 24s since last, CoAP 19 B [threshold 67, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot thread stop
+Done
+[1;32muart:~$ [mot ifconfig down[24D[J[00:49:30.964,000] [0m<inf> lab3_coap: Thread role: disabled[0m
+[1;32muart:~$ [mot ifconfig down[24D[J[1;32muart:~$ [mot ifconfig down
+Done
+[1;32muart:~$ [m[8D[J[00:49:33.628,000] [1;33m<wrn> env_temp: Notification failed (-1)[0m
+[1;32muart:~$ [m[8D[J[00:49:33.628,000] [0m<inf> env_temp: notify (threshold, NON): T=24.08 C, delta=0.51 C, 4s since last, CoAP 19 B [threshold 68, heartbeat 0][0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[0m
+[0m]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mot thread stop[27m
+[7mot ifconfig down[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ ot thread stop
+ot ifconfig down
+[?2004l]133;C\]666;vte.shell.preexec!\ot: no se encontró la orden
+]133;C\]666;vte.shell.preexec!\ot: no se encontró la orden
+]666;vte.shell.postexec=127\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mexit[27mexit
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+
+Script terminado en 2026-12-03 11:41:04-05:00 [CÓDIGO_SALIDA_ORDEN="127"]

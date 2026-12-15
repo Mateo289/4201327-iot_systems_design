@@ -1,0 +1,446 @@
+Script iniciado en 2026-12-03 10:48:56-05:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="110" LINES="33"]
+]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap\]666;vte.shell.precmd!\[?2004h]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap[00m$ [7msource ~/zephyrproject/env.sh[27msource ~/zephyrproject/env.sh
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap[00m$ [7mcd ~/4201327-iot_systems_[27m[7md[27m[7mesign/firmware/lab3_coap/build_usb[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap[00m$ cd ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mwest espressif [27m[7mm[27m[7monitor -p /dev/ttyACM0[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ west espressif monitor -p /dev/ttyACM0
+[?2004l]133;C\]666;vte.shell.preexec!\[0;33m--- idf_monitor on /dev/ttyACM0 115200 ---[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---[0m
+:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200d3a6
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x127e8
+load:0x40812800,len:0x3984
+SHA-256 comparison failed:
+Calculated: 949298de2e99d52daa54c8166641ee45dc34df7ca0b15e3cb90b9d05268a7b50
+Expected: 00000000509e0000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  3 2026 09:28:20
+I (soc_init): chip revision: v0.0
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=127e8h ( 75752)
+I (boot): DRAM	: lma=00012810h vma=40812800h size=03984h ( 14724)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0e374h ( 58228)
+I (boot): IROM	: lma=00030000h vma=42000000h size=642b0h (410288)
+I (boot): libc heap size 313 kB.
+I (spi_flash): detected chip: gd
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.039,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.057,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.057,000] [0m<inf> fs_nvs: alloc wra: 4, f10[0m
+[1;32muart:~$ [m[8D[J[00:00:00.057,000] [0m<inf> fs_nvs: data wra: 4, 2b0[0m
+[1;32muart:~$ [m[8D[J[00:00:00.196,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.696,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.697,000] [0m<inf> lab3_coap: SoilSense node ready: CoAP /env/temp and /act/valve on UDP 5683. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot factoryreset
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0xc (SW_CPU),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200d3a6
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x127e8
+load:0x40812800,len:0x3984
+SHA-256 comparison failed:
+Calculated: 949298de2e99d52daa54c8166641ee45dc34df7ca0b15e3cb90b9d05268a7b50
+Expected: 00000000509e0000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  3 2026 09:28:20
+I (soc_init): chip revision: v0.0
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=127e8h ( 75752)
+I (boot): DRAM	: lma=00012810h vma=40812800h size=03984h ( 14724)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0e374h ( 58228)
+I (boot): IROM	: lma=00030000h vma=42000000h size=642b0h (410288)
+I (boot): libc heap size 313 kB.
+I (spi_flash): detected chip: gd
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.037,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.055,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.055,000] [0m<inf> fs_nvs: alloc wra: 4, e48[0m
+[1;32muart:~$ [m[8D[J[00:00:00.055,000] [0m<inf> fs_nvs: data wra: 4, 32c[0m
+[1;32muart:~$ [m[8D[J[00:00:00.063,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.563,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.564,000] [0m<inf> lab3_coap: SoilSense node ready: CoAP /env/temp and /act/valve on UDP 5683. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot dataset init new
+Done
+[1;32muart:~$ [mot dataset channel 25
+Done
+[1;32muart:~$ [mot dataset commit active
+Done
+[1;32muart:~$ [mot ifconfig up
+Done
+[1;32muart:~$ [mot thread start
+Done
+[1;32muart:~$ [m[8D[J[00:00:40.829,000] [0m<inf> lab3_coap: Thread role: detached[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:42.860,000] [0m<inf> lab3_coap: Thread role: leader[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot dataset active -x
+0e0800000000000100004a0300001535060004001fffe00208929412a5616aeca80708fd24cc30f5a17be405105d1364e854c8cd74928fe7c875634f03030f4f70656e5468726561642d383136630102816c04109b0590467d2d05d6cfb6f2da40f2b80e0c0302a0f70003000019
+Done
+[1;32muart:~$ [mot state
+leader
+Done
+[1;32muart:~$ [mot coap start
+Done
+[1;32muart:~$ [mot coap get fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 env/temp
+Done
+[1;32muart:~$ [m[8D[Jcoap receive response error 28: ResponseTimeout[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot coap get fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 env/temp
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[Jed[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot ping fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 16 10
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=1 hlim=64 time=13ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=2 hlim=64 time=12ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=3 hlim=64 time=12ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=4 hlim=64 time=12ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=5 hlim=64 time=12ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=6 hlim=64 time=12ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=7 hlim=64 time=11ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=8 hlim=64 time=12ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=9 hlim=64 time=12ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=10 hlim=64 time=12ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J10 packets transmitted, 10 packets received.[1;32muart:~$ [m[8D[J Packet loss = 0.0%.[1;32muart:~$ [m[8D[J Round-trip min/avg/max = 11/12.000/13 ms.[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[JDone[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 1
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 0
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J00[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m5A[1D[J[1D[J[0m
+[0m]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mcd ~/4201327-io[27m[7mt[27m[7m_systems_design[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ cd ~/4201327-iot_systems_design
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design[00m$ [7mpip install pyserial cbor2[27mpip install pyserial cbor2
+[?2004l]133;C\]666;vte.shell.preexec!\Requirement already satisfied: pyserial in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (3.5)
+Requirement already satisfied: cbor2 in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (6.1.4)
+
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m A new release of pip is available: [0m[31;49m26.2.1[0m[39;49m -> [0m[32;49m26.3[0m
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49mpip install --upgrade pip[0m
+]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design[00m$ [7mpython tools/coap_client.py --serial /dev/tt[27m[7my[27m[7mACM0 --host fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 --count 10 get /env/temp[27m[Apython tools/coap_client.py --serial /dev/ttyACM0 --host fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 --count 10 get /env/temp
+[?2004l]133;C\]666;vte.shell.preexec!\[1] RTT: 18 ms
+Payload (CBOR): {'t': 25.296875} [a16174f94e53]
+[2] RTT: 18 ms
+[3] RTT: 19 ms
+[4] RTT: 18 ms
+[5] RTT: 19 ms
+[6] RTT: 18 ms
+[7] RTT: 18 ms
+[8] RTT: 18 ms
+[9] RTT: 19 ms
+[10] RTT: 18 ms
+10/10 responses, median RTT 18 ms (min 18, max 19)
+]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design[00m$ [7mcd firmware/lab3_coap/build_usb[27mcd firmware/lab3_coap/build_usb
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mwest espressif [27m[7mm[27m[7monitor -p /dev/ttyACM0[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ west espressif monitor -p /dev/ttyACM0
+[?2004l]133;C\]666;vte.shell.preexec!\[0;33m--- idf_monitor on /dev/ttyACM0 115200 ---[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---[0m
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4080442a
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x127e8
+load:0x40812800,len:0x3984
+SHA-256 comparison failed:
+Calculated: 949298de2e99d52daa54c8166641ee45dc34df7ca0b15e3cb90b9d05268a7b50
+Expected: 00000000509e0000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  3 2026 09:28:20
+I (soc_init): chip revision: v0.0
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=127e8h ( 75752)
+I (boot): DRAM	: lma=00012810h vma=40812800h size=03984h ( 14724)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0e374h ( 58228)
+I (boot): IROM	: lma=00030000h vma=42000000h size=642b0h (410288)
+I (boot): libc heap size 313 kB.
+I (spi_flash): detected chip: gd
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.037,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.052,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.052,000] [0m<inf> fs_nvs: alloc wra: 4, d68[0m
+[1;32muart:~$ [m[8D[J[00:00:00.052,000] [0m<inf> fs_nvs: data wra: 4, 5f0[0m
+[1;32muart:~$ [m[8D[J[00:00:00.184,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.684,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.685,000] [0m<inf> lab3_coap: SoilSense node ready: CoAP /env/temp and /act/valve on UDP 5683. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot ifconfig up
+Done
+[1;32muart:~$ [mot thread start
+Done
+[1;32muart:~$ [m[8D[J[00:00:22.108,000] [0m<inf> lab3_coap: Thread role: detached[0m
+[1;32muart:~$ [m[8D[J[00:00:22.819,000] [0m<inf> lab3_coap: Thread role: leader[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot coap start
+Done
+[1;32muart:~$ [mot coap get fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 env/temp
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J59[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m# Tarea C observe
+[1;31m#: command not found
+[m[1;32muart:~$ [mot coap observe fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 env/temp
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J2[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[Jde[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J3[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J03[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J4[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J24[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J5[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J4a[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J6[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J2a[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J7[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J8[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[Je1[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J9[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J02[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J2a[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J11[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J12[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J2a[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J13[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J03[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J14[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[Jdd[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J15[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[Jff[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J16[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J25[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J17[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J49[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J18[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J23[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J19[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J20[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[Je1[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J21[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J06[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J22[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J2a[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J23[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J4b[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J24[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J28[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J25[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J26[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[Jdc[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J27[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J02[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J28[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J25[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J29[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J46[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J30[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J21[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J31[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J32[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4d[1;32muart:~$ [m[8D[Je0[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J33[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J06[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J34[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J2a[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J OBS=[1;32muart:~$ [m[8D[J35[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J4b[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot coap cancel
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J74[1;32muart:~$ [m[8D[Jf9[1;32muart:~$ [m[8D[J4e[1;32muart:~$ [m[8D[J5e[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m# Tarea D
+[1;31m#: command not found
+[m[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 1
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot coap get fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 1
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[Jot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 1
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 0
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J00[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 7
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot uptime
+00:13:41.911
+Done
+[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 1
+Done
+[1;32muart:~$ [m[8D[Jcoap receive response error 28: ResponseTimeout[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot uptime
+00:15:03.768
+Done
+[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve non-con 1
+Done
+[1;32muart:~$ [mot ping fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 16 10 1.3 64 40
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=1 hlim=64 time=213ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=2 hlim=64 time=913ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=3 hlim=64 time=614ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=4 hlim=64 time=314ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=5 hlim=64 time=14ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=6 hlim=64 time=714ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=7 hlim=64 time=415ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=8 hlim=64 time=115ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=9 hlim=64 time=815ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=10 hlim=64 time=516ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J10 packets transmitted, 10 packets received.[1;32muart:~$ [m[8D[J Packet loss = 0.0%.[1;32muart:~$ [m[8D[J Round-trip min/avg/max = 14/464.300/913 ms.[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[JDone[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot ping fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 16 10 1.3 64 40
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=11 hlim=64 time=2004ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=12 hlim=64 time=707ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=13 hlim=64 time=4410ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=14 hlim=64 time=3122ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=15 hlim=64 time=1833ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=16 hlim=64 time=537ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=17 hlim=64 time=4235ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=18 hlim=64 time=2946ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=19 hlim=64 time=1658ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=20 hlim=64 time=362ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J10 packets transmitted, 10 packets received.[1;32muart:~$ [m[8D[J Packet loss = 0.0%.[1;32muart:~$ [m[8D[J Round-trip min/avg/max = 362/2181.400/4410 ms.[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[JDone[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot ping fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 16 10 1.3 64 40
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=21 hlim=64 time=10713ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=22 hlim=64 time=9424ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=23 hlim=64 time=8136ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=24 hlim=64 time=6847ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=25 hlim=64 time=5559ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=26 hlim=64 time=4270ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=27 hlim=64 time=2982ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=28 hlim=64 time=1693ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=29 hlim=64 time=397ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J24 bytes from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J: icmp_seq=30 hlim=64 time=14089ms[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[J10 packets transmitted, 10 packets received.[1;32muart:~$ [m[8D[J Packet loss = 0.0%.[1;32muart:~$ [m[8D[J Round-trip min/avg/max = 397/6411.000/14089 ms.[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[8D[JDone[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot uptime
+00:22:26.318
+Done
+[1;32muart:~$ [mot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 1
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[Jot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 1[1D[J0
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J00[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[Jot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 0[1D[J1
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[Jot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 1[1D[J0
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J00[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [m[Jot coap put fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10 act/valve con 0[1D[J1
+Done
+[1;32muart:~$ [m[8D[Jcoap response from [1;32muart:~$ [m[8D[Jfd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[1;32muart:~$ [m[8D[J with payload: [1;32muart:~$ [m[8D[Ja1[1;32muart:~$ [m[8D[J61[1;32muart:~$ [m[8D[J76[1;32muart:~$ [m[8D[J01[1;32muart:~$ [m[8D[J
+[1;32muart:~$ [mot uptime
+00:24:00.603
+Done
+[1;32muart:~$ [m[0m
+[0m]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mcd ~/4201327-io[27m[7mt[27m[7m_systems_design[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ cd ~/4201327-iot_systems_design
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design[00m$ [7mpip install flask[27mpip install flask
+[?2004l]133;C\]666;vte.shell.preexec!\Requirement already satisfied: flask in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (3.1.3)
+Requirement already satisfied: blinker>=1.9.0 in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (from flask) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (from flask) (8.5.0)
+Requirement already satisfied: itsdangerous>=2.2.0 in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (from flask) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (from flask) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (from flask) (3.0.3)
+Requirement already satisfied: werkzeug>=3.1.0 in /home/teo/zephyrproject/.venv/lib/python3.14/site-packages (from flask) (3.1.8)
+
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m A new release of pip is available: [0m[31;49m26.2.1[0m[39;49m -> [0m[32;49m26.3[0m
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49mpip install --upgrade pip[0m
+]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design[00m$ [7mpython tools/dashboard_coap.py --serial /dev[27m[7m/[27m[7mttyACM0 --node fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design[00m$ python tools/dashboard_coap.py --serial /dev/ttyACM0 --node fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10
+[?2004l]133;C\]666;vte.shell.preexec!\[*] CoAP Dashboard running.
+[*] Reaching the node through client C's shell on /dev/ttyACM0, observing [fd24:cc30:f5a1:7be4:49d3:ea10:1c39:4e10]
+[*] Open http://localhost:5000 in your browser
+ * Serving Flask app 'dashboard_coap'
+ * Debug mode: off
+[CoAP] /env/temp = 23.44 C  (CBOR: a16174f94ddc)
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] /env/temp = 24.02 C  (CBOR: a16174f94e01)
+[CoAP] /env/temp = 24.61 C  (CBOR: a16174f94e27)
+[CoAP] /env/temp = 25.22 C  (CBOR: a16174f94e4e)
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] /env/temp = 24.70 C  (CBOR: a16174f94e2d)
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] /env/temp = 24.12 C  (CBOR: a16174f94e08)
+[CoAP] /env/temp = 23.53 C  (CBOR: a16174f94de2)
+[CoAP] /act/valve = 0  (CBOR: a1617600)
+[CoAP] /env/temp = 24.20 C  (CBOR: a16174f94e0d)
+[CoAP] /env/temp = 24.80 C  (CBOR: a16174f94e33)
+[CoAP] /env/temp = 25.36 C  (CBOR: a16174f94e57)
+[CoAP] /env/temp = 24.67 C  (CBOR: a16174f94e2b)
+[CoAP] /env/temp = 24.08 C  (CBOR: a16174f94e05)
+[CoAP] /env/temp = 23.56 C  (CBOR: a16174f94de4)
+[CoAP] /env/temp = 24.06 C  (CBOR: a16174f94e04)
+[CoAP] /env/temp = 24.58 C  (CBOR: a16174f94e25)
+[CoAP] /env/temp = 25.19 C  (CBOR: a16174f94e4c)
+[CoAP] /env/temp = 24.62 C  (CBOR: a16174f94e28)
+[CoAP] /env/temp = 24.08 C  (CBOR: a16174f94e05)
+[CoAP] /env/temp = 23.52 C  (CBOR: a16174f94de1)
+[CoAP] /env/temp = 24.19 C  (CBOR: a16174f94e0c)
+[CoAP] /env/temp = 24.80 C  (CBOR: a16174f94e33)
+[CoAP] /env/temp = 25.45 C  (CBOR: a16174f94e5d)
+[CoAP] /env/temp = 24.84 C  (CBOR: a16174f94e36)
+[CoAP] /env/temp = 24.27 C  (CBOR: a16174f94e11)
+[CoAP] /env/temp = 23.69 C  (CBOR: a16174f94dec)
+[CoAP] /env/temp = 24.20 C  (CBOR: a16174f94e0d)
+[CoAP] /env/temp = 24.75 C  (CBOR: a16174f94e30)
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] /env/temp = 25.25 C  (CBOR: a16174f94e50)
+[CoAP] /env/temp = 24.75 C  (CBOR: a16174f94e30)
+[CoAP] /env/temp = 24.17 C  (CBOR: a16174f94e0b)
+[CoAP] /env/temp = 23.53 C  (CBOR: a16174f94de2)
+[CoAP] /env/temp = 24.06 C  (CBOR: a16174f94e04)
+[CoAP] /env/temp = 24.61 C  (CBOR: a16174f94e27)
+[CoAP] /env/temp = 25.14 C  (CBOR: a16174f94e49)
+^C]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design[00m$ [7mcd ~/4201327-iot_systems_design/firmware/lab[27m[7m3[27m[7m_coap/build_usb[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design[00m$ cd ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb
+[?2004l]133;C\]666;vte.shell.preexec!\]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mwest espressif [27m[7mm[27m[7monitor -p /dev/ttyACM0[27m[A(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ west espressif monitor -p /dev/ttyACM0
+[?2004l]133;C\]666;vte.shell.preexec!\[0;33m--- idf_monitor on /dev/ttyACM0 115200 ---[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---[0m
+$ [mESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200d3a6
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x127e8
+load:0x40812800,len:0x3984
+SHA-256 comparison failed:
+Calculated: 949298de2e99d52daa54c8166641ee45dc34df7ca0b15e3cb90b9d05268a7b50
+Expected: 00000000509e0000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec  3 2026 09:28:20
+I (soc_init): chip revision: v0.0
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=127e8h ( 75752)
+I (boot): DRAM	: lma=00012810h vma=40812800h size=03984h ( 14724)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0e374h ( 58228)
+I (boot): IROM	: lma=00030000h vma=42000000h size=642b0h (410288)
+I (boot): libc heap size 313 kB.
+I (spi_flash): detected chip: gd
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+[m
+[1;32muart:~$ [m[8D[J[00:00:00.040,000] [0m<inf> ieee802154_esp32: IEEE 802154 radio initialized[0m
+[1;32muart:~$ [m[8D[J[00:00:00.054,000] [0m<inf> fs_nvs: 8 Sectors of 4096 bytes[0m
+[1;32muart:~$ [m[8D[J[00:00:00.054,000] [0m<inf> fs_nvs: alloc wra: 4, ca8[0m
+[1;32muart:~$ [m[8D[J[00:00:00.054,000] [0m<inf> fs_nvs: data wra: 4, 724[0m
+[1;32muart:~$ [m[8D[J[00:00:00.319,000] [0m<inf> ieee802154_esp32: Iface initialized[0m
+[1;32muart:~$ [m[8D[J***** delaying boot 1500ms (per build configuration) *****
+[1;32muart:~$ [m[8D[J*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+[1;32muart:~$ [m[8D[JWARNING: Using a potentially insecure PSA ITS encryption key provider.
+[1;32muart:~$ [m[8D[J[00:00:01.820,000] [1;33m<wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.[0m
+[1;32muart:~$ [m[8D[J[00:00:01.821,000] [0m<inf> lab3_coap: SoilSense node ready: CoAP /env/temp and /act/valve on UDP 5683. OpenThread commands start with "ot".[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [mot state
+disabled
+Done
+[1;32muart:~$ [m[0m
+[0m]666;vte.shell.postexec=0\]7;file://teo-HP-Laptop-14-dq2xxx/home/teo/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]0;teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab3_coap/build_usb\]666;vte.shell.precmd!\[?2004h(.venv) ]0;teo@teo-HP-Laptop-14-dq2xxx: ~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[01;32mteo@teo-HP-Laptop-14-dq2xxx[00m:[01;34m~/4201327-iot_systems_design/firmware/lab3_coap/build_usb[00m$ [7mexit[27mexit
+[?2004l]133;C\]666;vte.shell.preexec!\exit
+
+Script terminado en 2026-12-03 11:41:00-05:00 [CÓDIGO_SALIDA_ORDEN="0"]

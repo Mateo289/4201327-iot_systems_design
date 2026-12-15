@@ -1,0 +1,1129 @@
+uart:~$ ot txpower 20
+Done
+uart:~$ ot txpower
+20 dBm
+Done
+uart:~$ #prueba
+#prueba: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 5 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1211 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1212 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1213 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1214 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1215 hlim=64 time=14ms
+5 packets transmitted, 5 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 14/14.000/14 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |  12 |      -36 |       -35 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #1m
+#1m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1216 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1217 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1218 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1219 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1220 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1221 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1222 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1223 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1224 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1225 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1226 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1227 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1228 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1229 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1230 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1231 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1232 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1233 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1234 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1235 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1236 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1237 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1238 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1239 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1240 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1241 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1242 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1243 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1244 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1245 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1246 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1247 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1248 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1249 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1250 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1251 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1252 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1253 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1254 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1255 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1256 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1257 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1258 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1259 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1260 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1261 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1262 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1263 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1264 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1265 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1266 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1267 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1268 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1269 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1270 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1271 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1272 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1273 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1274 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1275 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1276 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1277 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1278 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1279 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1280 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1281 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1282 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1283 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1284 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1285 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1286 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1287 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1288 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1289 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1290 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1291 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1292 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1293 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1294 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1295 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1296 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1297 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1298 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1299 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1300 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1301 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1302 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1303 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1304 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1305 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1306 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1307 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1308 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1309 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1310 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1311 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1312 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1313 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1314 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1315 hlim=64 time=14ms
+100 packets transmitted, 100 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 13/13.990/14 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |   2 |      -30 |       -36 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #2m
+#2m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1316 hlim=64 time=15ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1317 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1318 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1319 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1320 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1321 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1322 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1323 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1324 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1325 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1326 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1327 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1328 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1329 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1330 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1331 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1332 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1333 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1334 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1335 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1336 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1337 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1338 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1339 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1340 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1341 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1342 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1343 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1344 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1345 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1346 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1347 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1348 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1349 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1350 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1351 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1352 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1353 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1354 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1355 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1356 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1357 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1358 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1359 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1360 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1361 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1362 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1363 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1364 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1365 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1366 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1367 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1368 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1369 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1370 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1371 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1372 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1373 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1374 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1375 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1376 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1377 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1378 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1379 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1380 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1381 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1382 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1383 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1384 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1385 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1386 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1387 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1388 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1389 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1390 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1391 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1392 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1393 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1394 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1395 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1396 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1397 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1398 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1399 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1400 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1401 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1402 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1403 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1404 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1405 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1406 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1407 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1408 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1409 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1410 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1411 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1412 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1413 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1414 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1415 hlim=64 time=14ms
+100 packets transmitted, 100 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 13/13.990/15 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |   5 |      -40 |       -40 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #5m
+#5m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1416 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1417 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1418 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1419 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1420 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1421 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1422 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1423 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1424 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1425 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1426 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1427 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1428 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1429 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1430 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1431 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1432 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1433 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1434 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1435 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1436 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1437 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1438 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1439 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1440 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1441 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1442 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1443 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1444 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1445 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1446 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1447 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1448 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1449 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1450 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1451 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1452 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1453 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1454 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1455 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1456 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1457 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1458 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1459 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1460 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1461 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1462 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1463 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1464 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1465 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1466 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1467 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1468 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1469 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1470 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1471 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1472 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1473 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1474 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1475 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1476 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1477 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1478 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1479 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1480 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1481 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1482 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1483 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1484 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1485 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1486 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1487 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1488 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1489 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1490 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1491 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1492 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1493 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1494 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1495 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1496 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1497 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1498 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1499 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1500 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1501 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1502 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1503 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1504 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1505 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1506 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1507 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1508 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1509 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1510 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1511 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1512 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1513 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1514 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1515 hlim=64 time=14ms
+100 packets transmitted, 100 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 13/13.990/14 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |   4 |      -37 |       -39 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #10m
+#10m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1516 hlim=64 time=15ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1517 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1518 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1519 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1520 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1521 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1522 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1523 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1524 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1525 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1526 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1527 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1528 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1529 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1530 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1531 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1532 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1533 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1534 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1535 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1536 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1537 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1538 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1539 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1540 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1541 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1542 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1543 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1544 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1545 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1546 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1547 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1548 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1549 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1550 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1551 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1552 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1553 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1554 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1555 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1556 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1557 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1558 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1559 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1560 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1561 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1562 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1563 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1564 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1565 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1566 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1567 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1568 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1569 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1570 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1571 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1572 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1573 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1574 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1575 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1576 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1577 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1578 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1579 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1580 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1581 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1582 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1583 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1584 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1585 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1586 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1587 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1588 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1589 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1590 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1591 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1592 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1593 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1594 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1595 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1596 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1597 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1598 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1599 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1600 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1601 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1602 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1603 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1604 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1605 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1606 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1607 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1608 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1609 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1610 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1611 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1612 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1613 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1614 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1615 hlim=64 time=14ms
+100 packets transmitted, 100 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 13/14.000/15 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |   7 |      -46 |       -48 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #20m
+#20m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1616 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1617 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1618 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1619 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1620 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1621 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1622 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1623 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1624 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1625 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1626 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1627 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1628 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1629 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1630 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1631 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1632 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1633 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1634 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1635 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1636 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1637 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1638 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1639 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1640 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1641 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1642 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1643 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1644 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1645 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1646 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1647 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1648 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1649 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1650 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1651 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1652 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1653 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1654 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1655 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1656 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1657 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1658 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1659 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1660 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1661 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1662 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1663 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1664 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1665 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1666 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1667 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1668 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1669 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1670 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1671 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1672 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1673 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1674 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1675 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1676 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1677 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1678 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1679 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1680 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1681 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1682 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1683 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1684 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1685 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1686 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1687 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1688 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1689 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1690 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1691 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1692 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1693 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1694 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1695 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1696 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1697 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1698 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1699 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1700 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1701 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1702 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1703 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1704 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1705 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1706 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1707 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1708 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1709 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1710 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1711 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1712 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1713 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1714 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1715 hlim=64 time=14ms
+100 packets transmitted, 100 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 13/13.990/14 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |  13 |      -51 |       -51 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #30m
+#30m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1716 hlim=64 time=15ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1717 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1718 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1719 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1720 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1721 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1722 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1723 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1724 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1725 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1726 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1727 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1728 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1729 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1730 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1731 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1732 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1733 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1734 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1735 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1736 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1737 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1738 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1739 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1740 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1741 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1742 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1743 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1744 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1745 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1746 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1747 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1748 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1749 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1750 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1751 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1752 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1753 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1754 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1755 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1756 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1757 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1758 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1759 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1760 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1761 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1762 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1763 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1764 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1765 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1766 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1767 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1768 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1769 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1770 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1771 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1772 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1773 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1774 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1775 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1776 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1777 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1778 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1779 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1780 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1781 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1782 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1783 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1784 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1785 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1786 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1787 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1788 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1789 hlim=64 time=25ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1790 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1791 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1792 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1793 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1794 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1795 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1796 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1797 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1798 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1799 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1800 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1801 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1802 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1803 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1804 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1805 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1806 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1807 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1808 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1809 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1810 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1811 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1812 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1813 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1814 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1815 hlim=64 time=14ms
+100 packets transmitted, 100 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 13/14.090/25 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |  11 |      -68 |       -65 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #40m
+#40m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1816 hlim=64 time=15ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1817 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1818 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1819 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1820 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1821 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1822 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1823 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1824 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1825 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1826 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1827 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1828 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1829 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1830 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1831 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1832 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1833 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1834 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1835 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1836 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1837 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1838 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1839 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1840 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1841 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1842 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1843 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1844 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1845 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1846 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1847 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1848 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1849 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1850 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1851 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1852 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1853 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1854 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1855 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1856 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1857 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1858 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1859 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1860 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1861 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1862 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1863 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1864 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1865 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1866 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1867 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1868 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1869 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1870 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1871 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1872 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1873 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1874 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1875 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1876 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1877 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1878 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1879 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1880 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1881 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1882 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1883 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1884 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1885 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1886 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1887 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1888 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1889 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1890 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1891 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1892 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1893 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1894 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1895 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1896 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1897 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1898 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1899 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1900 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1901 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1902 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1903 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1904 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1905 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1906 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1907 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1908 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1909 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1910 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1911 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1912 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1913 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1914 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1915 hlim=64 time=14ms
+100 packets transmitted, 100 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 13/13.990/15 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |   2 |      -58 |       -58 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #50m
+#50m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1916 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1917 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1918 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1919 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1920 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1921 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1922 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1923 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1924 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1925 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1926 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1927 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1928 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1929 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1930 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1931 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1932 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1933 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1934 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1935 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1936 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1937 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1938 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1939 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1940 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1941 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1942 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1943 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1944 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1945 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1946 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1947 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1948 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1949 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1950 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1951 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1952 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1953 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1954 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1955 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1956 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1957 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1958 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1959 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1960 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1961 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1962 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1963 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1964 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1965 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1966 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1967 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1968 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1969 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1970 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1971 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1972 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1973 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1974 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1975 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1976 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1977 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1978 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1979 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1980 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1981 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1982 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1983 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1984 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1985 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1986 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1987 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1988 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1989 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1990 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1991 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1992 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1993 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1994 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1995 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1996 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1997 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1998 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=1999 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2000 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2001 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2002 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2003 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2004 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2005 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2006 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2007 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2008 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2009 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2010 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2011 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2012 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2013 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2014 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2015 hlim=64 time=14ms
+100 packets transmitted, 100 packets received. Packet loss = 0.0%. Round-trip min/avg/max = 13/13.980/14 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |   3 |      -63 |       -69 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #60
+#60: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2016 hlim=64 time=15ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2017 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2018 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2019 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2020 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2021 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2022 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2023 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2024 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2025 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2026 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2027 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2028 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2029 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2030 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2031 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2032 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2033 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2034 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2035 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2036 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2037 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2038 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2039 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2040 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2041 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2042 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2043 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2044 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2045 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2046 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2047 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2048 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2049 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2050 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2051 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2052 hlim=64 time=19ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2053 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2054 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2055 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2056 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2057 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2058 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2059 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2060 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2061 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2062 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2063 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2064 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2065 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2066 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2068 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2069 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2070 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2071 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2072 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2073 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2074 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2075 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2076 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2077 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2078 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2079 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2080 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2081 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2082 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2083 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2084 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2085 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2086 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2087 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2088 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2089 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2090 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2091 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2092 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2093 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2094 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2095 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2096 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2097 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2098 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2099 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2100 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2101 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2102 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2103 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2104 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2105 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2106 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2107 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2108 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2109 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2110 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2111 hlim=64 time=19ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2112 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2113 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2114 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2115 hlim=64 time=14ms
+100 packets transmitted, 99 packets received. Packet loss = 1.0%. Round-trip min/avg/max = 13/14.101/19 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |   5 |      -71 |       -67 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$ #80m
+#80m: command not found
+uart:~$ ot ping fd00:aa33:5f93:1fa6:0:ff:fe00:2c00 64 100 0.2
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2116 hlim=64 time=15ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2117 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2118 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2119 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2120 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2121 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2122 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2123 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2124 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2125 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2126 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2127 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2128 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2129 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2130 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2131 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2132 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2133 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2134 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2135 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2136 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2137 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2138 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2139 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2140 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2141 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2142 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2143 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2144 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2145 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2146 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2147 hlim=64 time=19ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2148 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2149 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2150 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2151 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2152 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2153 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2154 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2155 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2156 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2157 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2158 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2159 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2160 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2161 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2162 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2163 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2164 hlim=64 time=19ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2166 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2167 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2168 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2169 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2171 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2172 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2173 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2174 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2175 hlim=64 time=113ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2176 hlim=64 time=19ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2177 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2178 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2179 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2180 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2181 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2182 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2183 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2184 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2185 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2186 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2187 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2188 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2189 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2190 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2191 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2192 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2193 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2194 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2195 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2196 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2197 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2198 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2199 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2200 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2201 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2202 hlim=64 time=13ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2203 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2204 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2205 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2206 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2207 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2208 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2209 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2210 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2211 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2212 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2213 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2214 hlim=64 time=14ms
+72 bytes from fd00:aa33:5f93:1fa6:0:ff:fe00:2c00: icmp_seq=2215 hlim=64 time=14ms
+100 packets transmitted, 98 packets received. Packet loss = 2.0%. Round-trip min/avg/max = 13/15.132/113 ms.
+Done
+uart:~$ ot neighbor table
+| Role | RLOC16 | Age | Avg RSSI | Last RSSI | LQ In |R|D|N| Extended MAC     | Version |
++------+--------+-----+----------+-----------+-------+-+-+-+------------------+---------+
+|   R  | 0x2c00 |   3 |      -69 |       -65 |     3 |1|1|1| e272ee974ec626b9 |       2 |
+
+Done
+uart:~$

@@ -1,0 +1,21 @@
+{
+ "noise_n": 30,
+ "noise_min": 25.31,
+ "noise_max": 25.75,
+ "noise_range": 0.44,
+ "noise_stdev": 0.13,
+ "sample_to_sample_stdev": 0.034,
+ "steps": [
+  0.06,
+  0.07
+ ],
+ "breath_base": 24.75,
+ "breath_peak": 27.81,
+ "breath_rise": 3.06,
+ "half_level": 26.28,
+ "t_start": 502.363,
+ "t_half_up": 508.363,
+ "half_rise_s": 6.0,
+ "t_peak": 512.363,
+ "half_fall_s": 12.0
+}

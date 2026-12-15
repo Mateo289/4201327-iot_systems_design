@@ -1,0 +1,44 @@
+[
+ {
+  "run": 1,
+  "first": 484,
+  "last_before": 499,
+  "first_after": 508,
+  "lost_outage": 8,
+  "outage_s": 9,
+  "received": 109,
+  "rtt_before": 31,
+  "rtt_after": 16,
+  "summary": "120 packets transmitted, 111 packets received. Packet loss = 7.5%. Round-trip min/avg/max = 15/18.108/31 ms.",
+  "line": 1547,
+  "sumline": 1657
+ },
+ {
+  "run": 2,
+  "first": 603,
+  "last_before": 614,
+  "first_after": 623,
+  "lost_outage": 8,
+  "outage_s": 9,
+  "received": 109,
+  "rtt_before": 31,
+  "rtt_after": 16,
+  "summary": "120 packets transmitted, 111 packets received. Packet loss = 7.5%. Round-trip min/avg/max = 15/17.540/32 ms.",
+  "line": 1676,
+  "sumline": 1786
+ },
+ {
+  "run": 3,
+  "first": 723,
+  "last_before": 735,
+  "first_after": 744,
+  "lost_outage": 8,
+  "outage_s": 9,
+  "received": 108,
+  "rtt_before": 31,
+  "rtt_after": 16,
+  "summary": "120 packets transmitted, 112 packets received. Packet loss = 6.6%. Round-trip min/avg/max = 15/17.857/31 ms.",
+  "line": 1809,
+  "sumline": 1918
+ }
+]
