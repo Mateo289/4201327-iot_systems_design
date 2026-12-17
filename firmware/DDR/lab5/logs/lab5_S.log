@@ -1,0 +1,135 @@
+Script iniciado en 2026-12-15 11:09:27-05:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ls /dev/ttyACM*ls /dev/ttyACM*
+/dev/ttyACM0  /dev/ttyACM1
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ls /dev/ttyACM*
+/dev/ttyACM1
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ source ~/zephyrproject/env.shsource ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ cd ~/4201327-iot_systems_design/firmware/lab4_sensors(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ cd ~/4201327-iot_systems_design/firmware/lab4_sensors
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors$  Script iniciado en 2026-12-15 15:24:11-05:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors$ source ~/zephyrproject/env.shteo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors$ source ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors$  cd ~/4201327-iot_systems_design/firmware/lab4_sensors/build_scd ~/4201327-iot_systems_design/firmware/lab4_sensors/build_s
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors/build_s$ west espressif monitor -p /dev/ttyACM0west espressif monitor -p /dev/ttyACM0
+--- idf_monitor on /dev/ttyACM0 115200 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+[00:00:00.086,000] <inf> ieee8ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200e0b2
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3a54
+SHA-256 comparison failed:
+Calculated: e7a77b68b4c2e642ab794e2684ec75aeaf84afce0889f9e82dadc2dc871c2f5e
+Expected: 00000000a0950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 15:20:41
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12fc8h ( 77768)
+I (boot): DRAM	: lma=00012ff0h vma=40812fe0h size=03a54h ( 14932)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0e7e4h ( 59364)
+I (boot): IROM	: lma=00030000h vma=42000000h size=65590h (415120)
+I (boot): libc heap size 308 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+uart:~$ [00:00:00.078,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+uart:~$ [00:00:00.094,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+uart:~$ [00:00:00.094,000] <inf> fs_nvs: alloc wra: 1, dd0
+uart:~$ [00:00:00.094,000] <inf> fs_nvs: data wra: 1, 49c
+uart:~$ [00:00:00.330,000] <inf> ieee802154_esp32: Iface initialized
+uart:~$ ***** delaying boot 1500ms (per build configuration) *****
+uart:~$ *** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+uart:~$ WARNING: Using a potentially insecure PSA ITS encryption key provider.
+uart:~$ [00:00:01.831,000] <wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.
+uart:~$ [00:00:01.832,000] <inf> lab4_sensors: SoilSense node ready: CoAP /env/temp (ds18b20) and /act/valve on UDP 5683. OpenThread commands start with "ot".
+uart:~$ [00:00:01.832,000] <inf> reading: Reading ds18b20 every 2 s
+uart:~$ uart:~$ ot ifconfig up
+Done
+uart:~$ ot thread start
+Done
+uart:~$ [00:01:06.433,000] <inf> lab4_sensors: Thread role: detacheduart:~$ uart:~$ [00:01:19.310,000] <inf> lab4_sensors: Thread role: child
+uart:~$ uart:~$ ot state
+child
+Done
+uart:~$ [00:03:17.213,000] <inf> lab4_sensors: Thread role: router
+uart:~$ uart:~$ soilsense stats
+sensor:    ds18b20
+last good: 25.94 C, 1 s ago
+reads:     102 in 204 s: 0 failed (0.0 %), 0 rejected
+read time: min 760613 us, avg 760812 us, max 779076 us
+uart:~$ ot ipaddr
+fde5:9930:380c:6952:0:ff:fe00:cc00
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b
+fe80:0:0:0:fce6:2157:2f23:bda8
+Done
+uart:~$ ot ipaddr
+fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+fde5:9930:380c:6952:0:ff:fe00:cc00
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b
+fe80:0:0:0:fce6:2157:2f23:bda8
+Done
+uart:~$ cd ~/4201327-iot_systems_design
+cd: command not found
+uart:~$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+ --count 10 get /env/temp
+python3: command not found
+uart:~$ python3 tools/dashboard_coap.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f
+49f
+python3: command not found
+uart:~$ --- 1 messages dropped ---
+[00:11:34.803,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ [00:11:34.835,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ [00:11:34.867,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ [00:11:34.899,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ [00:11:34.932,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ [00:11:34.969,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ [00:11:35.001,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ [00:11:35.034,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ uart:~$ uart:~$ [00:11:35.069,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73: 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ uart:~$ [00:11:57.246,000] <inf> valve: GET /act/valve from fd7e:e766:9e:7423:5138:2943:9889:8e73: CLOSED -> 2.05, CoAP 13 B, request 16 B
+uart:~$ [00:11:57.497,000] <inf> env_temp: GET /env/temp from fd7e:e766:9e:7423:5138:2943:9889:8e73 (observe): 2.05, 26.56 C, 0s old, Max-Age 60 (CBOR a16174f94ea4)
+uart:~$ uart:~$ [00:12:01.467,000] <inf> valve: PUT /act/valve from fd7e:e766:9e:7423:5138:2943:9889:8e73 (CON): OPEN -> 2.04, CoAP 13 B, request 23 B
+uart:~$ uart:~$ [00:12:20.324,000] <inf> valve: PUT /act/valve from fd7e:e766:9e:7423:5138:2943:9889:8e73 (CON): CLOSED -> 2.04, CoAP 13 B, request 23 B
+uart:~$ uart:~$ [00:12:29.276,000] <inf> valve: PUT /act/valve from fd7e:e766:9e:7423:5138:2943:9889:8e73 (CON): OPEN -> 2.04, CoAP 13 B, request 23 B
+uart:~$ uart:~$ [00:12:33.451,000] <inf> valve: PUT /act/valve from fd7e:e766:9e:7423:5138:2943:9889:8e73 (CON): CLOSED -> 2.04, CoAP 13 B, request 23 B
+uart:~$ uart:~$ [00:12:34.580,000] <inf> valve: PUT /act/valve from fd7e:e766:9e:7423:5138:2943:9889:8e73 (CON): OPEN -> 2.04, CoAP 13 B, request 23 B
+uart:~$ [00:12:35.197,000] <inf> valve: PUT /act/valve from fd7e:e766:9e:7423:5138:2943:9889:8e73 (CON): CLOSED -> 2.04, CoAP 13 B, request 23 B
+uart:~$ uart:~$ [00:12:42.594,000] <inf> env_temp: notify (heartbeat, CON): T=26.44 C, delta=0.12 C, 45s since last, reading 0s old, CoAP 19 B [threshold 0, heartbeat 1]
+uart:~$ uart:~$ [00:13:27.640,000] <inf> env_temp: notify (heartbeat, CON): T=26.38 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 19 B [threshold 0, heartbeat 2]
+uart:~$ uart:~$ [00:14:12.686,000] <inf> env_temp: notify (heartbeat, CON): T=26.31 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 19 B [threshold 0, heartbeat 3]
+uart:~$ uart:~$ ot ping 8.8.8.8 16 10
+Pinging synthesized IPv6 address: fda3:d62e:1c20:2:0:0:808:808
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=1 hlim=115 time=93msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=2 hlim=115 time=76msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=3 hlim=115 time=84msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=4 hlim=115 time=76msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=5 hlim=115 time=106msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=6 hlim=115 time=73msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=7 hlim=115 time=92msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=8 hlim=115 time=70msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=9 hlim=115 time=61msuart:~$
+uart:~$ 24 bytes from uart:~$ fda3:d62e:1c20:2:0:0:808:808uart:~$ : icmp_seq=10 hlim=115 time=54msuart:~$
+uart:~$ 10 packets transmitted, 10 packets received.uart:~$  Packet loss = 0.0%.uart:~$  Round-trip min/avg/max = 54/78.500/106 ms.uart:~$
+uart:~$ Doneuart:~$
+uart:~$ [00:14:57.732,000] <inf> env_temp: notify (heartbeat, CON): T=26.25 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 19 B [threshold 0, heartbeat 4]
+uart:~$ uart:~$ [00:15:12.758,000] <inf> valve: PUT /act/valve from fde5:9930:380c:6952:8221:cad1:4184:95d1 (CON): OPEN -> 2.04, CoAP 13 B, request 18 B
+uart:~$ uart:~$ [00:15:42.778,000] <inf> env_temp: notify (heartbeat, CON): T=26.12 C, delta=0.12 C, 45s since last, reading 0s old, CoAP 19 B [threshold 0, heartbeat 5]
+uart:~$ uart:~$ --- 1 messages dropped ---
+[00:20:49.360,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 0s old, Max-Age 60 (CBOR a16174f94e70)
+uart:~$ [00:20:49.803,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 1s old, Max-Age 59 (CBOR a16174f94e70)
+uart:~$ [00:20:49.930,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 1s old, Max-Age 59 (CBOR a16174f94e70)
+uart:~$ [00:20:49.962,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 1s old, Max-Age 59 (CBOR a16174f94e70)
+uart:~$ [00:20:49.996,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 1s old, Max-Age 59 (CBOR a16174f94e70)
+uart:~$ [00:20:50.029,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 1s old, Max-Age 59 (CBOR a16174f94e70)
+uart:~$ [00:20:50.063,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 1s old, Max-Age 59 (CBOR a16174f94e70)
+uart:~$ [00:20:50.113,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 1s old, Max-Age 59 (CBOR a16174f94e70)
+uart:~$ uart:~$ uart:~$ [00:20:50.161,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 25.75 C, 1s old, Max-Age 59 (CBOR a16174f94e70)
+uart:~$ uart:~$ [00:25:36.940,000] <inf> lab4_sensors: Thread role: leader
+uart:~$ uart:~$

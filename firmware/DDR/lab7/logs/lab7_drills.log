@@ -1,0 +1,35 @@
+Script iniciado en 2026-12-15 17:58:05-05:00 [TERM="xterm-256color" TTY="/dev/pts/9" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ mosquitto_sub -h localhost -t 'soilsense/+/health' -F '%I %t %p'teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ mosquitto_sub -h localhost -t 'soilsense/+/health' -F '%I %t %p'
+2026-12-15T17:58:59-0500 soilsense/north/health {"batt": 3259, "rssi": -41, "up": 2466, "hsfail": 8}
+2026-12-15T17:59:18-0500 soilsense/south/health {"batt": 3298, "rssi": -32, "up": 149, "hsfail": 1}
+2026-12-15T18:00:00-0500 soilsense/north/health {"batt": 3258, "rssi": -41, "up": 2526, "hsfail": 12}
+2026-12-15T18:00:19-0500 soilsense/south/health {"batt": 3297, "rssi": -29, "up": 210, "hsfail": 1}
+2026-12-15T18:01:00-0500 soilsense/north/health {"batt": 3257, "rssi": -42, "up": 2586, "hsfail": 12}
+2026-12-15T18:01:19-0500 soilsense/south/health {"batt": 3296, "rssi": -29, "up": 270, "hsfail": 1}
+2026-12-15T18:02:00-0500 soilsense/north/health {"batt": 3256, "rssi": -42, "up": 2646, "hsfail": 12}
+2026-12-15T18:02:20-0500 soilsense/south/health {"batt": 3295, "rssi": -28, "up": 330, "hsfail": 1}
+2026-12-15T18:03:00-0500 soilsense/north/health {"batt": 3255, "rssi": -42, "up": 2707, "hsfail": 12}
+2026-12-15T18:03:19-0500 soilsense/south/health {"batt": 3294, "rssi": -28, "up": 390, "hsfail": 1}
+2026-12-15T18:04:00-0500 soilsense/north/health {"batt": 3254, "rssi": -42, "up": 2767, "hsfail": 12}
+2026-12-15T18:04:20-0500 soilsense/south/health {"batt": 3293, "rssi": -27, "up": 450, "hsfail": 1}
+2026-12-15T18:05:00-0500 soilsense/north/health {"batt": 3253, "rssi": -41, "up": 2827, "hsfail": 12}
+2026-12-15T18:05:20-0500 soilsense/south/health {"batt": 3292, "rssi": -27, "up": 510, "hsfail": 1}
+2026-12-15T18:06:00-0500 soilsense/north/health {"batt": 3252, "rssi": -41, "up": 2887, "hsfail": 12}
+2026-12-15T18:06:20-0500 soilsense/south/health {"batt": 3291, "rssi": -27, "up": 571, "hsfail": 1}
+2026-12-15T18:07:02-0500 soilsense/north/health {"batt": 3251, "rssi": -41, "up": 2947, "hsfail": 12}
+2026-12-15T18:07:20-0500 soilsense/south/health {"batt": 3290, "rssi": -30, "up": 631, "hsfail": 1}
+2026-12-15T18:08:00-0500 soilsense/north/health {"batt": 3250, "rssi": -42, "up": 3007, "hsfail": 12}
+2026-12-15T18:08:20-0500 soilsense/south/health {"batt": 3289, "rssi": -30, "up": 691, "hsfail": 1}
+2026-12-15T18:09:00-0500 soilsense/north/health {"batt": 3249, "rssi": -42, "up": 3067, "hsfail": 12}
+2026-12-15T18:09:20-0500 soilsense/south/health {"batt": 3288, "rssi": -28, "up": 751, "hsfail": 1}
+2026-12-15T18:10:00-0500 soilsense/north/health {"batt": 3248, "rssi": -41, "up": 3127, "hsfail": 12}
+2026-12-15T18:10:20-0500 soilsense/south/health {"batt": 3287, "rssi": -28, "up": 811, "hsfail": 1}
+2026-12-15T18:11:00-0500 soilsense/north/health {"batt": 3247, "rssi": -42, "up": 3187, "hsfail": 12}
+2026-12-15T18:11:20-0500 soilsense/south/health {"batt": 3286, "rssi": -30, "up": 871, "hsfail": 1}
+2026-12-15T18:12:00-0500 soilsense/north/health {"batt": 3246, "rssi": -42, "up": 3247, "hsfail": 12}
+2026-12-15T18:12:20-0500 soilsense/south/health {"batt": 3285, "rssi": -31, "up": 931, "hsfail": 1}
+2026-12-15T18:13:00-0500 soilsense/north/health {"batt": 3245, "rssi": -42, "up": 3307, "hsfail": 12}
+2026-12-15T18:14:00-0500 soilsense/north/health {"batt": 3244, "rssi": -42, "up": 3367, "hsfail": 12}
+2026-12-15T18:15:00-0500 soilsense/north/health {"batt": 3243, "rssi": -42, "up": 3427, "hsfail": 12}
+2026-12-15T18:15:45-0500 soilsense/south/health {"batt": 3298, "rssi": -31, "up": 138, "hsfail": 1, "ver": "1.0.0"}
+^Cteo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$

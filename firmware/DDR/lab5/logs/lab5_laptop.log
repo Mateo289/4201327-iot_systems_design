@@ -1,0 +1,153 @@
+Script iniciado en 2026-12-15 15:33:21-05:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ source ~/zephyrproject/env.shsource ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ cd ~/4201327-iot_systems_design(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ cd ~/4201327-iot_systems_design
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ip -6 route | grep fda3(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ip -6 route | grep fda3
+fda3:d62e:1c20:1::/64 via fe80::d605:92ff:fe7b:3028 dev wlo1 proto ra metric 600 pref medium
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ip addr show | grep inet(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ip addr show | grep inet
+    inet 127.0.0.1/8 scope host lo
+    inet6 ::1/128 scope host noprefixroute
+    inet 10.227.100.115/24 brd 10.227.100.255 scope global dynamic noprefixroute wlo1
+    inet6 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd/64 scope global temporary dynamic
+    inet6 2803:1800:133f:38ae:835b:5347:cb13:21fd/64 scope global dynamic mngtmpaddr noprefixroute
+    inet6 fd7e:e766:9e:7423:5138:2943:9889:8e73/64 scope global temporary dynamic
+    inet6 fd7e:e766:9e:7423:6460:8bd:c4d8:8ab6/64 scope global dynamic mngtmpaddr noprefixroute
+    inet6 fe80::8b84:e207:1d0a:e7d1/64 scope link noprefixroute
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ping -6 -c 10 fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --count 10 get /env/temp(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ping -6 -c 10 fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --count 10 get /env/temp
+PING fda3:d62e:1c20:1:78b8:3ff3:d604:f49f (fda3:d62e:1c20:1:78b8:3ff3:d604:f49f) 56 data bytes
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=1 ttl=63 time=198 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=2 ttl=63 time=34.8 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=3 ttl=63 time=1053 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=4 ttl=63 time=436 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=5 ttl=63 time=56.3 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=6 ttl=63 time=34.2 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=7 ttl=63 time=37.5 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=8 ttl=63 time=118 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=9 ttl=63 time=139 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=10 ttl=63 time=35.7 ms
+--- fda3:d62e:1c20:1:78b8:3ff3:d604:f49f ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9041ms
+rtt min/avg/max/mdev = 34.171/214.238/1052.626/303.309 ms, pipe 2
+[1] Code: 2.05 Content  RTT: 33 ms
+Payload (CBOR): {'t': 26.5625} [a16174f94ea4]
+[2] Code: 2.05 Content  RTT: 33 ms
+[3] Code: 2.05 Content  RTT: 32 ms
+[4] Code: 2.05 Content  RTT: 32 ms
+[5] Code: 2.05 Content  RTT: 32 ms
+[6] Code: 2.05 Content  RTT: 36 ms
+[7] Code: 2.05 Content  RTT: 33 ms
+[8] Code: 2.05 Content  RTT: 33 ms
+[9] Code: 2.05 Content  RTT: 34 ms
+[10] Code: 2.05 Content  RTT: 32 ms
+10/10 responses, median RTT 33 ms (min 32, max 36)
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/dashboard_coap.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/dashboard_coap.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+[*] CoAP Dashboard running.
+[*] Reaching the node through CoAP over Wi-Fi and the Border Router to [fda3:d62e:1c20:1:78b8:3ff3:d604:f49f]
+[*] Open http://localhost:5000 in your browser
+ * Serving Flask app 'dashboard_coap'
+ * Debug mode: off
+[CoAP] /act/valve = 0  (CBOR: a1617600)
+[CoAP] /env/temp = 26.56 C  (CBOR: a16174f94ea4)
+[CoAP] PUT /act/valve 1: 2.04 Changed
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] PUT /act/valve 0: 2.04 Changed
+[CoAP] /act/valve = 0  (CBOR: a1617600)
+[CoAP] PUT /act/valve 1: 2.04 Changed
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] PUT /act/valve 0: 2.04 Changed
+[CoAP] /act/valve = 0  (CBOR: a1617600)
+[CoAP] PUT /act/valve 1: 2.04 Changed
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] PUT /act/valve 0: 2.04 Changed
+[CoAP] /act/valve = 0  (CBOR: a1617600)
+[CoAP] /env/temp = 26.44 C  (CBOR: a16174f94e9c)
+[CoAP] /env/temp = 26.38 C  (CBOR: a16174f94e98)
+[CoAP] /env/temp = 26.31 C  (CBOR: a16174f94e94)
+Script iniciado en 2026-12-15 15:43:14-05:00 [TERM="xterm-256color" TTY="/dev/pts/6" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ source ~/zephyrproject/env.shsource ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ cd ~/4201327-iot_systems_design(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ cd ~/4201327-iot_systems_design
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ip -6 route | grep fda3(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ip -6 route | grep fda3
+fda3:d62e:1c20:1::/64 via fe80::d605:92ff:fe7b:3028 dev wlo1 proto ra metric 600 pref medium
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ping -c 10 10.227.100.62(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ping -c 10 10.227.100.62
+PING 10.227.100.62 (10.227.100.62) 56(84) bytes of data.
+64 bytes from 10.227.100.62: icmp_seq=1 ttl=64 time=15.9 ms
+64 bytes from 10.227.100.62: icmp_seq=2 ttl=64 time=8.68 ms
+64 bytes from 10.227.100.62: icmp_seq=3 ttl=64 time=9.99 ms
+64 bytes from 10.227.100.62: icmp_seq=4 ttl=64 time=8.38 ms
+64 bytes from 10.227.100.62: icmp_seq=5 ttl=64 time=8.10 ms
+64 bytes from 10.227.100.62: icmp_seq=6 ttl=64 time=7.32 ms
+64 bytes from 10.227.100.62: icmp_seq=7 ttl=64 time=6.10 ms
+64 bytes from 10.227.100.62: icmp_seq=8 ttl=64 time=11.8 ms
+64 bytes from 10.227.100.62: icmp_seq=9 ttl=64 time=6.15 ms
+64 bytes from 10.227.100.62: icmp_seq=10 ttl=64 time=7.63 ms
+--- 10.227.100.62 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9011ms
+rtt min/avg/max/mdev = 6.102/9.002/15.914/2.809 ms
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ source ~/zephyrproject/env.sh
+cd ~/4201327-iot_systems_design
+ping -6 -c 10 fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --count 10 get /env/temp
+python3 tools/dashboard_coap.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49fsource ~/zephyrproject/env.sh
+cd ~/4201327-iot_systems_design
+ping -6 -c 10 fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --count 10 get /env/temp
+python3 tools/dashboard_coap.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+PING fda3:d62e:1c20:1:78b8:3ff3:d604:f49f (fda3:d62e:1c20:1:78b8:3ff3:d604:f49f) 56 data bytes
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=1 ttl=63 time=262 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=2 ttl=63 time=74.8 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=3 ttl=63 time=33.8 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=4 ttl=63 time=34.0 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=5 ttl=63 time=33.3 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=6 ttl=63 time=171 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=7 ttl=63 time=37.6 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=8 ttl=63 time=32.9 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=9 ttl=63 time=439 ms
+64 bytes from fda3:d62e:1c20:1:78b8:3ff3:d604:f49f: icmp_seq=10 ttl=63 time=38.5 ms
+--- fda3:d62e:1c20:1:78b8:3ff3:d604:f49f ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9010ms
+rtt min/avg/max/mdev = 32.850/115.605/438.835/130.208 ms
+[1] Code: 2.05 Content  RTT: 108 ms
+Payload (CBOR): {'t': 25.75} [a16174f94e70]
+[2] Code: 2.05 Content  RTT: 444 ms
+[3] Code: 2.05 Content  RTT: 128 ms
+[4] Code: 2.05 Content  RTT: 32 ms
+[5] Code: 2.05 Content  RTT: 32 ms
+[6] Code: 2.05 Content  RTT: 35 ms
+[7] Code: 2.05 Content  RTT: 33 ms
+[8] Code: 2.05 Content  RTT: 49 ms
+[9] Code: 2.05 Content  RTT: 47 ms
+[10] Code: 2.05 Content  RTT: 44 ms
+10/10 responses, median RTT 46 ms (min 32, max 444)
+[*] CoAP Dashboard running.
+[*] Reaching the node through CoAP over Wi-Fi and the Border Router to [fda3:d62e:1c20:1:78b8:3ff3:d604:f49f]
+[*] Open http://localhost:5000 in your browser
+ * Serving Flask app 'dashboard_coap'
+ * Debug mode: off
+Address already in use
+Port 5000 is in use by another program. Either identify and stop that program, or start the server with a different port.
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f get /env/temp(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f get /env/temp
+[1] Error: Network error: ConRetransmitsExceeded
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ls -l ~/lab5_laptop.log(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ls -l ~/lab5_laptop.log
+-rw-rw-r-- 1 teo teo 15634 Dec 15 15:55 /home/teo/lab5_laptop.log
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ Mateo (3-NODO-S MAN4 + DS18B20 en su Ubuntu): (Cierra su monitor serie primero y en su repo corre):
+bash
+source ~/zephyrproject/env.sh
+cd ~/4201327-iot_systems_design/firmware/lab6_secure
+west build -p always -b esp32c6_devkitc/esp32c6/hpcore . -d build_s -- \
+  -DEXTRA_CONF_FILE=usb_console.conf \
+  -DEXTRA_DTC_OVERLAY_FILE="usb_console.overlay;sensors/ds18b20.overlay" \
+  -DCONFIG_LAB_PSK='"<clave-del-equipo>"'
+west flash -d build_s --esp-device /dev/ttyACM0
+(Si por algo salió /dev/ttyACM1 en vez de /dev/ttyACM0, que confirme con ls /dev/ttyACM*)(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ Mateo (3-NODO-S MAN4 + DS18B20 en su Ubuntu): (Cierra su monitor serie primero y en su repo corre):
+bash
+source ~/zephyrproject/env.sh
+cd ~/4201327-iot_systems_design/firmware/lab6_secure
+west build -p always -b esp32c6_devkitc/esp32c6/hpcore . -d build_s -- \
+  -DEXTRA_CONF_FILE=usb_console.conf \
+  -DEXTRA_DTC_OVERLAY_FILE="usb_console.overlay;sensors/ds18b20.overlay" \
+  -DCONFIG_LAB_PSK='"<clave-del-equipo>"'
+west flash -d build_s --esp-device /dev/ttyACM0
+(Si por algo salió /dev/ttyACM1 en vez de /dev/ttyACM0, que confirme con ls /dev/ttyACM*)
+bash: error de sintaxis cerca del elemento inesperado `3-NODO-S'
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$

@@ -1,0 +1,95 @@
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ source ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ cd ~/4201327-iot_systems_design
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/test_e2e.py fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> --valve fda3:d62e:1c20:1:4097:32f4:5c8a:9e6a
+=== SoilSense e2e suite: fda3:d62e:1c20:1:78b8:3ff3:d604:f49f ===
+
+[PASS] plain CoAP refused: no answer on UDP 5683
+[PASS] wrong key refused: no session
+[PASS] DTLS session: handshake 198 ms
+[PASS] /env/temp contract: 2.05 {'t': 24.4375}
+[PASS] /sys/health contract: 2.05 {'batt': 3292, 'rssi': -41, 'up': 528, 'hsfail': 4, 'ver': '1.0.0'}
+[PASS] valve round trip: open, read, close; avg 103 ms
+[PASS] unknown path -> 4.04: 4.04
+[PASS] bad valve payload -> 4.00: 4.00
+
+(waiting 10 s for the rate-limit window)
+[PASS] stress (20 paced GETs): 20/20 served, latency min/avg/max 35/167/1766 ms
+[PASS] burst -> 4.29: first 4.29 at request 9
+
+=== Summary ===
+  PASS  plain CoAP refused: no answer on UDP 5683
+  PASS  wrong key refused: no session
+  PASS  DTLS session: handshake 198 ms
+  PASS  /env/temp contract: 2.05 {'t': 24.4375}
+  PASS  /sys/health contract: 2.05 {'batt': 3292, 'rssi': -41, 'up': 528, 'hsfail': 4, 'ver': '1.0.0'}
+  PASS  valve round trip: open, read, close; avg 103 ms
+  PASS  unknown path -> 4.04: 4.04
+  PASS  bad valve payload -> 4.00: 4.00
+  PASS  stress (20 paced GETs): 20/20 served, latency min/avg/max 35/167/1766 ms
+  PASS  burst -> 4.29: first 4.29 at request 9
+
+10 passed, 0 failed
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_mqtt_bridge.py --psk <clave-del-equipo> --node north=fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --node south=fda3:d62e:1c20:1:4097:32f4:5c8a:9e6a
+[bridge] publishing to localhost:1883 under soilsense/#
+[north] session up, handshake 927 ms
+[north] soilsense/north/env <- {'t': 24.4375}
+[south] session up, handshake 1663 ms
+[south] soilsense/south/env <- {'t': 23.96875}
+[south] soilsense/south/health <- {'batt': 3278, 'rssi': -32, 'up': 1354, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3290, 'rssi': -39, 'up': 625, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.609375}
+[south] soilsense/south/env <- {'t': 25.140625}
+[north] soilsense/north/env <- {'t': 24.5}
+[south] soilsense/south/env <- {'t': 24.390625}
+[south] soilsense/south/health <- {'batt': 3277, 'rssi': -32, 'up': 1415, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3289, 'rssi': -39, 'up': 686, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.78125}
+[south] soilsense/south/env <- {'t': 24.296875}
+[north] soilsense/north/env <- {'t': 24.4375}
+[south] soilsense/south/env <- {'t': 25.03125}
+[south] soilsense/south/env <- {'t': 25.59375}
+[south] soilsense/south/env <- {'t': 24.78125}
+[south] soilsense/south/env <- {'t': 24.0}
+[south] soilsense/south/health <- {'batt': 3276, 'rssi': -28, 'up': 1476, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3288, 'rssi': -38, 'up': 746, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.484375}
+[north] soilsense/north/env <- {'t': 24.375}
+[south] soilsense/south/env <- {'t': 24.109375}
+[south] soilsense/south/env <- {'t': 24.640625}
+[south] soilsense/south/env <- {'t': 25.203125}
+[south] soilsense/south/env <- {'t': 24.5625}
+[north] soilsense/north/env <- {'t': 24.375}
+[south] soilsense/south/env <- {'t': 24.03125}
+[south] soilsense/south/health <- {'batt': 3275, 'rssi': -26, 'up': 1536, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3287, 'rssi': -38, 'up': 806, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.4375}
+[south] soilsense/south/env <- {'t': 24.046875}
+[south] soilsense/south/env <- {'t': 24.703125}
+[south] soilsense/south/env <- {'t': 25.296875}
+[north] soilsense/north/env <- {'t': 24.3125}
+[south] soilsense/south/env <- {'t': 24.546875}
+[south] soilsense/south/health <- {'batt': 3274, 'rssi': -27, 'up': 1596, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.859375}
+[north] soilsense/north/health <- {'batt': 3286, 'rssi': -38, 'up': 866, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.390625}
+[north] soilsense/north/env <- {'t': 24.3125}
+[south] soilsense/south/env <- {'t': 25.0}
+[south] soilsense/south/env <- {'t': 25.5}
+[south] soilsense/south/env <- {'t': 24.953125}
+[south] soilsense/south/env <- {'t': 24.34375}
+[south] soilsense/south/health <- {'batt': 3273, 'rssi': -27, 'up': 1656, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3285, 'rssi': -38, 'up': 926, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.625}
+[north] soilsense/north/env <- {'t': 24.3125}
+[south] soilsense/south/env <- {'t': 24.171875}
+[south] soilsense/south/env <- {'t': 24.765625}
+[south] soilsense/south/env <- {'t': 25.34375}
+[south] soilsense/south/env <- {'t': 24.65625}
+[north] soilsense/north/env <- {'t': 24.25}
+[south] soilsense/south/env <- {'t': 23.96875}
+[south] soilsense/south/health <- {'batt': 3272, 'rssi': -28, 'up': 1716, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3284, 'rssi': -37, 'up': 986, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.53125}
+[south] soilsense/south/env <- {'t': 25.046875}
+
+

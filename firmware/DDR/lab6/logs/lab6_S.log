@@ -1,0 +1,2764 @@
+Script iniciado en 2026-12-15 16:14:25-05:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure$ source ~/zephyrproject/env.shteo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure$ source ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure$ cd ~/4201327-iot_systems_design/firmware/lab6_secure/build_s(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure$ cd ~/4201327-iot_systems_design/firmware/lab6_secure/build_s
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure/build_s$ west espressif monitor -p /dev/ttyACM0west espressif monitor -p /dev/ttyACM0
+--- idf_monitor on /dev/ttyACM0 115200 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+[00:00:00.078,000] <inf> ieee802154_esESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200e706
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 728686cdc2ef6f77494eb43e92b509aba840b0a31b868f32714d50e5a833c859
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 16:11:06
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12fc8h ( 77768)
+I (boot): DRAM	: lma=00012ff0h vma=40812fe0h size=03ac4h ( 15044)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0ef34h ( 61236)
+I (boot): IROM	: lma=00030000h vma=42000000h size=6e0c0h (450752)
+I (boot): libc heap size 271 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+uart:~$ [00:00:00.079,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+uart:~$ [00:00:00.093,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+uart:~$ [00:00:00.093,000] <inf> fs_nvs: alloc wra: 1, d10
+uart:~$ [00:00:00.093,000] <inf> fs_nvs: data wra: 1, 654
+uart:~$ [00:00:00.501,000] <inf> ieee802154_esp32: Iface initialized
+uart:~$ ***** delaying boot 1500ms (per build configuration) *****
+uart:~$ *** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+uart:~$ WARNING: Using a potentially insecure PSA ITS encryption key provider.
+uart:~$ [00:00:02.001,000] <wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.
+uart:~$ [00:00:02.003,000] <inf> lab6_secure: SoilSense node ready: CoAPS /env/temp (ds18b20) and /act/valve on UDP 5684, PSK identity "soilsense-pilot". OpenThread commands start with "ot".
+uart:~$ [00:00:02.003,000] <inf> reading: Reading ds18b20 every 2 s
+uart:~$ uart:~$ # Lab 6 Tarea B
+#: command not found
+uart:~$ ot ifconfig up
+Done
+uart:~$ ot thread start
+Done
+uart:~$ [00:01:07.950,000] <inf> lab6_secure: Thread role: detached
+uart:~$ uart:~$ [00:01:35.658,000] <inf> lab6_secure: Thread role: child
+uart:~$ uart:~$ ot ipaddr
+fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+fde5:9930:380c:6952:0:ff:fe00:d402
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b
+fe80:0:0:0:fce6:2157:2f23:bda8
+Done
+uart:~$ [00:02:12.880,000] <inf> lab6_secure: Thread role: router
+uart:~$ uart:~$ [00:06:59.939,000] <inf> env_temp: GET /env/temp from fde5:9930:380c:6952:8221:cad1:4184:95d1: 2.05, 28.75 C, 1s old, Max-Age 59 (CBOR a16174f94f30)
+uart:~$ [00:06:59.962,000] <inf> env_temp: GET /env/temp from fde5:9930:380c:6952:8221:cad1:4184:95d1: 2.05, 28.75 C, 1s old, Max-Age 59 (CBOR a16174f94f30)
+uart:~$ [00:06:59.985,000] <inf> env_temp: GET /env/temp from fde5:9930:380c:6952:8221:cad1:4184:95d1: 2.05, 28.75 C, 1s old, Max-Age 59 (CBOR a16174f94f30)
+uart:~$ uart:~$ [00:07:17.116,000] <inf> valve: PUT /act/valve from fde5:9930:380c:6952:8221:cad1:4184:95d1 (CON): OPEN -> 2.04, CoAP 15 B, request 25 B
+uart:~$ uart:~$ --- 1 messages dropped ---
+[00:11:25.892,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ [00:11:25.927,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ [00:11:25.963,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ [00:11:26.000,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ [00:11:26.035,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ [00:11:26.073,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ [00:11:26.112,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ [00:11:26.147,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ uart:~$ uart:~$ [00:11:26.183,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+uart:~$ uart:~$ [00:13:30.772,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.06 C, 0s old, Max-Age 60 (CBOR a16174f94ec4)
+uart:~$ uart:~$ [00:15:37.177,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 26.38 C, 0s old, Max-Age 60 (CBOR a16174f94e98)
+uart:~$ uart:~$ [00:17:09.596,000] <inf> valve: GET /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: OPEN -> 2.05, CoAP 15 B, request 18 B
+uart:~$ [00:17:09.629,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (observe): 2.05, 26.06 C, 0s old, Max-Age 60 (CBOR a16174f94e84)
+uart:~$ uart:~$ [00:17:28.176,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): OPEN, no change -> 2.04, CoAP 15 B, request 25 B
+uart:~$ uart:~$ [00:17:55.074,000] <inf> env_temp: notify (heartbeat, CON): T=25.94 C, delta=0.12 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 1]
+uart:~$ uart:~$ [00:18:09.018,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): CLOSED -> 2.04, CoAP 15 B, request 25 B
+uart:~$ uart:~$ [00:18:40.121,000] <inf> env_temp: notify (heartbeat, CON): T=25.81 C, delta=0.12 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 2]
+uart:~$ uart:~$ [00:18:46.162,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): OPEN -> 2.04, CoAP 15 B, request 25 B
+uart:~$ uart:~$ [00:18:53.356,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): CLOSED -> 2.04, CoAP 15 B, request 25 B
+uart:~$ [00:18:53.966,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): OPEN -> 2.04, CoAP 15 B, request 25 B
+uart:~$ uart:~$ [00:19:25.167,000] <inf> env_temp: notify (heartbeat, CON): T=25.75 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 3]
+uart:~$ uart:~$ [00:20:10.213,000] <inf> env_temp: notify (heartbeat, CON): T=25.69 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 4]
+uart:~$ uart:~$ [00:20:55.259,000] <inf> env_temp: notify (heartbeat, CON): T=25.56 C, delta=0.12 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 5]
+uart:~$ uart:~$ [00:47:56.570,000] <inf> lab6_secure: Thread role: leader
+uart:~$ uart:~$ ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x4 (DOWNLOAD(USB/UART0/SDIO_FEI_FEO))
+Saved PC:0x4200e706
+waiting for download
+device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+Waiting for the device to reconnect
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400228ee
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 728686cdc2ef6f77494eb43e92b509aba840b0a31b868f32714d50e5a833c859
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 16:11:06
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12fc8h ( 77768)
+I (boot): DRAM	: lma=00012ff0h vma=40812fe0h size=03ac4h ( 15044)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0ef34h ( 61236)
+I (boot): IROM	: lma=00030000h vma=42000000h size=6e0c0h (450752)
+I (boot): libc heap size 271 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+HY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+$ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[00:00:00.078,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+uart:~$ $ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[00:00:00.091,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+uart:~$ $ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[00:00:00.091,000] <inf> fs_nvs: alloc wra: 1, ca0
+uart:~$ $ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[00:00:00.091,000] <inf> fs_nvs: data wra: 1, 780
+uart:~$ $ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[UUUUUUUUUUUUUUUUUDU
+UUUUUUUUUUUUUUUUUUUUUUUUUUUUESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x4 (DOWNLOAD(USB/UART0/SDIO_FEI_FEO))
+Saved PC:0x4200e706
+waiting for download
+device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+ �� ���Waiting for the device to reconnect
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4002465c
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800124
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800138
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800132
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800140
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800132
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800106
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4080011a
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800138
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800144
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800138
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800108
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800132
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800132
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800144
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800128
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40800142
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 4aed1d35bb24f505fb50c6a11467ff3e11c650eed47033fc1987d047363c2bb1
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x4 (DOWNLOAD(USB/UART0/SDIO_FEI_FEO))
+Saved PC:0x40800130
+waiting for download
+device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+�� �� ��Waiting for the device to reconnect
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40024740
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x7 (TG0_WDT_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40018bea
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+Checksum failure. Calculated 0x3c stored 0xb7
+ets_main.c 331

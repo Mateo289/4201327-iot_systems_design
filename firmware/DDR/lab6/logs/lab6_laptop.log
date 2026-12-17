@@ -1,0 +1,67 @@
+Script iniciado en 2026-12-15 16:19:40-05:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure/build_s$ source ~/zephyrproject/env.shteo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure/build_s$ source ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure/build_s$ cd ~/4201327-iot_systems_designcd ~/4201327-iot_systems_design
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f get /env/temp(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f get /env/temp
+[1] Error: Network error: NetworkError
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> --count 10 get /env/temp(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> --count 10 get /env/temp
+DTLS handshake: 164 ms
+[1] Code: 2.05  RTT: 37 ms
+Payload (CBOR): {'t': 27.8125} [a16174f94ef4]
+[2] Code: 2.05  RTT: 36 ms
+[3] Code: 2.05  RTT: 35 ms
+[4] Code: 2.05  RTT: 36 ms
+[5] Code: 2.05  RTT: 36 ms
+[6] Code: 2.05  RTT: 38 ms
+[7] Code: 2.05  RTT: 39 ms
+[8] Code: 2.05  RTT: 35 ms
+[9] Code: 2.05  RTT: 35 ms
+[10] Code: 2.05  RTT: 36 ms
+10/10 responses, median RTT 36 ms (min 35, max 39)
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk clave-falsa get /env/temppython3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk clave-falsa get /env/temp
+DTLS: handshake timed out after 10 s (wrong key, or server unreachable)
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> -v get /env/temp(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> -v get /env/temp
+      0.0 ms  -> ClientHello
+     57.4 ms  <- HelloVerifyRequest: a 32-byte cookie, proof we own our address
+     57.5 ms  -> ClientHello + cookie
+    110.5 ms  <- ServerHello, ServerHelloDone
+    110.9 ms  -> ClientKeyExchange (identity "soilsense-pilot"), ChangeCipherSpec, Finished
+    165.2 ms  <- ChangeCipherSpec, Finished: session up
+DTLS handshake: 165 ms
+[1] Code: 2.05  RTT: 35 ms
+Payload (CBOR): {'t': 27.0625} [a16174f94ec4]
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> get /env/temp python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> get /env/temp p
+DTLS handshake: 590 ms
+[1] Code: 2.05  RTT: 164 ms
+Payload (CBOR): {'t': 26.375} [a16174f94e98]
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ pkill -f dashboard_coap.py || true
+python3 tools/dashboard_coap.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo>(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ pkill -f dashboard_coap.py || true
+python3 tools/dashboard_coap.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo>
+[*] CoAP Dashboard running.
+[*] Reaching the node through CoAP over DTLS (PSK identity soilsense-pilot) to [fda3:d62e:1c20:1:78b8:3ff3:d604:f49f]:5684
+[*] Open http://localhost:5000 in your browser
+ * Serving Flask app 'dashboard_coap'
+ * Debug mode: off
+[CoAPS] Session up, handshake 201 ms
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] /env/temp = 26.06 C  (CBOR: a16174f94e84)
+[CoAPS] PUT /act/valve 1: 2.04
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] /env/temp = 25.94 C  (CBOR: a16174f94e7c)
+[CoAPS] PUT /act/valve 0: 2.04
+[CoAP] /act/valve = 0  (CBOR: a1617600)
+[CoAP] /env/temp = 25.81 C  (CBOR: a16174f94e74)
+[CoAPS] PUT /act/valve 1: 2.04
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAPS] PUT /act/valve 0: 2.04
+[CoAP] /act/valve = 0  (CBOR: a1617600)
+[CoAPS] PUT /act/valve 1: 2.04
+[CoAP] /act/valve = 1  (CBOR: a1617601)
+[CoAP] /env/temp = 25.75 C  (CBOR: a16174f94e70)
+^C(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> --timeout 8 --sessions 5 get /env/temp(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> --timeout 8 --sessions 5 get /env/temp
+session 1: up, handshake 783 ms
+session 2: up, handshake 671 ms
+session 3: up, handshake 173 ms
+session 4: handshake timed out after 8 s (wrong key, or server unreachable)
+session 5: handshake timed out after 8 s (wrong key, or server unreachable)
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ ^C
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$

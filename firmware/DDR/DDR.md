@@ -11,21 +11,42 @@
 | 1.1 | 2026-12-03 | Lab 2 completo: malla Thread de 3 routers, direcciones, costo por salto, prueba del tractor, ADR-002, roles Thread (Functional viewpoint). |
 | 1.2 | 2026-12-03 | Lab 3 completo: CoAP/CBOR, Observe, órdenes CON a la válvula, válvula dormida, tablero, ADR-003, ADR-004, contratos de la API en el ASD, diseño seguro de la válvula. |
 | 1.3 | 2026-12-04 | Lab 4 completo: sensor DS18B20 real, calidad de lectura, sensor muerto vs nodo muerto, confiabilidad, contrato con exactitud y frescura, primera auditoría de confiabilidad (§9), Tarea F. |
+| 1.4 | 2026-12-15 | Lab 5: Border Router (ESP32-S3 + RCP), OMR/SLAAC, NAT64, prueba con el OTBR apagado, ADR-005, Tablas A.3 y A.4 de ISO/IEC 30141. |
+| 1.5 | 2026-12-15 | Lab 6: CoAPS (DTLS 1.2 PSK), STRIDE, costo del handshake y de los bytes, captura del cable, ADR-006, RAID gestión de acceso, auditoría §9 con 7 filas. |
+| 1.6 | 2026-12-15 | Lab 7: `/sys/health` (OMD), puente CoAP → MQTT (RAID intercambio), flota en Grafana, simulacros en rojo, ADR-007, punto de vista Usage. |
+| 1.7 | 2026-12-17 | Lab 8 y versión final: Golden Master v1.0.0, suite de punta a punta 10/10, simulacros del caos, ADR-008, go/no-go, inventario de datos, caso de negocio, §8 con 6 puntos de vista, §9 final, §10 (Tabla 12). Pendientes declarados: arranque en frío, prueba de 12 h, video. |
 
 > Documento vivo: cada laboratorio actualiza las secciones correspondientes. La evidencia
-> de cada laboratorio (logs crudos, datos, gráficas y scripts) está en [`lab1/`](lab1/),
-> [`lab2/`](lab2/), [`lab3/`](lab3/) y [`lab4/`](lab4/).
+> de cada laboratorio (logs crudos, datos, gráficas, capturas y scripts) está en
+> [`lab1/`](lab1/), [`lab2/`](lab2/), [`lab3/`](lab3/), [`lab4/`](lab4/), [`lab5/`](lab5/),
+> [`lab6/`](lab6/), [`lab7/`](lab7/), [`lab8/`](lab8/) y [`hardware/`](hardware/); el índice de
+> cada una está en los Anexos A–H.
+>
+> **Política de evidencia:** cada número de este documento cita su log o su captura. Lo que se
+> midió en la consola del compañero y no quedó en un log de este repositorio se marca como
+> *bitácora de Juan*. Lo que no se midió se dice así ("no realizado", "no cronometrado") y
+> nunca se completa con un valor estimado presentado como medido.
+>
+> **Logs publicados:** los logs de los Labs 5–8 se limpiaron de códigos de escape de la terminal
+> (colores, títulos de ventana), y **la PSK del equipo se reemplazó por `<clave-del-equipo>`**,
+> para que el repositorio cumpla lo mismo que se verificó en el Lab 8 (`git grep` sin la clave).
 
 ---
 
 ## 1. Visión general del sistema
 
-*   **Tipo de sistema:** [ ] Component (Lab 1-2) | [x] System (Lab 3-6) | [ ] Environment (Lab 7-8)
+*   **Tipo de sistema:** [ ] Component (Lab 1-2) | [ ] System (Lab 3-6) | [x] Environment (Lab 7-8)
 *   **Descripción:** Nodo inalámbrico basado en ESP32-C6 (RISC-V, radio IEEE 802.15.4 a
     2,4 GHz) con Zephyr RTOS y OpenThread, firmware [`firmware/lab1_radio`](../lab1_radio).
     En el Lab 1 se caracteriza el enlace radio entre dos nodos — canal, ruido, RSSI y pérdida
     de paquetes contra distancia — para fijar el umbral de confiabilidad y el espaciamiento
     que después determina el número de nodos y el costo de una finca de SoilSense.
+*   **Estado final (Lab 8, v1.0.0):** una flota de nodos ESP32-C6 en malla Thread que miden la
+    temperatura del suelo (DS18B20) y manejan una válvula. Exponen `/env/temp`, `/act/valve` y
+    `/sys/health` por **CoAPS** (DTLS 1.2 PSK) y salen a Wi-Fi por un **Border Router**
+    (ESP32-S3 + RCP ESP32-C6, NAT64). Un **puente CoAP → MQTT** alimenta un broker local con
+    InfluxDB y **Grafana**. El firmware se congeló como **Golden Master v1.0.0**: reunión
+    automática a la red, watchdog, límite de tasa y válvula que falla cerrada.
 
 ### Placas e identificadores
 
@@ -80,12 +101,53 @@ cambió). Ambas placas se compilaron con `usb_console.conf/.overlay` en `build_u
 | **S** (nodo de campo) | QFN40 rev v0.2 (`acebe6fffeda33d0`) | ttyACM0 | **DS18B20 impermeable** (1-Wire): rojo → 3V3, negro → GND, amarillo → GPIO18, con el pull-up interno | `fd73:c03d:282a:2db2:b28b:f95c:7757:79a6` | router |
 | **C** (cliente) | QFN40 rev v0.0 (`404ccafffe48adb4`) | ttyACM1 | ninguno (temperatura simulada) | `fd73:c03d:282a:2db2:e9d2:e2a2:b9f0:b5dc` | leader |
 
+Cableado (evidencia de la Tarea A):
+
+| Placa S | Sonda conectada |
+|---|---|
+| ![Placa S](lab4/cableado_1.png) | ![Cableado de la sonda DS18B20](lab4/cableado_2.png) |
+
 **Red del Lab 4:** `OpenThread-6c54`, PAN ID `0x6c54`, **canal 25** (ADR-001), prefijo
 `fd73:c03d:282a:2db2::/64`, TX +20 dBm (por defecto). S se compiló con
 `-DEXTRA_DTC_OVERLAY_FILE="usb_console.overlay;sensors/ds18b20.overlay"` (`build_s/`) y C sin
 overlay de sensor (`build_c/`).
 
 ---
+
+### Placas de los Labs 5–8 (Border Router, CoAPS, telemetría y Golden Master)
+
+Los Labs 5 a 8 se ejecutaron el **2026-12-15** con un banco de **cuatro placas repartidas
+entre los dos portátiles del equipo**: tres cables USB de datos y uno solo de alimentación.
+El RCP no tiene consola, así que va en el cable de alimentación.
+
+![Las cuatro placas del banco](hardware/01_hardware_4_placas_c6_s3.jpg)
+
+| Papel (Labs 5–8) | Nombre en el tablero (Labs 7–8) | Placa | Identificadores | Conectada a | Firmware por lab |
+|---|---|---|---|---|---|
+| **RCP** (radio del OTBR) | — | ESP32-C6-WROOM-1 DevKit (puertos CH343 + USB nativo) | — (sin consola) | Cable de **solo alimentación** | `lab5_rcp` (Labs 5–8, sin cambios) |
+| **OTBR** (host) | — | **ESP32-S3-N16R8** (16 MB de flash, 8 MB de PSRAM octal) | Wi-Fi: `10.227.100.62`, `fe80::d605:92ff:fe7b:3028` | PC de Juan (puente CH343) | `lab5_border_router`; desde el Lab 8 con `autostart.conf` |
+| **S** (sensor + válvula) | `north` | ESP32-C6 QFN40 rev v0.2, 4 MB de flash integrada ("MAN4"), MAC `e8:f6:0a:fd:28:a4`, **con la sonda DS18B20 en GPIO18** | ML-EID `fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b` · OMR `fda3:d62e:1c20:1:78b8:3ff3:d604:f49f` | PC de Mateo (`/dev/ttyACM0`) | `lab4_sensors` → `lab6_secure` → `lab7_telemetry` → `lab8_golden`, todos con `ds18b20.overlay` |
+| **C** (cliente) | `south` | ESP32-C6 **Super Mini** (la placa B del Lab 2, MAC `10:51:db:1b:f8:34`) | extaddr `82cf0afbbe91fbc9` · ML-EID `fde5:9930:380c:6952:8221:cad1:4184:95d1` · OMR `fda3:d62e:1c20:1:4097:32f4:5c8a:9e6a` | PC de Juan | Igual que S, **sin sensor** (temperatura simulada) |
+
+**Red del Border Router (Labs 5–8):** `SoilSense-GFT`, PAN ID `0x5a17`, **canal 25**
+(ADR-001), prefijo mesh-local `fde5:9930:380c:6952::/64`, prefijo **OMR
+`fda3:d62e:1c20:1::/64`** y prefijo **NAT64 `fda3:d62e:1c20:2::/96`**. El dataset activo
+quedó guardado en el Anexo E.
+
+**Hotspot:** celular `vivo Y53s`, 2,4 GHz, canal Wi-Fi 6, WPA2-Personal, sin aislamiento
+de clientes. Portátil de Mateo (flota de los Labs 7–8): `10.227.100.115` en `wlo1`.
+
+**Dos versiones de Zephyr en el banco (hallazgo).** S se compiló en el PC de Mateo con
+Zephyr `v4.4.0-13939-g2f0bc11264a8`, la versión fijada por el curso. C y el OTBR se
+compilaron en el PC de Juan con **Zephyr `v4.5.0-rc3`**, como muestran sus arranques. Los dos
+binarios del Lab 8 son el mismo código fuente (`lab8_golden` v1.0.0), pero **no el mismo
+build**. Lo tratamos como una brecha de reproducibilidad del Golden Master en el ADR-008
+y en la §9.
+
+**Incidente de montaje (Lab 5).** El primer firmware de S lo compiló el PC de Juan **con
+el overlay del DHT22** en lugar del DS18B20. `soilsense stats` lo delató (`sensor: dht22`,
+`1193 failed (100.0 %)`). Se recompiló con `sensors/ds18b20.overlay` y desde entonces S lee
+sin fallos (`102 in 204 s: 0 failed`).
 
 ## 2. Bitácora de laboratorio y resúmenes para stakeholders
 
@@ -366,6 +428,357 @@ distinta:**
 
 ---
 
+### Lab 5: Border Router — la malla sale a Internet
+
+**Montaje:** OTBR de dos placas: la ESP32-S3-N16R8 (host, Wi-Fi) maneja por UART (Spinel,
+GPIO5→4 y GPIO4→5 cruzados, más GND) la radio de un ESP32-C6 con `lab5_rcp`. La S3 se unió
+al hotspot del celular y formó la red `SoilSense-GFT` en el canal 25. S y C pasaron a esa red
+con `ot dataset set active` (firmware `lab4_sensors`, que ya trae SLAAC). Evidencia en
+`lab5/` y en el Anexo E.
+
+| Resultado | Valor | Evidencia |
+|---|---|---|
+| La S3 habla con el RCP (Tarea A) | `ot rcp version` → `OPENTHREAD/4a8d33459; Zephyr; Dec 15 2026 09:55:38`; `ot version` → `OPENTHREAD/4a8d33459; Zephyr; Dec 15 2026 10:16:58`; arranque con `Found 8MB PSRAM device` | Consola de la S3 (bitácora de Juan) |
+| Wi-Fi y border routing (Tarea B) | `wifi status`: COMPLETED, 2,4 GHz, canal 6, WPA2-PSK, RSSI −34 a −45 dBm. `ot state` = **leader**, `ot br state` = **running**, NAT64 `PrefixManager: Active`, `Translator: Active` | Consola de la S3; `lab5/02_lab5_hotspot_vivo_y53s_24ghz.jpg` |
+| Prefijo que anuncia el OTBR | **OMR `fda3:d62e:1c20:1::/64`**, flags **`paros`**, preferencia `low`, publicado por `d400` (el OTBR). Es una **ULA** (`fd…`): el hotspot no delega un prefijo global (sin DHCPv6-PD), así que el OTBR genera uno propio | `ot br omrprefix`, `ot netdata show` |
+| Sin Wi-Fi no hay prefijo | Antes de conectar la S3 al hotspot, `ot netdata show` en S tenía `Prefixes:` y `Routes:` **vacíos** y S solo tenía 3 direcciones. El border routing arranca solo cuando hay enlace de subida | Consola de S, 14:15 |
+| S y C en la red del OTBR (Tarea C) | Router table del OTBR: **OTBR** ID 53 `0xd400` (leader), **S** ID 51 `0xcc00`, **C** ID 48 `0xc000`, todos con LQ 3/3. Child table vacía: los tres son routers | `ot router table`, `ot child table` (S3) |
+| La dirección nueva de S | **OMR `fda3:d62e:1c20:1:78b8:3ff3:d604:f49f`**, por SLAAC sobre el prefijo que el leader distribuyó en el Network Data | `ot ipaddr` de S (anotado en §4) |
+| RTT dentro de la malla, C → S (16 B × 10) | **13,3 ms** promedio (12 / 19 ms), 0 % de pérdida. El Lab 3 midió 12,0 ms | Consola de C (bitácora de Juan) |
+| Ruta del portátil hacia la malla (Tarea D) | `fda3:d62e:1c20:1::/64 via fe80::d605:92ff:fe7b:3028 dev wlo1 proto ra metric 600`: la instaló el **kernel del portátil** a partir del **Route Information Option (RFC 4191)** que el OTBR anuncia en sus RA por Wi-Fi | `ip -6 route` del portátil |
+| Wi-Fi, portátil → OTBR, ahorro **activado** | **291,8 ms** promedio (54,2 / 1 051,9 ms, σ 223,7 ms) y **5 respuestas duplicadas** | `ping -c 10 10.227.100.62`, 15:42 |
+| Wi-Fi, portátil → OTBR, ahorro **desactivado** | **9,00 ms** promedio (6,10 / 15,9 ms, σ 2,8 ms; mediana 8,2 ms), 0 %. Una serie anterior, a las 14:31, dio 7,69 ms (4,74 / 9,89 ms) | `lab5_laptop.log` (15:43) |
+| Portátil → S, `ping -6` | **115,6 ms** promedio (32,9 / 438,8 ms); **mediana 38 ms**: 7 de 10 entre 33 y 39 ms y 3 ráfagas de 171, 262 y 439 ms. (A las 15:33, antes de apagar el ahorro: 214 ms de promedio, 34–1 053 ms) | `lab5_laptop.log` |
+| Portátil → S, 10 GET CoAP `/env/temp` | **33 ms** de mediana (32 / 36 ms), **10/10 `2.05`**, `{'t': 26.5625}` `a16174f94ea4`. Repetición a las 15:54: 46 ms de mediana (32 / 444 ms) | `lab5_laptop.log`; S registra los GET (`lab5_S.log`, 00:11:34) |
+| Tablero en el celular | `http://10.227.100.115:5000` en el celular: "Connected. Receiving CoAP Observe notifications", CBOR `a16174f94ea4` (6 B), **Open → `Valve: open`**. **Línea de S para ese PUT:** `PUT /act/valve from fd7e:e766:9e:7423:5138:2943:9889:8e73 (CON): OPEN -> 2.04, CoAP 13 B, request 23 B` (00:12:01); después, 5 PUT más alternando CLOSED/OPEN | Foto `lab5/04_…jpg` (15:36); `lab5_S.log` l. 98–103 |
+| NAT64, S → 8.8.8.8 (`ot ping 8.8.8.8 16 10`, Tarea E) | `Pinging synthesized IPv6 address: fda3:d62e:1c20:2:0:0:808:808` = prefijo NAT64 `/96` + `8.8.8.8` (`0808:0808`). **78,5 ms** promedio (54 / 106 ms), 10/10, `hlim=115` | `lab5_S.log` l. 107–119; ruta `fda3:d62e:1c20:2::/96 sn low d400` en `ot netdata show` |
+| OTBR apagado (Tarea F) | **C → S `PUT /act/valve 1` por mesh-local: `2.04`**, `a1617601`. S lo registra: `PUT /act/valve from fde5:9930:380c:6952:8221:cad1:4184:95d1 (CON): OPEN -> 2.04, request 18 B` (00:15:12.758). El GET del portátil **falla**: no hay ruta hacia la malla | `lab5_S.log` l. 122; consola de C (bitácora de Juan) |
+| OTBR de vuelta | Con `autostart.conf` la S3 se reconecta sola al Wi-Fi y a Thread: vuelve como **leader** con `br state` = running, sin volver a pegar el dataset (solo hay que repetir `wifi ps off`) | Consola de la S3 |
+
+| Tablero en el celular (Tarea D, 15:36) | Hotspot en 2,4 GHz (Tarea B) |
+|---|---|
+| <img src="lab5/04_lab5_dashboard_coap_telefono_ok.jpg" width="260"> | <img src="lab5/02_lab5_hotspot_vivo_y53s_24ghz.jpg" width="260"> |
+
+**Tres incidentes que dejaron lección:**
+1. **`4.04 Not Found` en todos los GET.** En S había quedado activo `ot coap start`. Ese
+   servidor CoAP de la consola de OpenThread ocupa el puerto UDP 5683 y no tiene recursos,
+   así que respondía `4.04` a todo. Con `ot coap stop`, el firmware volvió a atender
+   (`2.04` al PUT) (`lab5/03_lab5_diagnostico_404_ot_coap_conflict.jpg`). **Regla:**
+   `ot coap start` solo en el cliente, nunca en el servidor.
+2. **El primer firmware de S traía el overlay del DHT22** (§1): 100 % de lecturas
+   fallidas. Se recompiló con el del DS18B20.
+3. **S se separó de la red a las 15:55.** Un GET del portátil terminó en
+   `ConRetransmitsExceeded`, y el log de S muestra por qué: `Thread role: leader` a las
+   00:25:36 (`lab5_S.log` l. 134). S formó una partición propia y quedó fuera del alcance
+   del OTBR. Se recuperó al reiniciarla con el firmware del Lab 6.
+
+**Limitaciones de las medidas (declaradas):**
+- La serie con el ahorro **activado** (291,8 ms, 15:42) se tomó fuera de `script` y está
+  transcrita de la terminal. Las demás están en `lab5_laptop.log`.
+- La serie portátil → S de las 15:54 se tomó **con el ahorro ya apagado** (el ping al OTBR
+  de las 15:43 dio 9 ms), pero tiene tres ráfagas de 171–439 ms, del mismo tipo que las del
+  OTBR con el ahorro encendido. Su promedio (115,6 ms) queda dominado por esas tres
+  muestras, así que en §6 la latencia que agrega el OTBR se calcula **con medianas y con
+  promedios**, y se declaran las dos.
+- Los PUT del celular llegan a S con la dirección del **portátil**
+  (`fd7e:e766:9e:7423:…`, una ULA que el OTBR anuncia en el Wi-Fi), porque el tablero es un
+  proxy: el celular habla HTTP con el portátil y el portátil habla CoAP con S. El valor
+  `a16174f94ea4` de la foto y el de los GET de S (00:11:34) es el mismo.
+- El error exacto del GET del portátil con el OTBR apagado **no quedó capturado**: esa
+  terminal no tenía activo el entorno de Python (`No module named 'aiocoap'`).
+
+#### Para Daniela (agricultora)
+
+**Sí: desde su celular ya puede ver el campo y abrir la válvula**, siempre que el celular
+esté en la red Wi-Fi de la finca (por ahora, el hotspot). Lo probamos: el tablero mostró la
+temperatura real del suelo y el botón **Abrir** abrió la válvula (foto de su pantalla en
+`lab5/`).
+
+- **¿Qué tan rápido?** Una lectura tarda **≈ 33 ms** desde el portátil (mediana de 10; 46 ms
+  en una repetición). En el celular la respuesta es instantánea a simple vista. Si el Wi-Fi de la caja nueva está
+  en ahorro de energía, la espera sube a **≈ 0,3 s** y a veces a 1 s, y por eso lo dejamos
+  apagado.
+- **¿Y si la caja nueva (el Border Router) se daña?** Lo probamos desenchufándola:
+  - **su celular deja de ver el campo**, porque la caja es la única puerta entre el Wi-Fi y
+    la malla;
+  - **la válvula sigue obedeciendo** a quien esté en el campo: una orden desde otro nodo de
+    la malla se cumplió (`2.04`) con la caja apagada. La malla no depende de la caja para
+    funcionar, solo para salir de ella.
+- **Al volver la luz**, la caja se reconecta sola al Wi-Fi y a la malla, sin que nadie
+  tenga que configurarla.
+- **Ojo (lo arregla el Lab 6):** hoy cualquier persona conectada al mismo Wi-Fi podría leer
+  la temperatura y abrir la válvula. No comparta la clave del hotspot hasta el próximo lab.
+
+---
+
+### Lab 6: CoAPS — un candado en los bytes
+
+**Montaje:** la misma red del Lab 5. S y C con `lab6_secure`: el servidor CoAP pasa a
+**DTLS 1.2 en UDP 5684**, con `TLS_PSK_WITH_AES_128_CCM_8`, identidad `soilsense-pilot` y la
+clave del equipo. La clave es `-DCONFIG_LAB_PSK` en la línea de compilación (en el Lab 8 pasa a
+`secrets.conf`). El puerto 5683 queda cerrado. Evidencia en `lab6/` y en el Anexo F.
+
+**Tarea A (STRIDE, escrita a las 16:15 del 15-dic, antes de la Tarea B):** ver la tabla
+STRIDE en el ADR-006 (§3).
+
+| Prueba (Tarea B) | Resultado | Evidencia |
+|---|---|---|
+| CoAP sin cifrar, portátil → S | **Rechazado**: `Network error: NetworkError` (el 5683 está cerrado) | `lab6_laptop.log` |
+| CoAP sin cifrar, C → S (`ot coap get`) | **Rechazado**: `ResponseTimeout` | Consola de C (bitácora de Juan) |
+| CoAPS con la clave del equipo, C → S | **Servido**: 3 GET `2.05` (28,75 °C), PUT `OPEN -> 2.04`, `request 25 B` | `lab6/logs/lab6_S_consola.txt` l. 135–138 (S registra la ML-EID de C) |
+| CoAPS con la clave del equipo, portátil → S | **Servido**: handshake de **164 ms** y 10/10 `2.05`, `{'t': 27.8125}` | `lab6_laptop.log`; `lab6_S_consola.txt` l. 140–148 |
+| CoAPS con una clave incorrecta, portátil → S | **Rechazado en silencio**: `DTLS: handshake timed out after 10 s`. **S no imprime nada** | `lab6_laptop.log`; ninguna línea en S |
+| CoAPS con una clave incorrecta, C → S | **Rechazado**: `10 002 ms (-116)` | Consola de C (bitácora de Juan) |
+
+| Costo del candado (Tareas C y D) | Valor | Evidencia |
+|---|---|---|
+| Handshake **dentro de la malla**, C → S | **100 ms**; GET en la sesión de 22–23 ms; PUT de 23 ms | Consola de C; la separación de 23 ms entre los 3 GET de C en S (`.939 → .962 → .985`) lo confirma |
+| Handshake **a través del OTBR**, portátil → S | **164 / 165 ms** (590 ms en un intento con Wi-Fi lento; 201 ms del tablero) | `lab6_laptop.log` |
+| Vuelos del handshake (`-v`) | **6 vuelos = 3 idas y vueltas de ≈ 55 ms**: ClientHello → HelloVerifyRequest (cookie de 32 B) → ClientHello + cookie → ServerHello + ServerHelloDone → ClientKeyExchange + ChangeCipherSpec + Finished → ChangeCipherSpec + Finished | `lab6_laptop.log` |
+| GET en una sesión abierta, portátil → S | **36 ms** de mediana (35 / 39 ms, 10/10). En el Lab 5, sin cifrar: 33 ms (y 46 ms en una serie con ráfagas del Wi-Fi). El cifrado no agrega una diferencia medible | `lab6_laptop.log` |
+| Captura del cable | 9 paquetes UDP/5684: 6 del handshake (**67 → 60 → 99 → 120 → 109 → 67 B**), GET cifrado de **46 B**, respuesta de **48 B** y alerta de cierre de **31 B**. **`a1 61 74` no aparece en ningún byte** (búsqueda binaria: `False`) | `lab6.pcap`; `lab6/wireshark_appdata.png` |
+| Bytes que agrega DTLS por mensaje | **29 B** = 13 (encabezado del registro) + 8 (nonce explícito) + 8 (etiqueta CCM-8). GET: 17 + 29 = 46; respuesta: 19 + 29 = 48; alerta: 2 + 29 = 31 | Wireshark: `Length: 33` = 8 + 17 + 8 |
+| Clientes a la vez (Tarea F, opcional) | **4 sesiones** (`CONFIG_NET_SOCKETS_TLS_MAX_SESSION_CONTEXTS=4`): las sesiones 1–3 abrieron (783 / 671 / 173 ms) y la 4.ª y la 5.ª agotaron el tiempo a los 8 s. El cuarto lugar lo ocupaba la sesión abandonada del tablero, que expira a los 120 s | `lab6_laptop.log` |
+| Tablero cifrado (Tarea E) | `[CoAPS] Session up, handshake 201 ms`; 5 PUT `2.04` registrados en S (`OPEN`/`CLOSED`, 00:17:28 → 00:18:53, `request 25 B`) | `lab6_laptop.log`; `lab6_S_consola.txt` l. 151–159 |
+
+![Wireshark: registro Application Data desplegado](lab6/wireshark_appdata.png)
+
+**Pendiente de evidencia:** la captura de pantalla del celular con el tablero cifrado (Tarea
+E). Los PUT de S llegan desde la dirección del portátil porque el tablero es un proxy, así
+que el log por sí solo no prueba que el clic vino del celular.
+
+**Nota de reproducibilidad:** en la Tarea F se escribió por error la ruta `/env/tempmp`. La
+prueba solo cuenta handshakes, así que el resultado (4 lugares) no cambia.
+
+#### Para Edward (Seguridad)
+
+**El atacante del Wi-Fi de invitados ya no puede leer la temperatura ni falsificar una
+apertura de la válvula.** Lo comprobamos atacando nosotros mismos:
+
+- **Leer o mandar sin la clave:** el CoAP normal (puerto 5683) ya no existe en los nodos; la
+  petición no recibe respuesta (portátil y C).
+- **Con una clave adivinada:** el nodo no responde nada y el atacante solo ve que se le agota
+  el tiempo (10 s). El nodo ni siquiera registra la petición, así que no gasta trabajo en ella.
+- **Con la clave del equipo:** las lecturas y las órdenes a la válvula funcionan desde la
+  malla y desde el portátil a través del Border Router.
+- **Lo que vería en el aire:** capturamos el Wi-Fi durante una lectura y **la lectura no
+  aparece en ningún byte**. Solo se ve que hubo 2 mensajes de 46 y 48 B al puerto 5684.
+
+**Lo que cuesta el candado:**
+- **Abrir la sesión** toma 3 idas y vueltas: **100 ms** dentro de la malla y **≈ 165 ms**
+  desde el portátil, 18 veces por debajo de la meta de 3 s.
+- **Cada mensaje** carga **29 B** extra, que todavía caben en una trama de radio.
+- **Con la sesión abierta**, una lectura tarda lo mismo que sin cifrar (**36 ms**).
+- **Regla de operación:** abrir la sesión una vez y mantenerla. Un handshake por lectura
+  multiplicaría el costo por ~4 (§6).
+
+**Lo que todavía no cubre:**
+- **La clave es una sola para toda la finca:** quien la saque de un nodo robado puede
+  hablarle a todos, y no se puede revocar un solo nodo (ADR-006).
+- **Un nodo solo atiende a 4 clientes a la vez**, así que alguien con la clave puede ocupar
+  los cupos (fila DoS del STRIDE).
+- **La consola USB de cada placa sigue sin contraseña.**
+
+---
+
+### Lab 7: La flota se reporta sola
+
+**Montaje:** S (`north`) y C (`south`) con `lab7_telemetry` y la clave del equipo. Al Lab 6
+se le suma el recurso **`/sys/health`**: batería (simulada), RSSI del enlace, uptime y
+handshakes DTLS fallidos, en CBOR y observable. En el portátil de Mateo corre la flota en
+Docker (**Mosquitto :1883, InfluxDB :8086, Telegraf, Grafana :3000**) y el **puente
+`coap_mqtt_bridge.py`**: una sesión DTLS por nodo, que observa `/env/temp` y
+`/sys/health` y republica en JSON en `soilsense/<nodo>/env` y `soilsense/<nodo>/health`.
+Evidencia en `lab7/` y en el Anexo G.
+
+| Resultado | Valor | Evidencia |
+|---|---|---|
+| `health` en la consola de S | `batt: 3299 mV (simulated)`, `rssi: -41 dBm`, `up: 62 s`, `hsfail: 0`, `period: 60 s` | `lab7_S.log` |
+| `GET /sys/health` por CoAPS, decodificado | `{'batt': 3294, 'rssi': -41, 'up': 375, 'hsfail': 0}`. **Payload CBOR de 30 B**: `a4` (mapa de 4) · `64 "batt" 19 0cde` (3294) · `64 "rssi" 38 28` (−1 − 40 = −41) · `62 "up" 19 0177` (375) · `66 "hsfail" 00` (0). Otro GET a las 17:5x: `{'batt': 3264, 'rssi': -40, 'up': 2194, 'hsfail': 4}`, handshake de 190 ms, RTT de 41 ms | El primero, transcrito de la terminal (handshake de 1 485 ms, RTT de 43 ms); el segundo, `lab7/logs/lab7_laptop.log` |
+| Tamaño de la notificación | **≈ 43 B de CoAP** = 30 B de CBOR + ≈ 13 B de encabezado, token y opciones (la misma diferencia que se mide en el Lab 8: 39 B de CBOR → 52 B de CoAP). Las líneas `notify /sys/health (CON): CoAP n B` están en `lab7_S.log` | `lab7_S.log`; `lab8/logs/lab8_S_consola_e2e.txt` l. 66 |
+| Periodo de reporte | **60 s** (`period: 60 s`, ADR-007) | `health` en S y C |
+| El broker, en JSON | `soilsense/north/health {"batt": 3287, "rssi": -40, "up": 781, "hsfail": 0}` y lo mismo para `south` (`{"batt": 3270, "rssi": -32, …}`); `soilsense/north/env {"t": 24.125}` | `mosquitto_sub -t 'soilsense/#' -v` (Anexo G) |
+| Tablero Grafana | **2 de 2 nodos** en verde en el portátil y en el celular (`http://10.227.100.115:3000`), con 0 handshakes fallidos | `lab7/05`, `06`, `07`, `grafana_primera_vista.png` |
+
+**Simulacros (Tarea D).**
+
+| Simulacro | Acción | Lo que mostró el tablero | Tiempo de la acción al rojo | Evidencia |
+|---|---|---|---|---|
+| 1. Nodo en silencio | Juan desconectó la alimentación de C (`south`) | `south` en **rojo** ("Seconds since the last report" > 150 s) mientras `north` siguió en verde (23 s) | **No cronometrado** (no se anotó la hora de la desconexión). Por diseño: 150 s de umbral + ≤ 10 s de refresco = **≤ 160 s < 3 min** | `lab7/08`, `09` (17:39) |
+| 2. Batería baja | `health batt 2900` en C | `south` cae a **2 895 mV en rojo** (< 3 000 mV); `north` sigue en 3 266 mV | **No cronometrado**. Por diseño: ≤ 60 s (próximo reporte) + ≤ 10 s | `lab7/11`, `12`, `16` |
+| 3. Clave incorrecta | `coap_client.py --psk wrong` contra `north` a las **17:58:49** | `hsfail` de `north`: **8 → 12** en el reporte de las **18:00:00** | **71 s** (+ ≤ 10 s de refresco de Grafana) | `lab7_drills.log`; `lab7/13`, `14`, `grafana_hsfail_y_bateria_rojo.png` |
+| 4. Reinicio | RST en C (`south`) | El uptime de `south` cae de 30 a **11 min** | **No cronometrado**. Medido en el Lab 8 con el mismo puente: **97–135 s** hasta volver a reportar | `lab7/12`, `15` |
+
+| Flota en verde (portátil) | Nodo callado: south en rojo | Batería baja: 2 895 mV | `hsfail` = 8 en rojo | Puente detenido: todos en rojo |
+|---|---|---|---|---|
+| <img src="lab7/grafana_primera_vista.png" width="220"> | <img src="lab7/08_lab7_drill1_nodo_silencioso_rojo_4min.jpg" width="150"> | <img src="lab7/11_lab7_drill2_bateria_baja_2895mv_rojo.jpg" width="150"> | <img src="lab7/14_lab7_drill3_hsfail_rojo_north_8.jpg" width="150"> | <img src="lab7/10_lab7_diagnostico_bridge_caido_ambos_rojos.jpg" width="150"> |
+
+**Lo que aprendimos de los simulacros:**
+1. **Una sonda con clave incorrecta suma 4 al contador, no 1.** El cliente reenvía su
+   ClientHello durante los 10 s que espera, y S cuenta cada intento (4 → 8 → 12; el Lab 8
+   lo confirma con `DTLS handshake failed … 1, 2, 3, 4 so far`).
+2. **Si se apagan todos a la vez, el problema no está en los nodos.** A las 17:41 se detuvo
+   el puente (`pkill`) y a las 17:47 **los dos** nodos estaban en rojo, congelados en su
+   último valor (`lab7/10`). Un solo nodo en rojo es un problema de ese nodo o de su enlace;
+   todos en rojo, del puente, del broker o del Border Router.
+3. **Incidente: se agotó la tabla de observadores de S.** Cada nodo admite **4 observadores**
+   (`CONFIG_COAP_SERVICE_OBSERVERS=4`) y cada puente ocupa 2. Hubo dos o tres puentes
+   corriendo a la vez y, al matarlos, sus observaciones **quedaron registradas en S**. El
+   puente nuevo ya no conseguía observar y entró en un bucle de reconexión cada ≈ 1 s
+   (`[north] no notification for 150 s: registering again`, 75 veces en ≈ 1 min,
+   `lab7/bridge_incidente_observers.txt`). Se resolvió con un solo puente cuando las
+   observaciones viejas expiraron. Es una **denegación de servicio sobre la visibilidad**
+   que no necesita la clave: basta con abrir observaciones y abandonarlas (§9).
+4. **Una vez la ruta RA no llegó al portátil**: `Network is unreachable`, aunque el
+   portátil seguía en el hotspot. Se agregó a mano con
+   `ip -6 route add fda3:d62e:1c20:1::/64 via fe80::d605:92ff:fe7b:3028 dev wlo1`.
+
+**Tarea E (opcional, broker en la nube con TLS): no realizada.**
+
+#### Para Gustavo (producto)
+
+**Sí: la salud de toda la flota cabe en una sola pantalla.** Grafana muestra por nodo:
+- cuánto hace que reportó (verde < 150 s);
+- su batería (rojo < 3 000 mV);
+- la calidad de su enlace (RSSI);
+- los intentos de acceso con una clave incorrecta;
+- cuánto lleva encendido.
+
+Lo vimos en el portátil y en un celular, y las cuatro fallas provocadas se vieron en rojo.
+
+**El camino de una lectura, salto por salto:**
+1. La **sonda DS18B20** entrega la temperatura al ESP32-C6 por 1-Wire.
+2. El **nodo** la codifica en CBOR (6 B), la cifra con DTLS y la envía como notificación
+   **CoAP Observe**, dentro de un paquete IPv6 comprimido con 6LoWPAN, por la **malla
+   Thread** (802.15.4, canal 25).
+3. El **Border Router** (radio C6 + ESP32-S3) la pasa al **Wi-Fi** sin abrirla: solo enruta.
+4. El **puente** en el portátil descifra la sesión DTLS, decodifica el CBOR y lo vuelve a
+   publicar como **JSON en MQTT** (`soilsense/north/env`).
+5. El **broker Mosquitto** la reparte a quien esté suscrito.
+6. **Telegraf** la guarda en **InfluxDB**.
+7. **Grafana** la consulta y la dibuja en su pantalla.
+
+**Costo y riesgo:**
+- Los reportes de salud cuestan unos **13 s de radio al día por nodo** (ADR-007), es decir,
+  nada frente a la batería.
+- **El puente es un punto único de falla para ver la finca, pero no para regarla:** si se
+  cae, el tablero se pone todo en rojo, pero las válvulas siguen obedeciendo dentro de la
+  malla.
+
+---
+
+### Lab 8: El Golden Master — sobrevivir al guion del caos
+
+**Montaje:** S (`north`) y C (`south`) con **`lab8_golden` v1.0.0**: el nodo del Lab 7 más
+1. la clave en `secrets.conf`, que git ignora;
+2. la versión dentro de `/sys/health`;
+3. la reunión automática a la red al arrancar;
+4. un límite de **8 peticiones por cliente cada 10 s** (`4.29`);
+5. la **válvula a prueba de fallos** (se cierra sola a los 30 s sin vecinos);
+6. un **watchdog** de 10 s.
+
+El OTBR se recompiló con `autostart.conf` (Wi-Fi y dataset guardados en flash). Evidencia en
+`lab8/` y en el Anexo H.
+
+| Resultado | Valor | Evidencia |
+|---|---|---|
+| Arranque del Golden Master (Tarea A) | `SoilSense Golden Master v1.0.0` → `Watchdog armed: 10 s, hardware fallback on` → `Rejoining the stored Thread network` → `child` a los **2,5 s** → `router` a los **89,6 s**, **sin escribir ningún comando** | `lab8/logs/lab8_S_consola_e2e.txt` l. 46–53 (S); arranque de C con la misma línea |
+| Versión en la telemetría | `/sys/health` = `{…, 'ver': '1.0.0'}`: 39 B de CBOR, **52–55 B de CoAP** | `lab8_S_consola_e2e.txt` l. 66, 72; `lab8_e2e.log` |
+| La clave fuera de git | `git check-ignore -v` → `.gitignore:28:firmware/*/secrets.conf`; `git grep -n '<clave>'` → **sin resultados** | Terminal del portátil, 18:4x |
+| Suite de punta a punta (Tarea D) | **10 passed, 0 failed**: 5683 rechazado · clave incorrecta rechazada · handshake de 198 ms · contrato de `/env/temp` · contrato de `/sys/health` · ida y vuelta de la válvula en **103 ms** · `4.04` · `4.00` · estrés **20/20, 167 ms** de promedio (35 / 1 766 ms) · **primer `4.29` en la petición 9** | `lab8/logs/lab8_e2e_y_bridge.txt` |
+| El límite de tasa en el nodo (Tarea B) | 8 GET atendidos entre 00:09:42.031 y 00:09:43.419; del 9.º en adelante, `<wrn> rate_limit: 4.29 to … over 8 requests in 10 s, retry in 9 s` (×4) | `lab8_S_consola_e2e.txt` l. 94–105 |
+| Válvula a prueba de fallos (Tarea B) | C abre la válvula de S (`PUT … OPEN -> 2.04`, 00:19:43.578); se niegan los 2 vecinos de S con `ot macfilter addr denylist` (entre 00:21:38 y 00:22:23); **`Thread role: leader` a las 00:24:24.236**; **`FAILSAFE: no neighbour for 30 s with the valve open: closing it` a las 00:24:54.861** | Consola de S (Anexo H) |
+| Pentest: clave de red Thread falsa | C con `networkkey 00112233…eeff`: queda como **leader de una partición propia**, `ot partitionid` **685116508** contra **1229917245** de la red, `ot neighbor table` vacía | Consola de C (bitácora de Juan); `partitionid` de S verificado |
+| Pentest: clave DTLS falsa con el tablero abierto | `hsfail` sube **0 → 4** en el reporte siguiente y se pone en rojo | `lab8_S_consola_e2e.txt` l. 67–70; `lab8_drills.log` |
+
+**Qué falla responde cada mecanismo del Golden Master (Tarea A, leído en `firmware/lab8_golden/src`):**
+
+| Mecanismo (archivo) | Falla que responde | Visto en el banco |
+|---|---|---|
+| Clave en `secrets.conf` + `CONFIG_LAB_PSK` sin valor por defecto (`Kconfig`) | La clave publicada en git o en un binario de ejemplo (en el Lab 6 el Kconfig traía un valor por defecto) | `git check-ignore`, `git grep` vacío |
+| Versión (`VERSION` 1.0.0, `ver` en `/sys/health`) | No saber qué binario corre en cada nodo del campo | `'ver': '1.0.0'` en Grafana y en la suite |
+| Reunión automática a la red (`thread_autostart`) | Un nodo que, tras un corte de luz, queda con la radio apagada hasta que alguien escriba `ot thread start` (el `MANUAL_START` de los Labs 1–7) | `Rejoining the stored Thread network` → `router` sin comandos |
+| Límite de tasa por cliente (`rate_limit.c`) | Un cliente (o atacante con la clave) que satura el nodo con peticiones y agota CPU, radio y batería | `4.29` desde la petición 9 |
+| Válvula a prueba de fallos (`valve.c`) | Una válvula abierta en un nodo aislado que nunca recibe el "cierra" (la falla grave del Lab 3) | `FAILSAFE … closing it` |
+| Watchdog de tareas con respaldo por hardware (`watchdog.c`) | Firmware colgado (bloqueo de la cola de trabajo o del hilo de lectura) que deja el nodo vivo pero mudo | `health stall` → `rst:0xc (SW_CPU)` |
+
+**Simulacros del caos (Tarea C), mirando solo el tablero y los logs:**
+
+| # | Simulacro | Qué se hizo | Resultado | Meta |
+|---|---|---|---|---|
+| 1 | Arranque en frío | **No realizado** en el orden del SOP (todo apagado; el OTBR al final) | El dato más cercano: S, al encender con el Golden Master por primera vez, fue `child` a los 2,5 s y `router` a los 89,6 s, sin intervención | < 120 s |
+| 2 | Apagón del OTBR | S3 desenchufada de **19:13:55 a 19:17:10** (3 min 15 s; el SOP pide 10 min) | Durante el apagón, **C → S por ML-EID: GET en 22 ms, PUT 1/0 `2.04` en 23 ms** (la malla siguió sola). Al volver la S3: `north` reportó a las **19:17:41 (31 s)** y `south` a las **19:17:50 (40 s)** | < 120 s ✅ |
+| 3 | Pérdida del padre | La prueba de la válvula a prueba de fallos dejó a S **sin ningún vecino**. En el apagón, S perdió a su mejor router (el OTBR, −38 dBm) y siguió alcanzable por C (−66 dBm) | Sin vecinos: `leader` + `FAILSAFE` 30,6 s después (arriba). Con un vecino: re-enrutó sola | Válvula cerrada < 180 s (ver abajo) |
+| 4 | Inundación | `test_e2e.py` (estrés + ráfaga) con el puente corriendo | **0 reinicios**: el uptime de los dos nodos siguió creciendo (north 29 min, south 42 min a las 18:55), con reportes cada 60 s sin cortes entre 18:51 y 19:03 | Sin caídas ✅ |
+| 5 | Reinicios + un firmware colgado | RST en north (≈ 19:03:07); en south, RST y luego **`health stall`** | south: `Stalling the system workqueue` → **`rst:0xc (SW_CPU)`** a los 10 s → `v1.0.0` y de vuelta en la red sola. **Vuelta al tablero: south ≈ 97 s ✅, north ≈ 135 s ⚠️** | < 120 s |
+| 6 | Prueba nocturna (soak) | **No realizada** (12 h) | Observado: **≈ 0,8 h sin reinicios no planeados** (north de 18:25:39 a 19:03, south de ≈ 18:13 a 19:03) | ≥ 12 h / 0 |
+
+| Inundación: 0 reinicios (18:55) | Huella del aislamiento en el RSSI de north (18:51) |
+|---|---|
+| <img src="lab8/18_lab8_drill4_flood_uptime_0_reboots.jpg" width="220"> | <img src="lab8/20_lab8_drill3_failsafe_huella_rssi_north.jpg" width="220"> |
+
+**Hallazgos que cambian el diseño:**
+1. **El nodo vuelve en segundos; el tablero, en minutos.** Tras un RST, north volvió a la
+   red en 2,6 s, pero al tablero llegó **≈ 135 s** después. El puente solo se entera del
+   reinicio cuando lleva **150 s sin notificaciones** (`SILENCE_S = 150` en
+   `coap_mqtt_bridge.py`), y entonces se vuelve a registrar. La primera línea de S después
+   del reinicio es justamente el puente intentando con la sesión vieja
+   (`DTLS handshake failed (-0x7700), 1 so far`, 00:02:15). **El cuello de botella de la
+   recuperación está en el puente, no en el firmware** (ADR-008).
+2. **Un nodo que reinicia rápido pasa por una partición propia.** Tras el `stall`, C volvió
+   como `leader` a los 3,2 s, y S, tras su reinicio, fue `leader` a los 16,2 s → `child`
+   a los 17,9 s → `router` a los 46,4 s. **Las particiones se fusionaron solas en < 2 s**,
+   sin intervención.
+3. **El tiempo total de la válvula a prueba de fallos no se pudo cerrar.** Nuestra parte son
+   **30,6 s** (de `leader` a `FAILSAFE`), pero la hora exacta del `denylist` no quedó en el
+   log de S. Del corte a la válvula cerrada pasaron **entre 151 y 196 s**: no podemos
+   afirmar que cumple la meta de 180 s. La mayor parte (**121–166 s**) es Thread
+   declarando perdidos a los vecinos.
+4. **Hueco de 19:07 a 19:17: los dos nodos inalcanzables a la vez.** El log del puente
+   (`lab8_e2e.log` l. 288–341) muestra que, tras 150 s sin notificaciones, **el puente no
+   pudo abrir sesión con ninguno de los dos nodos**: 26 handshakes agotados por nodo,
+   intercalados, hasta `[north] session up` después del regreso del OTBR. Por la regla del
+   Lab 7 (todos en rojo a la vez = infraestructura, no nodos), la causa está en el camino
+   Wi-Fi ↔ OTBR. Eso coincide con el apagón, cuyo inicio anotado (19:13:55) es posterior al
+   primer intento fallido (≈ 19:09). Ese tramo **no se usó para medir** reinicios.
+5. **El watchdog en S se vio a medias.** Con la consola USB nativa, el reinicio del watchdog
+   desconectó el puerto, y al reconectarse el monitor hizo **otro** reinicio por USB
+   (`rst:0x15`). La prueba limpia del `rst:0xc (SW_CPU)` es la de C.
+
+#### Para Samuel (arquitecto): go / no-go
+
+**Veredicto: los nodos pasan; el sistema todavía no. GO condicionado a tres arreglos antes
+del lunes.**
+
+**Lo que pasó sin tocar una placa:**
+- Con el Border Router apagado, la malla siguió regando sola (PUT `2.04` en 23 ms) y la flota
+  volvió al tablero en **31–40 s** después de reconectarlo.
+- La inundación no reinició ningún nodo.
+- El watchdog sacó a un nodo colgado en 10 s.
+- La válvula se cerró sola sin vecinos.
+- La suite de punta a punta pasó **10/10**.
+- **Nadie presionó un botón de reinicio para recuperar un nodo.**
+
+**Lo que no pasa todavía:**
+
+1. **Recuperación del tablero > 120 s en un reinicio** (north: 135 s). La causa está medida:
+   el temporizador de silencio de 150 s del puente. **Arreglo:** bajar `SILENCE_S` a 90 s
+   (por encima del heartbeat de 45 s) y volver a registrarse apenas `up` baje. La
+   estimación es de ≈ 60–100 s.
+2. **El puente se puede trabar.** Agota los observadores de un nodo si se reinicia mal
+   (incidente del Lab 7) y tuvo un hueco de 7 min sin explicar. En campo no es una visita en
+   camioneta, pero sí una finca "a ciegas". **Arreglo:** que el puente cancele sus
+   observaciones al salir (GET con Observe = 1) y que corra como servicio con reinicio
+   automático.
+3. **No hay un único binario dorado:** S y C salieron de dos versiones de Zephyr distintas.
+   **Arreglo:** compilar ambos nodos desde un mismo árbol y guardar el hash del `.bin`
+   junto a `VERSION`.
+
+**Lo que falta probar antes de firmar:** el **arranque en frío en el peor orden** y la
+**prueba nocturna de 12 h** (hoy, ≈ 0,8 h sin reinicios no planeados).
+
+---
+
 ## 3. Registros de decisiones de arquitectura (ADRs)
 
 **ADR-001: Canal IEEE 802.15.4 para la red SoilSense — canal 25 (2475 MHz)**
@@ -546,6 +959,266 @@ distinta:**
     nunca "alternar"). Alternativa a evaluar: subir el `ACK_TIMEOUT` del gateway por encima
     del periodo de poll para los SED (Tarea G, no realizada), a costa de tardar más en
     detectar una válvula caída.
+*   **Estado:** [ ] Proposed | [x] Accepted | [ ] Deprecated
+
+---
+
+---
+
+**ADR-005: Un solo Border Router para el piloto**
+
+*   **Contexto:** La malla Thread es una isla IPv6. Para que el celular de Daniela, el portátil
+    de la flota y la nube la alcancen hace falta un OpenThread Border Router (OTBR): aquí, una
+    ESP32-S3 (Wi-Fi) que maneja la radio 802.15.4 de un ESP32-C6 (RCP) por UART. La pregunta es
+    cuántos OTBR necesita el piloto y qué pasa cuando el único que hay se cae.
+*   **Medido (Lab 5, Tareas D–F):**
+
+    | Camino | Valor |
+    |---|---|
+    | Dentro de la malla, C → S (`ot ping`) | 13,3 ms (Lab 3: 12,0 ms) |
+    | Portátil → OTBR (Wi-Fi, ahorro apagado) | 9,0 ms (mediana 8,2 ms) |
+    | Portátil → S (`ping -6`) | mediana 38 ms; promedio 115,6 ms con 3 ráfagas del Wi-Fi |
+    | Portátil → S (CoAP GET) | **33 ms** de mediana (46 ms en una repetición) |
+    | Latencia que agrega el OTBR (§6) | **≈ 30 ms** (medianas); 106,6 ms con promedios |
+    | NAT64, S → 8.8.8.8 | **78,5 ms** |
+    | OTBR apagado, C → S `PUT /act/valve` | **`2.04`**: funciona |
+    | OTBR de vuelta (con `autostart.conf`) | Leader y `br state` = running, **sin intervención** |
+
+*   **Decisión:** **Un único OTBR** para el piloto, alimentado de la red eléctrica, con el
+    ahorro de energía del Wi-Fi **apagado** y con `autostart.conf` (credenciales Wi-Fi y
+    dataset en flash).
+*   **Justificación:**
+    1. **Lo que se pierde con el OTBR caído es solo el acceso desde fuera.** En la Tarea F, con
+       la S3 desenchufada, una orden desde dentro de la malla se cumplió (`2.04`, registrada
+       en S). En el apagón del Lab 8, C leyó a S en 22 ms y le abrió y cerró la válvula en 23 ms.
+       **La malla riega sola; el OTBR solo le da ventana al exterior.**
+    2. **El costo del borde es pequeño:** ≈ 30 ms sobre una lectura de 33–46 ms, muy por
+       debajo de los 100 ms de la meta. Con el ahorro apagado, el salto Wi-Fi cuesta 9 ms en vez
+       de 292 ms con picos de 1 s.
+    3. **Se recupera solo:** con `autostart.conf`, la S3 vuelve como leader con border routing
+       activo sin que nadie pegue el dataset. Tras el apagón del Lab 8 los dos nodos volvieron
+       al tablero en **31 y 40 s**.
+    4. **Un segundo OTBR duplica hardware y configuración** (dos prefijos OMR, elección del
+       BR primario) para proteger una función que en el piloto no es crítica para el riego.
+*   **Riesgo aceptado (punto único de falla, solo para el acceso desde fuera):** mientras el
+    OTBR esté caído, Daniela no ve el campo desde la casa, la flota no reporta y la nube no
+    recibe datos. Mitigaciones:
+    - el riego no depende del OTBR (lógica local, válvula a prueba de fallos del Lab 8);
+    - el OTBR va en un tomacorriente con respaldo (UPS pequeña);
+    - el tablero lo delata, porque **todos los nodos en rojo a la vez** = falla de
+      infraestructura (Lab 7).
+*   **Cuándo revisar la decisión:** cuando la finca tenga más de una zona fuera del alcance
+    de radio de un solo OTBR, o cuando un contrato de servicio (SLA) exija acceso remoto
+    continuo. Thread admite varios Border Routers en la misma red, así que agregar un segundo
+    no cambia el firmware de los nodos.
+*   **Estado:** [ ] Proposed | [x] Accepted | [ ] Deprecated
+
+---
+
+**ADR-006: Clave precompartida (PSK) o certificados para el piloto — PSK compartida**
+
+*   **Contexto (memo de Edward):** con la clave del Wi-Fi de invitados, un atacante en la
+    casa de la finca podía leer `/env/temp` y mandar `PUT /act/valve 1` (Lab 5). El Lab 6 pone
+    los recursos detrás de **CoAPS** (DTLS 1.2, UDP 5684, `TLS_PSK_WITH_AES_128_CCM_8`).
+*   **Modelo de amenazas (Tarea A, STRIDE), escrito el 2026-12-15 a las 16:15, antes de la
+    Tarea B. La última columna se llenó después, con lo que pasó en el banco:**
+
+    | Amenaza | Ataque concreto en la finca | Control esperado | Resultado en el banco |
+    |---|---|---|---|
+    | **I**: revelación de información | Alguien con la clave del Wi-Fi de invitados lee `/env/temp` con una app de CoAP | DTLS: cada mensaje cifrado con AES-128-CCM-8 | **Cerrado.** El 5683 no responde; la captura no contiene `a1 61 74` (Lab 6, Tareas B y D) |
+    | **T**: manipulación de `/act/valve` | Ese intruso envía `PUT /act/valve 1` y abre la válvula | Sin la PSK no hay sesión, y sin sesión no se procesa ningún PUT | **Cerrado.** Con la clave falsa no hay respuesta ni línea en el log de S |
+    | **S**: suplantación | Alguien se hace pasar por el tablero de Daniela | La PSK autentica a los dos extremos (Finished con MAC) | **Cerrado** para quien no tenga la clave; **abierto** para quien la saque de cualquier nodo (clave compartida) |
+    | **D**: denegación de servicio | Muchas sesiones DTLS hasta llenar S | Límite de sesiones y expiración a los 120 s; cookie (HelloVerifyRequest) contra suplantación de IP | **Parcial.** S atiende 4 sesiones y la 5.ª se queda sin respuesta (Tarea F). En el Lab 7 apareció un segundo DoS: **llenar la tabla de 4 observadores**. El Lab 8 agrega el límite de 8 peticiones cada 10 s (`4.29`) |
+    | **R**: repudio | Nadie puede saber quién abrió la válvula | Log de S con hora y dirección de origen | **Brecha:** la clave compartida no identifica a una persona, y el tablero es un proxy (todas las órdenes salen del portátil) |
+    | **E**: elevación de privilegios | Alguien con el cable USB del OTBR o de un nodo lo controla todo | Ninguno en el lab: la consola no tiene autenticación | **Brecha** declarada (§7, §9) |
+
+*   **Medido (Lab 6, Tareas B–D):**
+
+    | | Valor |
+    |---|---|
+    | Handshake dentro de la malla (C → S) | **100 ms** |
+    | Handshake a través del OTBR (portátil → S) | **164–165 ms** (6 vuelos, 3 idas y vueltas de ≈ 55 ms) |
+    | GET en una sesión abierta | 22–23 ms en la malla; **36 ms** desde el portátil |
+    | Bytes agregados por mensaje | **29 B** (13 + 8 + 8) |
+    | Sesiones simultáneas por nodo | **4** |
+
+*   **Costo de energía de la sesión (Tarea C).** Con la corriente de recepción del ESP32-C6
+    (**74 mA**, datasheet v1.5, Tabla 5-9) y los tiempos medidos dentro de la malla:
+    - un handshake mantiene la radio ocupada ≈ **100 ms** → 74 mA × 0,100 s = **7,4 mC**;
+    - una lectura dentro de la sesión ≈ **22 ms** → 74 mA × 0,022 s = **1,6 mC**;
+    - para que el handshake sea **< 10 %** del costo de la sesión:
+      7,4 / (7,4 + N × 1,6) < 0,10 → **N > 9 × 100 / 22 ≈ 41 lecturas por sesión**.
+
+    **Política de sesión:**
+    - una sesión por cliente, abierta una vez y mantenida;
+    - con Observe, el heartbeat de 45 s la renueva antes de que expire a los 120 s
+      (`CONFIG_NET_SOCKETS_DTLS_TIMEOUT=120000`), así que 41 lecturas se acumulan en
+      ≈ 31 min solo de heartbeats;
+    - **nunca un handshake por lectura**: costaría 7,4 + 1,6 = 9,0 mC en vez de 1,6 mC, es
+      decir, **≈ 5,6 veces** más energía por dato.
+*   **Decisión:** **PSK compartida por la finca** para el piloto, una sesión DTLS por cliente
+    y mantenida.
+*   **Justificación:**
+    1. **Cierra las amenazas del memo con evidencia:** el CoAP sin cifrar fue rechazado, la
+       clave falsa fue rechazada en silencio y en el cable no hay ningún byte legible.
+    2. **Barata en un nodo pequeño:** 3 idas y vueltas, ningún certificado que fragmentar en
+       tramas de 127 B y una suite AES-CCM con acelerador AES en el C6. Un handshake con
+       certificados ECDSA P-256 añade el envío de una cadena de varios cientos de bytes
+       (varias tramas 802.15.4 por vuelo) y operaciones de curva elíptica en el nodo.
+    3. **Operación simple para un piloto de 2 a 10 nodos en una sola finca.**
+*   **Lo que la PSK compartida sacrifica:**
+    - **Identidad por dispositivo:** el servidor no sabe *qué* nodo o cliente le habla, solo
+      que conoce la clave (por eso la fila R del STRIDE sigue abierta).
+    - **Revocación de un solo nodo:** si roban un nodo y le extraen la clave, hay que
+      **cambiarla en todos**: una visita o una actualización por nodo.
+*   **Tamaño de flota que obliga a cambiar:**
+    - **Primer paso, antes de la segunda finca o de unos ~20 nodos:** cambiar a una
+      **PSK por dispositivo**, con identidad = EUI-64 y clave derivada en el servidor a
+      partir de una clave maestra. Así se revoca un nodo sin tocar los demás, y el costo de
+      DTLS sigue igual.
+    - **Certificados X.509 por dispositivo** cuando la flota pase de **~100 nodos**, cuando
+      haya **varios clientes** (fincas) en la misma plataforma, o cuando terceros
+      (integradores, auditores) deban verificar identidades sin conocer secretos.
+    - A esa escala, una clave filtrada que obliga a regrabar cientos de nodos (o una campaña
+      OTA firmada, Lab 8) cuesta más que el handshake extra.
+*   **Estado:** [ ] Proposed | [x] Accepted | [ ] Deprecated
+
+---
+
+**ADR-007: Telemetría de salud y broker — `/sys/health` cada 60 s, broker local en el piloto**
+
+*   **Contexto:** Edwin no puede revisar 200 nodos desde una consola. Cada nodo debe reportar
+    su propia salud y esos datos deben salir de la malla hacia un tablero. Hay que decidir el
+    periodo, si la salud va en un recurso aparte o dentro de `/env/temp`, y dónde vive el
+    broker.
+*   **Medido (Lab 7):**
+    - una notificación de `/sys/health` = **45 B de CoAP**, con un payload CBOR de 30 B
+      (`{"batt", "rssi", "up", "hsfail"}`) más 74 B en el registro DTLS;
+    - la respuesta a un GET = 43 B (`lab7_S.log`);
+    - en el Lab 8, con `"ver": "1.0.0"`, sube a 52–55 B.
+*   **Periodo de 60 s, con su costo en radio:**
+
+    | Componente por reporte (CON) | Cálculo | Tiempo |
+    |---|---|---|
+    | Trama con la notificación | 45 B de CoAP + 29 B de DTLS + ≈ 30 B de 6LoWPAN, UDP y MAC ≈ 104 B (1 trama) × 32 µs/B | ≈ 3,3 ms |
+    | Acceso al canal (CSMA-CA, retroceso promedio) | | ≈ 2,2 ms |
+    | ACK de la MAC + tiempos de giro | | ≈ 0,6 ms |
+    | ACK de CoAP del puente (DTLS 33 B + encabezados ≈ 65 B) + su ACK de MAC | 65 B × 32 µs/B + giro | ≈ 2,6 ms |
+    | **Total por reporte** | | **≈ 9 ms** |
+
+    - **Por día:** 1 440 reportes × 9 ms ≈ **13 s/día de radio activa** (0,015 % del tiempo).
+    - **En carga:** como peor caso, 7 s en TX a +20 dBm (305 mA) y 6 s en RX (74 mA) dan
+      ≈ 2,6 C/día ≈ **0,7 mAh/día**, ≈ 260 mAh/año, ≈ **10 % de dos pilas AA de 2 500 mAh por
+      año**.
+    - Con un periodo de 10 min serían ≈ 1,3 s/día, pero un nodo callado tardaría hasta 30 min
+      en ponerse rojo.
+*   **Decisión:** **`/sys/health` como recurso propio y observable, con un reporte cada
+    60 s (CON); broker Mosquitto local, con InfluxDB y Grafana en Docker en el portátil de la
+    finca durante el piloto, y broker en la nube con TLS (8883) como opción.**
+*   **Justificación:**
+    1. **El periodo lo fija la detección, no la deriva.** La batería y el uptime cambian en
+       horas, pero el tablero declara muerto un nodo a los **150 s sin reportar**: con 60 s,
+       un reporte perdido no dispara una falsa alarma (2,5 periodos) y la meta de **< 3 min**
+       se cumple por diseño. El `hsfail` también se ve en el siguiente reporte: **71 s**
+       medidos en el simulacro de clave incorrecta.
+    2. **Recurso aparte, no metido en `/env/temp`:**
+       - **Otra audiencia** (Edwin, Gustavo, no Daniela) y **otra cadencia** (periódica, no
+         por umbral).
+       - **Costo:** meterla en `/env/temp` agregaría ≈ 24 B a **cada** notificación de
+         temperatura (6 → 30 B), y esas van por umbral, a veces decenas por hora en el
+         Lab 3.
+       - **Contrato estable:** `/env/temp` mantiene su CDDL de un solo campo (Labs 3–4) y
+         los clientes que solo quieren la temperatura no reciben datos de operación.
+    3. **Broker local en el piloto:**
+       - la telemetría **no sale de la finca** sin una decisión de Daniela (§7);
+       - funciona **sin Internet**;
+       - el piloto no depende de una cuenta en la nube.
+    4. **El puente es la arquitectura; el broker, una línea de configuración.** Lo que
+       resuelve el problema es `coap_mqtt_bridge.py`:
+       - mantiene **una sesión DTLS por nodo**;
+       - **observa** los dos recursos;
+       - **descifra, decodifica el CBOR y republica en JSON** con tópicos por nodo;
+       - se vuelve a registrar cuando un nodo calla.
+
+       Llevarlo a la nube no toca ni nodos ni puente: es `--broker <host> --port 8883
+       --cafile ca.pem` (opción de la Tarea E, no realizada en el banco).
+*   **Consecuencias aceptadas:**
+    - **El puente es un punto único de falla de la visibilidad** (no del riego). Si se cae, el
+      tablero pone todo en rojo (Lab 7, 17:41 → 17:47).
+    - **Su temporizador de silencio de 150 s retrasa la vuelta al tablero tras un reinicio**
+      (Lab 8: 135 s).
+    - **Si se reinicia sin cancelar sus observaciones, agota los 4 observadores del nodo**
+      (incidente del Lab 7).
+
+    Las tres correcciones están en el ADR-008.
+*   **Estado:** [ ] Proposed | [x] Accepted | [ ] Deprecated
+
+---
+
+**ADR-008: Endurecimiento del Golden Master v1.0.0**
+
+*   **Contexto (Samuel):** el piloto tiene una compuerta go/no-go. El binario se congela como
+    `lab8_golden` v1.0.0 y debe recuperarse solo ante el guion del caos. Hay que fijar tres
+    parámetros: el retraso de la válvula a prueba de fallos, el límite de tasa y dónde vive la
+    clave.
+*   **Medido (Lab 8):**
+
+    | Mecanismo | Valor configurado | Evidencia |
+    |---|---|---|
+    | Válvula a prueba de fallos | `LAB_FAILSAFE_S = 30` | `leader` 00:24:24.236 → **`FAILSAFE … closing it` 00:24:54.861 (30,6 s)**. Thread tardó **121–166 s** en declarar perdidos a los vecinos; total del corte a la válvula cerrada: **151–196 s** |
+    | Límite de tasa | `LAB_RATE_LIMIT_MAX = 8` en `LAB_RATE_LIMIT_WINDOW_S = 10` | **Primer `4.29` en la petición 9**; `retry in 9 s` (Max-Age); estrés de 20 GET espaciados: **20/20** |
+    | Watchdog | `LAB_WATCHDOG_S = 10`, respaldo por hardware | `health stall` → **`rst:0xc (SW_CPU)`** a los 10 s → de vuelta en la red sin intervención |
+    | Reunión automática a la red | `thread_autostart` | `child` a los 2,5 s, `router` a los 2,6–89,6 s según el estado guardado |
+    | Clave | `secrets.conf` ignorado por git | `.gitignore:28`; `git grep` sin resultados |
+
+*   **Decisiones:**
+    1. **Retraso de la válvula a prueba de fallos: 30 s después de que Thread declara que no
+       quedan vecinos.**
+       - **Más corto** casi no adelanta el cierre, porque el tiempo lo domina Thread
+         (121–166 s), y cerraría la válvula en cada reinicio de un vecino. Un router que
+         reinicia vuelve en 2,6–46 s, y un nodo con otro vecino nunca dispara el temporizador:
+         en el apagón del OTBR, S siguió con C como vecino y no se cerró nada.
+       - **Más largo** solo agrega agua: con 3 minutos de cierre total en el peor caso, la
+         pérdida es menor a un turno de riego (lease de 30 min, Lab 3).
+       - El total medido (151–196 s) **no permite afirmar** la meta de < 180 s. La palanca
+         que sí la asegura es Thread y no nuestro temporizador: bajar el tiempo de espera de
+         los vecinos de un router queda como trabajo futuro.
+    2. **Límite de tasa: 8 peticiones por cliente cada 10 s.**
+       - Las notificaciones Observe **no** pasan por el limitador, así que el puente, que solo
+         hace 2 GET al registrarse, nunca lo alcanza.
+       - Un usuario humano tampoco: el estrés de 20 GET espaciados pasó 20/20.
+       - Una ráfaga sí lo alcanza (`4.29` en la 9.ª).
+       - **Brecha:** cuenta por dirección IPv6 de origen, así que un atacante con muchas
+         direcciones lo evade. Además, todos los clientes detrás del puente o del tablero
+         comparten la dirección del portátil.
+    3. **La clave vive en `secrets.conf` en el lab y nunca en git.** En producción:
+       - una **clave por dispositivo** (ADR-006), inyectada en fábrica en almacenamiento
+         seguro;
+       - **cifrado de flash** del ESP32-C6 y un proveedor de claves PSA ITS seguro. El
+         arranque avisa que el actual no lo es:
+         `Using a potentially insecure PSA ITS encryption key provider`;
+       - nunca en el repositorio ni en la línea de compilación.
+    4. **Watchdog de 10 s** sobre el hilo de lectura y la cola de trabajo del sistema. Cubre
+       el caso del firmware colgado sin intervención: un reinicio cuesta < 2 min de tablero,
+       contra una visita en camioneta.
+*   **Correcciones que exige el resultado de los simulacros (para la v1.0.1 del puente y del
+    proceso de build):**
+    1. **`SILENCE_S` del puente de 150 → 90 s**, y volver a registrarse apenas `up` baje.
+       Hoy, un nodo que reinicia vuelve a la red en segundos pero al tablero en 135 s, por
+       encima de los 120 s de la meta.
+    2. **Cancelar las observaciones al salir** (GET con Observe = 1) y correr el puente como
+       servicio con reinicio automático (incidente de los observadores, Lab 7).
+    3. **Un único build reproducible:** los dos nodos desde el mismo árbol y la misma versión
+       de Zephyr, con el hash SHA-256 del `.bin` registrado junto a `VERSION`. Hoy S (v4.4.0)
+       y C (v4.5.0-rc3) son el mismo código fuente pero no el mismo binario.
+*   **Pilar 2 (actualización de firmware firmada): no implementada; brecha documentada con
+    plan.**
+    1. MCUboot como bootloader, con dos ranuras. La imagen de v1.0.0 pesa ≈ 669 KB, y en los
+       4 MB de flash caben dos ranuras de 1,5 MB.
+    2. Imágenes firmadas con ECDSA P-256 y clave privada fuera del repo.
+    3. Transporte por CoAPS con transferencia por bloques (RFC 7959), o SMP sobre CoAP.
+    4. Prueba de arranque con reversión automática si la imagen nueva no reporta salud en
+       5 min.
 *   **Estado:** [ ] Proposed | [x] Accepted | [ ] Deprecated
 
 ---
@@ -850,6 +1523,129 @@ env-reading = { t: float16 }    ; °C, DS18B20 ±0,5 °C (−10..85 °C), válid
 | Data | Procesamiento | Verificaciones de plausibilidad y frescura | **Activa** | Rechazos registrados (`Rejected …`) y 5.03 a los 60 s | 4 |
 | Supporting | Gestión | Contadores de lectura (`soilsense stats`) | **Activa** | Tasas de fallo medidas; se borran al reiniciar | 4 |
 | Supporting | Gestión | Autorrecuperación del sensor | **Activa** | `Sensor back` en la primera lectura después de reconectar | 4 |
+
+---
+
+### Lab 5 — El OTBR como IoT gateway alojado en el SCD (Tabla A.3) y las cuatro redes (Tabla A.4)
+
+**ISO/IEC 30141:2024, Anexo A, Tabla A.3 (patrón de sistema empresarial):** *"IoT gateways are
+devices which connect SCD with other domains. IoT gateways provide functions such as protocol
+conversion, address mapping, data processing, information fusion, certification, and equipment
+management."* La Figura A.5 dibuja el gateway **dentro del SCD**. Nuestro OTBR (ESP32-S3 +
+RCP ESP32-C6) es un **IoT gateway alojado en el SCD**, **no** el RAID: en el Lab 5 no hace
+control de acceso ni intercambio de datos (eso llega en los Labs 6 y 7).
+
+**Evaluación de las seis funciones de la Tabla A.3 con la evidencia del Lab 5:**
+
+| Función (Tabla A.3) | ¿La hace el OTBR? | Evidencia |
+|---|---|---|
+| Conversión de protocolos | **Sí, en las capas 2–3** | 802.15.4 + 6LoWPAN (malla) ↔ 802.11 + IPv6 sin comprimir (Wi-Fi), y **NAT64** IPv6 ↔ IPv4 (`ot ping 8.8.8.8` → `fda3:d62e:1c20:2:0:0:808:808`, 78,5 ms). **No** convierte en la capa de aplicación: CoAP/CBOR cruza intacto (el mismo `a16174f94ea4` en el celular y en S) |
+| Mapeo de direcciones | **Sí** | Anuncia el prefijo **OMR `fda3:d62e:1c20:1::/64`** dentro de la malla (S lo usa para su dirección por SLAAC), publica la ruta hacia ese prefijo en el Wi-Fi por **RIO** (el portátil la instala con `proto ra`) y mapea IPv4 en el prefijo **NAT64 `/96`** |
+| Procesamiento de datos | **No** | El OTBR no abre los mensajes. La lectura, la plausibilidad y la frescura las hace S (Lab 4) |
+| Fusión de información | **No** (llega en el Lab 7) | No combina datos de varios nodos. Lo hará el puente CoAP → MQTT (RAID, intercambio) |
+| Certificación (autenticación) | **No** (llega en el Lab 6) | El 5683 queda abierto a cualquiera en el hotspot (§7). La autenticación será de punta a punta en los nodos (DTLS), no en el gateway |
+| Gestión de equipos | **Mínima** | Consola local por USB, `autostart.conf` (credenciales Wi-Fi y dataset en flash). No hay gestión remota del OTBR ni de los nodos |
+
+**Tabla A.4 (patrón de redes empresariales), con nuestras direcciones:**
+
+| Red (Tabla A.4) | En SoilSense | Direcciones que vimos |
+|---|---|---|
+| **Proximity** | Malla Thread `SoilSense-GFT` (canal 25): S, C y la radio RCP del OTBR | Mesh-local `fde5:9930:380c:6952::/64` (S: ML-EID `…1032:e7e2:1e0b:4c4b`, RLOC `…:0:ff:fe00:cc00`); OMR `fda3:d62e:1c20:1::/64` (S: `…78b8:3ff3:d604:f49f`); link-local `fe80::fce6:2157:2f23:bda8` |
+| **Access** | El Wi-Fi del OTBR en el hotspot `vivo Y53s` (2,4 GHz, canal 6, WPA2) | OTBR: IPv4 `10.227.100.62/24`, link-local `fe80::d605:92ff:fe7b:3028`, global `2803:1800:133f:38ae:d605:92ff:fe7b:3028`. Ruta anunciada: `fda3:d62e:1c20:1::/64 via fe80::d605:92ff:fe7b:3028` |
+| **Services** | El tablero (`dashboard_coap.py`, :5000) en el portátil y el Internet IPv4 alcanzado por NAT64 | Portátil: `10.227.100.115`, `2803:1800:133f:38ae:70ac:14c9:6a43:b2bd` y la ULA del Wi-Fi `fd7e:e766:9e:7423:5138:2943:9889:8e73`. Nube: `8.8.8.8` ↔ `fda3:d62e:1c20:2::808:808` |
+| **User** | El celular de Daniela en el hotspot | Pasarela del hotspot: `10.227.100.219`. El celular abre `http://10.227.100.115:5000` |
+
+`ot ipaddr` de S, anotado (Lab 5, Tarea C):
+
+```
+fda3:d62e:1c20:1:78b8:3ff3:d604:f49f   ← OMR (nueva): prefijo del OTBR + IID por SLAAC. Alcanzable desde fuera de la malla
+fde5:9930:380c:6952:0:ff:fe00:cc00     ← RLOC: depende del rol (router ID 51); cambia si cambia la topología
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b ← ML-EID: mesh-local estable, solo dentro de la malla (C la usó con el OTBR apagado)
+fe80::fce6:2157:2f23:bda8              ← Link-local: solo para vecinos a un salto
+```
+
+### Lab 6 — El endpoint CoAPS como control de acceso del RAID
+
+| Elemento | Dominio / punto de vista | Justificación |
+|---|---|---|
+| **Endpoint CoAPS en UDP 5684** (`TLS_PSK_WITH_AES_128_CCM_8`, identidad `soilsense-pilot`, una sesión por cliente, máximo 4) | **RAID, gestión de acceso** (Figura A.5) | Decide **quién** puede ejercer las capacidades del ASD. Sin la PSK no hay sesión, y sin sesión `/env/temp` y `/act/valve` no existen para el cliente |
+| `/env/temp` y `/act/valve` | **ASD, sin cambios** | Mismos contratos y CDDL de los Labs 3–4. Solo cambió **cómo** se llega a ellos |
+| OTBR | **SCD, IoT gateway** (sin cambios) | Sigue enrutando registros DTLS opacos: no tiene la clave ni la necesita |
+| Cifrado de enlace de Thread (AES-CCM con la network key, salto por salto) + DTLS (de punta a punta, por sesión) | **Trustworthiness §6.6** (transversal) | **Hacen falta los dos:** la clave de red protege el aire de la malla de quien no está en ella, pero **termina en el OTBR**: en el Wi-Fi y en Internet, el CoAP del Lab 5 iba en claro. DTLS protege el dato **de extremo a extremo** a través del OTBR y del Wi-Fi, y autentica al **cliente**, no solo al nodo vecino. A la vez, una clave de red filtrada no da acceso a los recursos, y una PSK filtrada no permite unirse a la malla |
+
+### Lab 7 — Señales de salud en el OMD y el puente como intercambio del RAID
+
+```mermaid
+graph LR
+    subgraph SCD [SCD: los nodos]
+        S["north (S)<br/>DS18B20"]
+        C["south (C)<br/>simulado"]
+    end
+    subgraph ASD [ASD]
+        T["/env/temp"]
+        V["/act/valve"]
+    end
+    subgraph OMD [OMD]
+        H["/sys/health<br/>batt · rssi · up · hsfail"]
+    end
+    subgraph RAID [RAID]
+        AM["Gestión de acceso<br/>CoAPS :5684 (Lab 6)"]
+        IX["Intercambio<br/>puente CoAP → MQTT (Lab 7)"]
+    end
+    subgraph UD [UD]
+        G["Grafana :3000<br/>Edwin, Gustavo"]
+        D["Tablero :5000<br/>Daniela"]
+    end
+    GW["OTBR<br/>IoT gateway en el SCD"]
+    S --- T & V & H
+    C --- T & V & H
+    T & H -->|CoAPS vía| GW --> AM --> IX -->|MQTT JSON| M[(Mosquitto + InfluxDB)] --> G
+    AM --> D
+    style SCD fill:#fef3c7,stroke:#d97706
+    style ASD fill:#dcfce7,stroke:#16a34a
+    style OMD fill:#e0e7ff,stroke:#4f46e5
+    style RAID fill:#fce7f3,stroke:#db2777
+    style UD fill:#ffedd5,stroke:#ea580c
+```
+
+| Elemento | Dominio | Justificación |
+|---|---|---|
+| `/sys/health` (batería, RSSI del enlace, uptime, handshakes fallidos) | **OMD** (Operation & Management Domain) | El nodo informa **sobre sí mismo** a quien lo opera. No es dato del negocio: a Daniela no le sirve el RSSI; a Edwin, sí |
+| **Puente `coap_mqtt_bridge.py`** | **RAID, subsistema de intercambio** | Expone datos del ASD y del OMD a consumidores fuera del sistema: descifra, decodifica el CBOR y republica en JSON por MQTT. Es la **fusión de información** de la Tabla A.3 que el OTBR no hacía (Lab 5) |
+| Broker Mosquitto, Telegraf e InfluxDB | **RAID / frontera con los servicios** | Transporte y almacenamiento de los datos ya intercambiados |
+| Grafana y el tablero de Daniela | **UD** (User Domain) | Donde las personas leen y actúan |
+| OTBR | **SCD, IoT gateway** (sin cambios) | Sigue solo enrutando. **No** es el puente ni el control de acceso |
+| Endpoint CoAPS | **RAID, gestión de acceso** (sin cambios) | El puente es un cliente más que presenta la PSK |
+
+**¿El puente es un punto único de falla para la válvula o solo para la visibilidad?** **Solo
+para la visibilidad.** Las órdenes a la válvula dentro de la malla no pasan por él (Lab 5,
+Tarea F; apagón del Lab 8: PUT `2.04` en 23 ms sin OTBR ni puente en el camino), y la válvula
+se cierra sola si se queda sin vecinos (Lab 8). Con el puente caído, Edwin y Gustavo quedan a
+ciegas (todo en rojo, Lab 7) y el tablero de Daniela solo funciona si ella está en el mismo
+Wi-Fi.
+
+### Lab 8 — Barrido final: cada componente en su dominio
+
+| Componente (v1.0.0) | Dominio ISO/IEC 30141 | Lab |
+|---|---|---|
+| Aire, suelo y agua de la parcela; obstáculos y Wi-Fi vecinos | PED | 1, 4 |
+| Sonda DS18B20 (1-Wire, GPIO18) y su verificación de plausibilidad | SCD, sensado | 4 |
+| Válvula (LED como actuador) con cierre por pérdida de vecinos | SCD, actuación | 3, 8 |
+| ESP32-C6 + Zephyr + OpenThread (router, reunión automática, watchdog) | SCD | 1, 2, 8 |
+| Malla Thread `SoilSense-GFT` (canal 25) | Red de proximidad | 2, 5 |
+| OTBR (ESP32-S3 + RCP ESP32-C6, NAT64, `autostart.conf`) | SCD, IoT gateway | 5, 8 |
+| Wi-Fi del hotspot | Red de acceso | 5 |
+| `/env/temp`, `/act/valve` (contratos CDDL) | ASD | 3, 4 |
+| `/sys/health` con `ver` | OMD | 7, 8 |
+| Limitador de tasa (`4.29`) | RAID, gestión de acceso (protección del endpoint) | 8 |
+| Endpoint CoAPS :5684 con PSK en `secrets.conf` | RAID, gestión de acceso | 6, 8 |
+| Puente CoAP → MQTT | RAID, intercambio | 7 |
+| Mosquitto, Telegraf, InfluxDB (Docker) | RAID / servicios (red de servicios) | 7 |
+| Grafana y el tablero de Daniela | UD | 3, 5, 7 |
+| `test_e2e.py`, consolas serie, Wireshark | Fuera del sistema (herramientas de verificación) | 6, 8 |
+
+**No quedan cajas grises:** el RAID, que en el Lab 5 estaba vacío, hoy tiene sus dos mitades
+(gestión de acceso en el Lab 6, intercambio en el Lab 7), y el OMD tiene `/sys/health`.
 
 ---
 
@@ -1173,6 +1969,253 @@ exigente. Las preguntas 1 y 2 explican esa diferencia.
 
 ---
 
+### Labs 5–8 — Predicciones, modelo y valores medidos
+
+> **Declaración:** en los Labs 5 a 8 el equipo **no entregó la columna de predicciones
+> antes de medir**. La dejamos como **"No registrada"**, igual que en los Labs 1 y 2. La
+> columna **"Modelo (escrito después de medir)"** es el cálculo de primeros principios que
+> hicimos al redactar este DDR. Sirve para explicar los valores, pero **no es una
+> predicción**.
+
+**Lab 5**
+
+| Cantidad | Predicción | Modelo (escrito después de medir) | Medido | Objetivo |
+|---|---|---|---|---|
+| RTT dentro de la malla, C → S | No registrada | Un salto como en el Lab 3: ≈ 12–17 ms | **13,3 ms** | 12,0 ms (Lab 3) ✅ |
+| Wi-Fi, portátil → OTBR, ahorro activado | No registrada | El AP guarda los paquetes hasta el siguiente beacon (≈ 102 ms) o DTIM (×1–3): promedio ≈ 50–300 ms, con picos > 300 ms | **291,8 ms** (54–1 052 ms; 5 duplicados) | — |
+| Wi-Fi, portátil → OTBR, ahorro desactivado | No registrada | Un salto 802.11 sin dormir: ≈ 3–10 ms | **9,0 ms** (7,7 ms en otra serie) | — |
+| Portátil → S, `ping` | No registrada | Wi-Fi (≈ 9 ms) + reenvío en la S3 + UART Spinel + 1 salto de malla (≈ 13 ms) ≈ 25–40 ms | **mediana 38 ms**; promedio 115,6 ms | — |
+| Portátil → S, CoAP GET | No registrada | El ping + el procesamiento del CoAP en S (≈ 2–6 ms) | **33 ms** (46 ms en una repetición) | < 200 ms ✅ |
+| Latencia que agrega el OTBR | No registrada | (portátil → S) − (portátil → OTBR) ≈ 20–30 ms | **≈ 30 ms** con medianas; 106,6 ms con promedios | < 100 ms ✅ (medianas) |
+| NAT64, S → 8.8.8.8 | No registrada | Malla + Wi-Fi + red celular del hotspot hasta un DNS público (≈ 40–100 ms) | **78,5 ms** | < 200 ms ✅ |
+| OTBR apagado, C → S PUT | No registrada | Funciona: la ML-EID solo depende de la malla | **Funciona (`2.04`)** | Funciona ✅ |
+
+**Lab 6**
+
+| Cantidad | Predicción | Modelo (escrito después de medir) | Medido | Objetivo |
+|---|---|---|---|---|
+| CoAP sin cifrar, portátil → S | No registrada | Rechazado: el 5683 ya no existe | **Rechazado** | Rechazado ✅ |
+| GET con la clave incorrecta | No registrada | Rechazado en silencio, por tiempo agotado | **Rechazado** (10 s) | Rechazado ✅ |
+| Handshake, C → S | No registrada | 3 idas y vueltas × ≈ 25–35 ms en la malla ≈ 75–105 ms | **100 ms** | — |
+| Handshake, portátil → S | No registrada | 3 idas y vueltas × ≈ 35–55 ms ≈ 105–165 ms | **164–165 ms** | < 3 s ✅ |
+| GET en una sesión abierta | No registrada | Igual que sin cifrar + el cifrado (< 1 ms) | **36 ms** | ≈ Lab 5 (33–46 ms) ✅ |
+| Bytes que agrega DTLS | No registrada | 13 (encabezado) + 8 (nonce) + 8 (etiqueta CCM-8) = 29 B | **29 B** | — |
+| Clientes a la vez | No registrada | `MAX_SESSION_CONTEXTS = 4` | **4** | — |
+
+**Lab 7**
+
+| Cantidad | Predicción | Modelo (escrito después de medir) | Medido | Objetivo |
+|---|---|---|---|---|
+| Notificación de `/sys/health`, bytes de CoAP | No registrada | CBOR con 4 pares (≈ 30 B) + encabezado, token y opciones (≈ 13–15 B) | **45 B** (CBOR de 30 B) | — |
+| Periodo de reporte | No registrada | Lo fija la detección de un nodo callado (< 3 min) | **60 s** | — |
+| Radio activa por día para los reportes | No registrada | 1 440 × ≈ 9 ms | **≈ 13 s/día** (calculado, ADR-007) | — |
+| Nodo callado → rojo | No registrada | Umbral de 150 s + refresco de 10 s | **No cronometrado** (rojo visto; ≤ 160 s por diseño) | < 3 min |
+| Sonda con clave incorrecta → el contador lo muestra | No registrada | Hasta el siguiente reporte (≤ 60 s) + 10 s | **71 s** | — |
+| Nodos en el tablero a la vez | No registrada | Todos los del equipo | **2 de 2** | Todos ✅ |
+
+**Lab 8**
+
+| Cantidad | Predicción | Modelo (escrito después de medir) | Medido | Objetivo |
+|---|---|---|---|---|
+| Arranque en frío → todos en verde | No registrada | Arranque del OTBR + Wi-Fi + reunión de los nodos (≤ 90 s) + registro del puente | **No realizado** | < 120 s |
+| Apagón: el OTBR vuelve → todos en verde | No registrada | Reconexión de la S3 (≈ 20 s) + siguiente intento del puente (≤ 20 s) | **31 s y 40 s** | < 120 s ✅ |
+| Válvula abierta, nodo aislado → válvula cerrada | No registrada | Tiempo de Thread para perder a los vecinos (≈ 2 min) + 30 s | **151–196 s** (30,6 s nuestros) | < 180 s (sin determinar) |
+| Firmware colgado → el nodo vuelve al tablero | No registrada | 10 s de watchdog + reunión a la red + hasta 150 s de silencio en el puente | **≈ 97 s** (south) | < 120 s ✅ |
+| Estrés: GET atendidos, latencia promedio | No registrada | 100 % (espaciados por debajo del límite) | **100 % / 167 ms** | ≥ 80 % ✅ |
+| Ráfaga: el primer 4.29 llega en la petición | No registrada | Límite + 1 = 9 | **9** | 9 ✅ |
+| Prueba nocturna: horas, reinicios no planeados | No registrada | — | **≈ 0,8 h / 0** (12 h no realizadas) | ≥ 12 h / 0 |
+
+**Lab 5:**
+
+1. **¿Por qué un anuncio de prefijo más SLAAC hacen que S sea alcanzable desde fuera, sin
+   "magia" en el gateway?**
+   Porque el ruteo IPv6 solo necesita dos cosas, y el OTBR las anuncia por separado a cada
+   lado:
+   - **Dentro de la malla**, el OTBR publica en el Network Data el prefijo
+     **`fda3:d62e:1c20:1::/64` con las banderas `paros`** (*preferred*, *SLAAC*,
+     *default route*, *on-mesh*, *stable*). S lo recibe como cualquier otro dato de la red y
+     **se arma su propia dirección** con SLAAC (RFC 4862): ese prefijo más su identificador de
+     interfaz, `…78b8:3ff3:d604:f49f`. Antes de que la S3 tuviera Wi-Fi, el Network Data
+     estaba vacío y S tenía 3 direcciones; después, 4.
+   - **En el Wi-Fi**, el OTBR manda Router Advertisements con una **Route Information Option**
+     (RFC 4191): "para llegar a `fda3:d62e:1c20:1::/64`, pasa por mí". El kernel del portátil
+     instaló esa ruta solo (`proto ra`, via `fe80::d605:92ff:fe7b:3028`).
+
+   Con eso, un paquete del portátil sale hacia el OTBR, que lo reenvía por la radio a S como
+   cualquier router IPv6. No hay NAT ni traducción ni tabla de puertos: **es enrutamiento
+   normal**. La "magia" es solo que cada lado sabe que el otro existe.
+
+2. **¿Por qué hace falta NAT64 si Thread es IPv6?**
+   Porque **el resto de Internet todavía no es solo IPv6**. Los nodos tienen solo
+   direcciones IPv6, pero muchos servicios (y el hotspot, que da a la S3 una IPv4 privada
+   `10.227.100.62` detrás de un NAT del operador) solo se alcanzan por IPv4. NAT64 (RFC 6146)
+   en el OTBR traduce: S escribe la IPv4 dentro de un prefijo `/96` reservado
+   (`fda3:d62e:1c20:2::/96` + `08 08 08 08` = `fda3:d62e:1c20:2::808:808`, RFC 6052), y el
+   OTBR cambia la cabecera IPv6 por una IPv4 con su propia dirección y lleva la cuenta de los
+   puertos para la respuesta. Así un nodo **IPv6-only** alcanzó 8.8.8.8 en 78,5 ms sin
+   pila IPv4.
+
+3. **¿Por qué los bytes de `/env/temp` son iguales a los dos lados del OTBR?**
+   Porque el OTBR trabaja en la **capa de red** y no toca la carga útil. Cambia lo que está
+   debajo de IP (802.15.4 ↔ 802.11, 6LoWPAN comprimido ↔ IPv6 completo), pero el UDP y el
+   CoAP con su CBOR viajan tal cual. El celular mostró `a16174f94ea4` y S envió
+   `a16174f94ea4`. Esta es la clave de la arquitectura: el contrato de la API vive **de
+   punta a punta** entre el cliente y el nodo, así que cambiar o duplicar el gateway no
+   rompe a ningún cliente. Por la misma razón, en el Lab 6, el OTBR puede reenviar DTLS sin
+   conocer la clave.
+
+4. **¿Por qué un gateway enchufado a la red eléctrica debe apagar el ahorro de energía del
+   Wi-Fi, si un nodo a batería haría lo contrario?**
+   Con el ahorro activado, la S3 duerme entre beacons y el AP le guarda los paquetes. Cada
+   paquete hacia la malla espera hasta 100–300 ms (medido: **291,8 ms** promedio, picos de
+   1 s y 5 duplicados) contra **9 ms** sin ahorro. El OTBR es el **cuello por el que pasa
+   todo** el tráfico de la finca, así que su latencia se suma a cada lectura y a cada orden.
+   Y como está enchufado, los ≈ 100 mA que ahorra no valen nada. Para un nodo a pilas la
+   cuenta es al revés: la energía es su vida útil (ADR-004) y unos segundos de latencia son
+   aceptables. **La energía se ahorra donde escasea y la latencia, donde se acumula.**
+
+**Lab 6:**
+
+1. **¿Por qué DTLS y no TLS para CoAP?**
+   Porque CoAP va sobre **UDP** y TLS necesita **TCP**. TLS supone un flujo ordenado y
+   confiable: si se pierde un registro, TCP lo retransmite y bloquea los siguientes. Sobre una
+   malla con pérdidas y tramas de 127 B, eso agrega handshake de TCP, retransmisiones a ciegas
+   y bloqueos. DTLS (RFC 6347) mantiene el modelo de datagramas:
+   - cada registro lleva **época y número de secuencia explícitos** (por eso hay 8 B de
+     nonce) y se descifra solo, aunque se haya perdido el anterior;
+   - tiene una **ventana anti-replay** en vez de exigir orden;
+   - **retransmite sus propios vuelos del handshake** con temporizadores;
+   - agrega la **cookie** (HelloVerifyRequest) para que nadie use al nodo como amplificador
+     con IPs falsas.
+
+   Lo medimos: 6 vuelos, 3 idas y vueltas, y todo cabe en los datagramas que CoAP ya usaba.
+
+2. **¿Por qué una sola etiqueta AEAD da confidencialidad e integridad?**
+   AES-CCM es un modo **AEAD** (*authenticated encryption with associated data*): en una sola
+   operación con la clave de la sesión
+   - **cifra** el texto con AES en modo contador (confidencialidad);
+   - calcula un **CBC-MAC** sobre el texto y sobre los datos asociados del registro (tipo,
+     versión, época, secuencia, longitud), que se manda como etiqueta de 8 B (integridad y
+     autenticidad).
+
+   Quien no tenga la clave no puede leer el contenido ni producir una etiqueta válida. Si se
+   cambia un solo bit del registro o de su encabezado, la etiqueta no coincide y el registro
+   se **descarta antes de entregarlo a CoAP**. Una etiqueta, dos garantías, y solo 8 B de
+   costo de los 29 B.
+
+3. **¿Por qué lo que detiene la apertura falsificada es la autenticación y no el cifrado?**
+   Porque el cifrado solo oculta. Un `PUT /act/valve 1` tiene un formato conocido (y además
+   es idempotente), así que un atacante no necesita **leer** nada para intentar falsificarlo:
+   le basta con **inyectar** un mensaje que el nodo acepte, o repetir uno capturado. Lo que
+   lo impide es que el nodo **solo procesa registros de una sesión cuyo handshake probó que el
+   otro extremo conoce la PSK** (el Finished con MAC) y cuya etiqueta y número de secuencia
+   son válidos. Un cifrado sin autenticación (AES-CTR solo) dejaría cambiar bits a ciegas
+   (`0` ↔ `1` en la posición conocida del payload) y repetir mensajes viejos. Lo vimos en el
+   banco: con la clave falsa, el nodo ni siquiera llegó a registrar la petición.
+
+4. **¿Por qué una clave incorrecta produce silencio y no un mensaje de error?**
+   Porque responder ayudaría al atacante y no a nosotros. En DTLS PSK el servidor descubre
+   que la clave no coincide al **fallar la verificación del Finished**, y ese registro no
+   puede autenticarse. El RFC 6347 permite descartar en silencio los registros inválidos.
+   Hacerlo tiene tres ventajas:
+   - **no le confirma al atacante** qué falló (no hay un "oráculo" de claves para probar
+     variantes);
+   - **no gasta radio ni batería** de un nodo de 2 AA en contestarle a un extraño;
+   - **no sirve para amplificar** tráfico hacia una IP falsificada.
+
+   El costo lo paga el cliente legítimo mal configurado, que solo ve un tiempo agotado
+   (10 s). Por eso el Lab 7 agrega `hsfail` al reporte de salud: el silencio hacia fuera se
+   vuelve visible para el operador.
+
+**Lab 7:**
+
+1. **¿Por qué la telemetría no es dato del negocio? Audiencia, cadencia, costo.**
+   - **Audiencia:** el dato del negocio (`/env/temp`) es para Daniela y su regla de riego. La
+     telemetría (`/sys/health`) es para **quien opera** la flota: Edwin decide si manda una
+     cuadrilla, Gustavo si el producto cumple el SLA. Al agricultor no le dice nada un
+     `rssi: -41` ni un `hsfail: 4`.
+   - **Cadencia:** la temperatura se reporta **cuando cambia** (umbral, Observe) y su valor
+     está en la diferencia. La salud se reporta **a ritmo fijo** (60 s), porque su valor está
+     en la **regularidad**: un reporte que falta ya es información.
+   - **Costo:** cada byte de telemetría compite con la batería que el negocio vende como
+     "10 meses". Por eso va en un recurso aparte, con el mínimo de campos (4) y en CBOR
+     (30 B), ≈ 13 s de radio al día, y nunca a costa de engordar cada notificación de
+     temperatura.
+
+2. **¿Por qué un broker y no que cada celular alcance cada nodo por IPv6?**
+   - **Escala y energía:** con N teléfonos y M nodos serían N × M sesiones DTLS, y un nodo
+     solo admite **4** (Lab 6) y 4 observadores (Lab 7). Con el puente, cada nodo atiende
+     **una** sesión y un par de observaciones, sin importar cuántas personas miren.
+   - **Desacople:** los suscriptores se conectan al broker, sin conocer direcciones ni
+     claves de nodos; el broker guarda el último valor y la historia (InfluxDB) aunque el nodo
+     duerma.
+   - **Seguridad:** la PSK queda en un solo lugar (el puente) y no en cada celular, y el
+     acceso de las personas se gestiona en el broker o en Grafana.
+   - **Alcance:** la malla tiene direcciones ULA que no son alcanzables desde Internet; el
+     broker sí puede estar en la nube.
+
+3. **¿Por qué el silencio es la señal más difícil de leer?**
+   Porque **no trae información sobre su causa**. Un nodo callado puede tener la batería
+   muerta, el firmware colgado, interferencia, el nodo robado o destruido, ser un nodo
+   dormido entre polls, o ser el **camino** el que falló: su padre, el OTBR, el Wi-Fi, el
+   puente o el broker. Y el silencio solo se detecta **esperando**: hay que elegir un plazo
+   (150 s) que es a la vez una demora y un riesgo de falsa alarma.
+
+   El tablero sí distingue algunas causas:
+   - **un nodo rojo con los demás verdes** = el nodo o su enlace;
+   - **todos rojos a la vez** = infraestructura (lo vimos el 15-dic a las 17:47 con el
+     puente caído);
+   - **batería baja antes del silencio** = pila;
+   - **RSSI que cae antes del silencio** = enlace o interferencia;
+   - **`hsfail` que sube** = alguien probando claves.
+
+   Una **señal extra** separaría dos causas más: el **motivo del último reinicio** (`rst`:
+   watchdog contra encendido) y un **contador de reinicios** en `/sys/health`. Con ellos, un
+   nodo que vuelve se distingue de "se colgó y el watchdog lo salvó" o de "perdió la
+   alimentación". Un contador de padres perdidos separaría "se cayó el nodo" de "se cayó su
+   router".
+
+**Lab 8:**
+
+1. **¿Por qué la válvula falla cerrada?**
+   Porque **los dos errores no cuestan lo mismo**. Una válvula cerrada por error retrasa un
+   riego: el cultivo tolera horas y la siguiente orden lo corrige. Una válvula abierta sin
+   supervisión **inunda**, gasta agua (lo que GreenField promete ahorrar), lava nutrientes
+   y daña raíces y caminos, y nadie se entera hasta que alguien pasa. Cuando el nodo pierde a
+   todos sus vecinos no puede recibir un "cierra", así que el único estado que se puede
+   sostener solo es el cerrado: **30,6 s después** de quedar aislado, el log dice
+   `FAILSAFE … closing it`. Además, al arrancar la válvula inicia cerrada (`valve_open`
+   empieza en 0) y nunca restaura un OPEN guardado (diseño del Lab 3).
+
+2. **¿Por qué la disponibilidad es una propiedad del negocio?**
+   Porque GreenField no vende placas: vende **riego que funciona sin que nadie vaya al
+   campo**.
+   - **Cada recuperación que exige una mano es una visita en camioneta**: horas de una
+     cuadrilla, combustible y un cliente molesto. Con 200 nodos, un reinicio manual al mes
+     por nodo son 200 visitas.
+   - **En un modelo de servicio**, la disponibilidad se escribe en un **SLA** y su
+     incumplimiento se paga.
+   - Por eso los simulacros miden **segundos hasta el verde sin tocar nada**: 31–40 s tras un
+     apagón, ≈ 97 s tras un firmware colgado, 0 reinicios bajo inundación.
+
+   Ese número es el que decide el precio del servicio y el margen, no una cifra técnica
+   aislada.
+
+3. **¿Por qué "ninguna función nueva" es una función en la última semana?**
+   Porque lo que se entrega es **confianza** y no código. Cada función nueva:
+   - es código sin probar en el campo;
+   - cambia el binario que los simulacros validaron;
+   - reinicia el conteo de la prueba nocturna.
+
+   Congelar v1.0.0 permite que las pruebas digan algo sobre **lo que se va a instalar**: un
+   mismo hash, una misma versión en `/sys/health`. El trabajo de la última semana fue cerrar
+   puertas (límite de tasa, watchdog, válvula a prueba de fallos, la clave fuera de git) y
+   medir. Aun así, nuestro banco mostró por qué importa: **S y C salieron de dos versiones de
+   Zephyr**. Mismo código y distinto binario es exactamente el tipo de diferencia que un
+   congelamiento debe eliminar (ADR-008).
+
+---
+
 ## 6. Líneas base de desempeño
 
 | Métrica | Objetivo | Medido | Estado |
@@ -1183,9 +2226,21 @@ exigente. Las preguntas 1 y 2 explican esa diferencia.
 | Lab 3: Latencia de sondeo (periodo 5 s) | < 5 s | **2,2 s** prom. / 4,4 s máx. (10 pings a la válvula dormida) | [x] Pass |
 | Lab 4: Tiempo para detectar un sensor perdido | ≤ 60 s | **60 s** (60,1 s y 60,9 s desde la última lectura buena hasta el 5.03) | [x] Pass |
 | Lab 4: Fallas de lectura con radio ocupada | < 5 % | **0,0 %** (75 lecturas con 10 pings/s; tranquila: 0,0 % en 64) | [x] Pass |
-| Lab 5: Latencia agregada por OTBR | < 100 ms | ___ ms | [ ] Pass |
-| Lab 5: RTT NAT64 | < 200 ms | ___ ms | [ ] Pass |
-| Lab 6: Tiempo DTLS | < 3 s | ___ s | [ ] Pass |
+| Lab 5: Latencia agregada por OTBR | < 100 ms | **≈ 30 ms** con medianas (38,0 − 8,2); 106,6 ms con promedios, dominados por 3 ráfagas del Wi-Fi (§6.15) | [x] Pass (medianas) |
+| Lab 5: RTT NAT64 | < 200 ms | **78,5 ms** (54 / 106 ms, S → 8.8.8.8) | [x] Pass |
+| Lab 5: CoAP portátil → S | < 200 ms | **33 ms** de mediana (46 ms en una repetición) | [x] Pass |
+| Lab 6: Tiempo DTLS | < 3 s | **0,165 s** portátil → S (6 vuelos); 0,100 s dentro de la malla | [x] Pass |
+| Lab 6: Bytes por registro DTLS | — | **29 B** (13 + 8 + 8) | — |
+| Lab 7: Nodo callado → rojo | < 3 min | **No cronometrado** (rojo observado; ≤ 160 s por diseño) | [ ] Sin medir |
+| Lab 7: Periodo de reporte | — | **60 s** (≈ 13 s de radio al día) | — |
+| Lab 7: Sonda con clave incorrecta → visible | — | **71 s** | — |
+| Lab 8: Arranque en frío | < 120 s | **No realizado** | [ ] Pendiente |
+| Lab 8: Apagón del OTBR → todos en verde | < 120 s | **31 s / 40 s** | [x] Pass |
+| Lab 8: Firmware colgado → de vuelta en el tablero | < 120 s | **≈ 97 s** (south, watchdog); north tras RST ≈ 135 s | [x] Pass (watchdog) |
+| Lab 8: Válvula aislada → cerrada | < 180 s | **151–196 s** (30,6 s propios) | [ ] Sin determinar |
+| Lab 8: Estrés (20 GET espaciados) | ≥ 80 % | **100 % / 167 ms** | [x] Pass |
+| Lab 8: Ráfaga → primer 4.29 | límite + 1 | **petición 9** | [x] Pass |
+| Lab 8: Prueba nocturna | ≥ 12 h / 0 reinicios | **≈ 0,8 h / 0** (12 h no realizadas) | [ ] Pendiente |
 
 Latencia de referencia del Lab 1: RTT de ping de un salto = **14,0 ms** de mediana (promedios
 de 13,97–19,4 ms), con picos de 81–139 ms cuando hay retransmisiones cerca del límite.
@@ -1582,6 +2637,97 @@ de la CPU despierta durante la lectura no se incluye: en este firmware la placa 
 
 ---
 
+### 6.15 Lab 5 — Presupuesto de latencia a través del Border Router
+
+| Tramo | Promedio | Mediana | Serie |
+|---|---|---|---|
+| Portátil → OTBR (Wi-Fi, ahorro desactivado) | 9,0 ms | 8,2 ms | 6,10 / 6,15 / 7,32 / 7,63 / 8,10 / 8,38 / 8,68 / 9,99 / 11,8 / 15,9 ms |
+| Portátil → OTBR (Wi-Fi, ahorro activado) | 291,8 ms | — | 54,2 … 1 051,9 ms; 5 duplicados |
+| Portátil → S (`ping -6`) | 115,6 ms | 38,0 ms | 33,3 / 33,8 / 32,9 / 34,0 / 37,6 / 38,5 / 74,8 / 171 / 262 / 439 ms |
+| Portátil → S (CoAP GET) | — | **33 ms** (32–36) · 46 ms (32–444) | 2 series de 10, 10/10 `2.05` |
+| C → S dentro de la malla (`ot ping`) | 13,3 ms | — | 12 / … / 19 ms |
+
+**Latencia que agrega el OTBR = (portátil → S) − (portátil → OTBR):**
+- **Con medianas:** 38,0 − 8,2 = **29,8 ms** (por CoAP: 33 − 8,2 = 24,8 ms). **Cumple** la meta de < 100 ms.
+- **Con promedios**, como pide el enunciado: 115,6 − 9,0 = **106,6 ms**. **No la cumple**, pero
+  ese promedio lo dominan 3 de 10 muestras (171–439 ms), con ráfagas del mismo tipo que las del
+  Wi-Fi con ahorro activado. Las otras 7 están entre 33 y 39 ms.
+
+**Conclusión:** el costo propio del borde es de ≈ 25–30 ms (reenvío en la S3, el UART Spinel a
+460 800 bps y un salto 802.15.4 de ≈ 13 ms). **La variabilidad la pone el Wi-Fi, no el OTBR.**
+Para una línea base sin ambigüedad habría que repetir las dos series en el mismo minuto, con
+el ahorro apagado y 30 muestras.
+
+### 6.16 Lab 6 — Costo de DTLS
+
+| | Sin cifrar (Lab 5) | CoAPS (Lab 6) |
+|---|---|---|
+| GET `/env/temp`, solicitud / respuesta (CoAP) | 15 / 17–19 B | 17 / 19 B + **29 B** de DTLS = 46 / 48 B |
+| GET desde el portátil, mediana | 33–46 ms | **36 ms** (sesión abierta) |
+| Primer contacto | 0 (sin sesión) | Handshake de 164–165 ms (portátil), 100 ms (malla) |
+| Energía del nodo por lectura (RX a 74 mA) | 1,6 mC | 1,6 mC con la sesión abierta; 9,0 mC con un handshake por lectura |
+
+Vuelos del handshake medidos en el cable (bytes de UDP): **67** (ClientHello) → **60**
+(HelloVerifyRequest con cookie de 32 B) → **99** (ClientHello + cookie: 67 + 32) → **120**
+(ServerHello + ServerHelloDone) → **109** (ClientKeyExchange con la identidad +
+ChangeCipherSpec + Finished cifrado) → **67** (ChangeCipherSpec + Finished). Total: **522 B** en
+3 idas y vueltas.
+
+### 6.17 Lab 7 — Telemetría y detección
+
+| Métrica | Valor | Nota |
+|---|---|---|
+| Notificación de `/sys/health` | 45 B de CoAP (30 B de CBOR) + 29 B de DTLS | `lab7_S.log` |
+| Periodo | 60 s | ADR-007 |
+| Radio activa por día | ≈ 13 s (≈ 9 ms × 1 440) | Calculado (ADR-007) |
+| Carga por año, peor caso | ≈ 260 mAh (≈ 10 % de 2 AA) | Calculado |
+| Clave incorrecta → contador visible | **71 s** (acción 17:58:49 → reporte 18:00:00) | `lab7_drills.log`; el nodo registró los 4 fallos entre 17:59:06 y 17:59:13 |
+| Nodo callado → rojo | No cronometrado; ≤ 160 s por diseño | Umbral de 150 s + refresco de 10 s |
+| Batería baja → rojo | No cronometrado; ≤ 70 s por diseño | Periodo de 60 s + 10 s |
+| Reinicio → visible | No cronometrado en el Lab 7; 97–135 s en el Lab 8 | El temporizador de silencio de 150 s del puente |
+
+### 6.18 Lab 8 — Simulacros con hora
+
+| Hora (15-dic) | Evento | Fuente |
+|---|---|---|
+| 18:25:39 | S (north) arranca con v1.0.0 (`up` = 1511 a las 18:50:50) | `lab8_drills.log` |
+| 18:33:40 | `test_e2e.py`: 10/10 | `lab8_e2e.log` |
+| 18:47:17–18:48:03 | `ot macfilter addr denylist` en S (entre dos líneas con hora) | Consola de S |
+| 18:47:06 | Último reporte de north antes del aislamiento | `lab8_drills.log` |
+| 18:50:03 | S: `Thread role: leader` (00:24:24.236) | Consola de S |
+| 18:50:34 | S: **`FAILSAFE … closing it`** (00:24:54.861) | Consola de S |
+| 18:50:50 | north vuelve al tablero (RSSI −65 dBm al reengancharse) | `lab8_drills.log`; `lab8/20_…jpg` |
+| 18:51–19:03 | Inundación con el puente activo: reportes cada 60 s, `up` siempre creciente | `lab8_drills.log`; `lab8/18`, `19` |
+| 19:02:52 / ≈ 19:03:07 | Último reporte de north / RST de north | `lab8_drills.log` |
+| 19:05:22 | north de vuelta (`up` = 135) → **≈ 135 s** | `lab8_drills.log` |
+| ≈ 19:04:20 | south arranca tras `health stall` → `rst:0xc (SW_CPU)` | Consola de C |
+| 19:05:57 | south de vuelta (`up` = 97) → **≈ 97 s** | `lab8_drills.log` |
+| ≈ 19:09–19:17:3x | El puente no consigue sesión con ningún nodo (26 intentos fallidos cada uno) | `lab8_e2e.log` l. 288–341 |
+| 19:13:55–19:17:10 | Apagón del OTBR (desenchufado) | Bitácora de Juan |
+| 19:17:41 / 19:17:50 | north / south de vuelta → **31 s / 40 s** | `lab8_drills.log` |
+
+### 6.19 Labs 5–8 — Problemas encontrados (lecciones de operación)
+
+1. **`ot coap start` en el servidor** ocupa el puerto 5683 → `4.04` a todo (Lab 5).
+2. **Overlay de sensor equivocado** en un build hecho en otro PC → 100 % de lecturas fallidas
+   (Lab 5). Lección: verificar `sensor:` en `soilsense stats` después de cada flash.
+3. **El flash falla si otro proceso tiene abierto el puerto** (`Lost connection`,
+   `Write timeout`, `No more data to read`). Se arregla con `fuser -k /dev/ttyACM0` antes de
+   flashear.
+4. **Terminal sin el entorno de Python** (`No module named 'aiocoap'`, `flask`): cada terminal
+   nueva, y cada `script`, necesita `source ~/zephyrproject/env.sh`.
+5. **La ruta RA no siempre llega**; se agrega a mano (Lab 7).
+6. **Un nodo puede quedar en una partición propia** (`leader`) después de una
+   interrupción. En el Lab 5 dejó a S inalcanzable desde fuera; en el Lab 8, las particiones
+   se fusionaron solas en < 2 s.
+7. **Varios puentes a la vez** agotan los 4 observadores de un nodo (Lab 7). Debe correr uno
+   solo, detenido con `Ctrl+C`.
+8. **El monitor del USB nativo reinicia la placa al reconectarse** y tapa el motivo del
+   reinicio del watchdog (`rst:0x15` en lugar de `0xc`, Lab 8).
+9. **Dos versiones de Zephyr** en el equipo (Lab 8, ADR-008).
+
+---
+
 ## 7. Lista de ética y sostenibilidad
 
 *   [x] **Lab 1:** Verificamos que la interferencia no afecte a los vecinos.
@@ -1657,9 +2803,127 @@ de la CPU despierta durante la lectura no se incluye: en este firmware la placa 
       > 30 °C") debe usar un margen de al menos ±0,5 °C para no oscilar por la incertidumbre.
     - **Radios apagadas al terminar:** `ot thread stop` + `ot ifconfig down` en S (`lab4_S.log`
       l. 391–395) y en C (`lab4_C.log` l. 1466–1469). Red propia `OpenThread-6c54` en el canal 25.
-*   [ ] **Lab 5:** El sistema funciona localmente sin la nube (Sustainability).
-*   [ ] **Lab 6:** Cifrado habilitado (Privacy).
-*   [ ] **Lab 8:** Plan de fin de vida considerado.
+*   [x] **Lab 5 — Sostenibilidad: el sistema funciona localmente, sin la nube y sin el
+    Border Router.**
+    - **Evidencia:** con la S3 desenchufada, C le mandó a S `PUT /act/valve 1` por su
+      dirección mesh-local y S respondió `2.04`, `OPEN -> 2.04, request 18 B`
+      (`lab5_S.log` l. 122). En el apagón del Lab 8 se repitió: GET en 22 ms y PUT en
+      23 ms sin OTBR.
+    - Ningún nodo depende de un servicio en Internet para medir ni para actuar. El OTBR es
+      la ventana hacia fuera, no la columna del riego (ADR-005). Si la nube o el proveedor
+      desaparecen, la finca sigue con su malla, sus contratos CoAP abiertos y su propio broker.
+    - **Seguridad, brecha declarada:** **quien tenga el cable USB del OTBR lo controla**.
+      La consola de la S3 (y la de cada nodo) no pide autenticación: puede borrar el dataset,
+      cambiar el Wi-Fi o leer la network key (`ot dataset active -x`). En producción la
+      consola debe deshabilitarse en el build o protegerse, y el equipo ir en una caja
+      cerrada.
+    - **Privacidad, brecha declarada:** **cualquier persona conectada al hotspot podía leer
+      a S y abrir la válvula**. El CoAP del Lab 5 viaja sin cifrar y sin autenticación por el
+      Wi-Fi: lo demostramos sin querer cuando un `PUT` del tablero llegó a S desde la
+      dirección del portátil. Se cierra en el Lab 6.
+*   [x] **Lab 6 — Privacidad: cifrado habilitado; seguridad: la orden falsificada,
+    rechazada.**
+    - **Qué queda cifrado en tránsito:** la temperatura, el estado y las órdenes de la
+      válvula, y desde el Lab 7 también la salud (todo `/env/temp`, `/act/valve` y
+      `/sys/health`). Va de punta a punta entre el cliente y el nodo (DTLS, AES-128-CCM-8),
+      a través del OTBR y del Wi-Fi. La captura tiene **0 bytes legibles** (`a1 61 74`
+      ausente).
+    - **Lo que sigue a la vista** en el Wi-Fi: que existe un nodo, su dirección IPv6, el
+      puerto 5684, el tamaño y la hora de cada mensaje. Un observador puede inferir la
+      actividad (por ejemplo, cuándo se riega) por el patrón de tráfico, aunque no el
+      contenido.
+    - **Seguridad (mostrada, no declarada):** con una clave incorrecta, S no respondió y
+      no registró ninguna petición. Con el CoAP sin cifrar (5683), sin respuesta. El
+      `PUT /act/valve 1` falsificado no tiene cómo llegar al recurso.
+    - **Transparencia:** **en el lab la clave está fija en el build**: el Kconfig de
+      `lab6_secure` trae un valor por defecto (`soilsense-lab-6`) y nuestro build la pasó
+      por la línea de comandos (`-DCONFIG_LAB_PSK=…`), así que queda en el historial de la
+      terminal y dentro del binario. En el Lab 8 pasó a `secrets.conf`, fuera de git. **En
+      producción:** una clave por dispositivo, inyectada en fábrica en almacenamiento seguro
+      (cifrado de flash, proveedor PSA seguro), y nunca en el repositorio ni en la línea de
+      compilación (ADR-006, ADR-008).
+*   [x] **Lab 7 — Minimización de datos y transparencia sobre el destino de los datos.**
+    - **Lo que decidimos no reportar:**
+      - ni ubicación GPS ni coordenadas del nodo (la finca ya sabe dónde lo instaló);
+      - ni identidad de personas: el puente no registra quién mira el tablero;
+      - ni la lista de vecinos con sus direcciones MAC;
+      - ni el historial de lecturas guardado en el nodo;
+      - ni datos de depuración (heap, pila, logs).
+
+      `/sys/health` tiene **4 campos** (batería, RSSI, uptime, handshakes fallidos), y la
+      temperatura sigue siendo un solo valor. Lo que no ayuda a decidir algo, no sale.
+    - **A dónde van los datos:**
+      - **A qué broker:** un Mosquitto en Docker en el **portátil de Mateo**
+        (`10.227.100.115:1883`), dentro del hotspot de la finca.
+      - **Quién puede suscribirse:** el broker del lab es **anónimo y sin TLS**
+        (`allow_anonymous true`), así que **cualquiera en el mismo Wi-Fi** puede suscribirse a
+        `soilsense/#`. Grafana permite ver sin iniciar sesión (rol Viewer anónimo). El cifrado
+        DTLS termina en el puente: **del puente en adelante los datos viajan en claro** dentro
+        del portátil y de la red local.
+      - **Cuánto tiempo se guardan:** InfluxDB los guarda **sin límite** con la configuración
+        por defecto.
+    - **Para el piloto:**
+      - broker con usuario y contraseña (o certificados) y TLS en el 8883;
+      - Grafana con inicio de sesión;
+      - **retención de 90 días** para la telemetría;
+      - un aviso a Daniela de qué se guarda y dónde.
+*   [x] **Lab 8 — Evaluación ética final.**
+
+    **Inventario de datos de SoilSense v1.0.0:**
+
+    | Dato | Lo recoge | Viaja por | Se guarda en | Quién lo ve | Cómo lo borra Daniela |
+    |---|---|---|---|---|---|
+    | Temperatura del suelo (`/env/temp`) | Nodo (DS18B20) | CoAPS → puente → MQTT | InfluxDB, bucket `soilsense` (portátil de la finca) | Daniela y GreenField (Grafana) | Borrar el bucket o una ventana de tiempo (`influx delete --bucket soilsense --start … --stop …`), o `docker compose down -v` para borrar todo el volumen |
+    | Estado de la válvula y órdenes | Nodo | CoAPS | Log del nodo (RAM, se pierde al reiniciar); no se guarda en InfluxDB | Quien tenga la PSK | Se pierde al reiniciar el nodo |
+    | Salud (batería, RSSI, uptime, `hsfail`, versión) | Nodo | CoAPS → MQTT | InfluxDB | Edwin y Gustavo (operación) | Igual que la temperatura |
+    | Direcciones IPv6 de los nodos y del cliente | Red | — | Logs de las consolas y del puente | Equipo técnico | Borrar los logs |
+    | Credenciales (PSK, clave Wi-Fi, network key) | Instalador | — | `secrets.conf` y flash de cada placa; NVS del OTBR | Instalador | `ot factoryreset` en cada placa; borrar `secrets.conf` |
+
+    **Las cuatro preguntas:**
+    1. **Si GreenField cierra en cinco años, ¿la finca de Daniela sigue regando?** **Sí, si
+       la regla de riego corre en la finca.**
+       - La malla, los nodos, el OTBR y el broker no dependen de ningún servidor de GreenField
+         (Lab 5, Tarea F; apagón del Lab 8).
+       - Los protocolos son abiertos y documentados (Thread, CoAP, CBOR, DTLS, MQTT), así que
+         otro proveedor o un técnico local puede seguir operándola.
+       - **Riesgos:**
+         - hoy la regla de riego no está implementada; si GreenField la pusiera en su nube,
+           esa dependencia sí haría que la finca dejara de regar;
+         - sin la PSK y sin un mecanismo de actualización (pilar 2, no implementado), nadie
+           podría corregir un error del firmware.
+
+       **Compromiso:** entregar a Daniela las claves y el código fuente (*escrow*) en caso de
+       cierre.
+    2. **¿Qué podríamos dejar de recoger?**
+       - El **RSSI** cada minuto (bastaría cuando cambia mucho, o una vez por hora).
+       - La **batería simulada** (en producción, la real).
+       - El **historial ilimitado** en InfluxDB (bastan 90 días de telemetría y lo que
+         Daniela quiera conservar de la temperatura).
+
+       La temperatura no se puede eliminar, porque es el producto.
+    3. **¿Quién se beneficia y quién podría quedar en desventaja?**
+       - **Se benefician:** Daniela (menos agua y menos viajes al campo), GreenField (servicio
+         recurrente), el ambiente (agua) y la cuadrilla de Edwin, porque el tablero distingue
+         sensor muerto, nodo muerto y ataque y le ahorra viajes en vano.
+       - **Podrían quedar en desventaja:**
+         - **trabajadores de campo** cuyo trabajo de revisar y regar se automatiza, o cuya
+           actividad se vuelve observable por el patrón de órdenes;
+         - **fincas pequeñas sin buen Wi-Fi ni personal técnico**, para quienes un sistema
+           que necesita un portátil con Docker y un hotspot es una barrera;
+         - **vecinos que comparten el agua**: si una finca riega más eficientemente pero
+           extrae lo mismo, el beneficio no llega a la cuenca.
+    4. **¿Qué cambiaríamos si la ética fuera un requisito desde el primer día?**
+       - Válvula **a prueba de fallos y cerrada al arrancar** desde el Lab 3, no desde el Lab 8.
+       - **Cifrado y autenticación desde el primer CoAP** (el Lab 5 expuso la válvula al
+         hotspot).
+       - **Clave por dispositivo** y consola deshabilitada en producción.
+       - **Broker con autenticación y retención limitada** desde el diseño.
+       - **Un inventario de datos** escrito antes de agregar cada campo.
+       - **Plan de fin de vida:** cómo se recupera la flota, cómo se borran las credenciales
+         (`ot factoryreset`) y cómo se reciclan las placas y las pilas.
+
+    **Válvula mostrada fallando cerrada:** `FAILSAFE: no neighbour for 30 s with the valve
+    open: closing it` (Lab 8, 00:24:54.861).
 
 ---
 
@@ -1667,42 +2931,82 @@ de la CPU despierta durante la lectura no se incluye: en este firmware la placa 
 
 | Punto de vista | Labs | Aspectos documentados |
 |---|---|---|
-| Foundational | 1, 2 | Propagación RF (Friis, n ≈ 2, dos rayos y Fresnel), ruido y coexistencia con Wi-Fi, umbral de RSSI contra PER; mapeo PED/SCD. Direcciones IPv6 en Thread y compresión 6LoWPAN (Lab 2). |
-| Business | 1, 3 | Espaciamiento → número de nodos → costo ($4 840–$10 240 para 10 ha) y veredicto "probar más" para Gustavo (Lab 1). Vida de batería de ≈ 10 meses por válvula dormida contra 4 días del prototipo Wi-Fi (Lab 3). |
-| Usage | 1, 2, 3 | Tarjetas de campo de Edwin ("no se une", "pérdida intermitente", "un nodo se apagó"); confirmación de órdenes, alerta por `ResponseTimeout` y latencias esperadas (Lab 3); tablero de Daniela. |
-| Functional | 2, 3 | Roles Thread con su función y perfil de energía (Lab 2). Contratos CoAP `/env/temp` y `/act/valve` con CDDL, patrones Observe/CON, división ASD/SCD y planos funcional/gestión (Lab 3). |
-| Trustworthiness | Lab 4 (con antecedentes de los Labs 1–3) | Primera auditoría completa en §9: disponibilidad (5.03 a los 60 s contra silencio a los 83 s), integridad (resolución, ruido, plausibilidad, valor creíble aceptado), confiabilidad (0 % de fallos con la radio tranquila y ocupada) y resiliencia (el sensor se recupera solo; reinicio y re-registro). Antecedentes: enlace −78 dBm (Lab 1), recuperación de la malla en 9 s (Lab 2), CON/heartbeat (Lab 3). |
-| Construction | — | (Lab 8) |
+| **Foundational** | 1, 2, 5 | Propagación RF (Friis, n ≈ 2, dos rayos y Fresnel), ruido y coexistencia con Wi-Fi, umbral de RSSI contra PER; mapeo PED/SCD. Direcciones IPv6 en Thread y compresión 6LoWPAN (Lab 2). **Patrón de sistema empresarial (Tabla A.3, Figura A.5):** el OTBR como IoT gateway alojado en el SCD, con la evaluación de sus seis funciones. **Patrón de redes empresariales (Tabla A.4, Figura A.6):** las redes de proximidad, acceso, servicios y usuario con nuestras direcciones (Lab 5) |
+| **Patrón de sistema empresarial** (Tabla A.3 / Figura A.5) | 5, 6, 7 | El OTBR como **IoT gateway alojado en el SCD** con la evaluación de sus seis funciones (Lab 5); el RAID completo después: gestión de acceso (Lab 6) e intercambio (Lab 7), que hace la fusión de información pendiente (§4) |
+| **Patrón de redes empresariales** (Tabla A.4 / Figura A.6) | 5 | Las redes de proximidad (Thread), acceso (Wi-Fi del hotspot), servicios (tablero y NAT64 → 8.8.8.8) y usuario (celular de Daniela), con nuestras direcciones (§4) |
+| **Business** | 1, 3, 8 | Costo por espaciamiento (Lab 1), batería de ≈ 10 meses por válvula dormida (Lab 3) y el **caso de negocio con evidencia** (Lab 8, Tarea E), abajo |
+| **Usage** | 1, 2, 3, **7** | Tarjetas de campo de Edwin (Labs 1–4). **Lab 7:** quién mira qué (Grafana: Edwin y Gustavo; tablero: Daniela), el ciclo de vida de una alarma (verde → rojo → diagnóstico por patrón → cuadrilla → verde), las reglas "un nodo en rojo = el nodo; todos en rojo = infraestructura" y los simulacros de silencio, batería, clave y reinicio |
+| **Functional** | 2, 3, 6, 7 | Roles Thread (Lab 2). Contratos CoAP con CDDL, Observe y CON (Lab 3). **RAID** completo: gestión de acceso (CoAPS, Lab 6) e intercambio (puente CoAP → MQTT, Lab 7); el **OMD** con `/sys/health` (Lab 7) |
+| **Trustworthiness** | **4, 6** (y 7–8) | Primera auditoría con el sensor real (Lab 4); confidencialidad, integridad y autenticación con DTLS y el STRIDE del Lab 6; detección (Lab 7); disponibilidad y seguridad (*safety*) con los simulacros del Lab 8. Ver §9 |
+| **Construction** | 8 | El patrón de sistema IoT (Tabla 12) del binario v1.0.0, en §10 |
+
+### Caso de negocio con evidencia (Lab 8, Tarea E; ISO/IEC 30141 §6.3, Tabla 3)
+
+**1. Capacidades que generan valor.** El valor está en cerrar el ciclo dato → decisión →
+acción sin visitas al campo. La sonda entrega una lectura con frescura declarada, y un 5.03 a
+los 60 s si muere (Lab 4). La orden a la válvula llega en 23 ms dentro de la malla y en
+≈ 33–46 ms desde el celular de Daniela (Labs 5–6). Una válvula dormida dura ≈ 10 meses con dos
+AA (ADR-004). GreenField captura el valor en agua y en visitas ahorradas: el tablero distingue
+sensor muerto, nodo muerto y ataque (Labs 4 y 7), así que la cuadrilla sale con la pieza
+correcta.
+
+**2. Un modelo nuevo: riego como servicio.** Un SLA solo se vende si se mide, y
+`/sys/health` mide cada nodo cada 60 s por ≈ 13 s de radio al día (ADR-007). La flota volvió
+sola en 31–40 s tras el apagón del Border Router y en ≈ 97 s tras un firmware colgado, y la
+suite de punta a punta pasa 10/10 (Lab 8). Los datos quedan en la finca (broker local), así que
+Daniela conserva su propiedad y GreenField cobra por disponibilidad. Para firmar el SLA faltan
+la prueba de 12 h y la actualización firmada (pilar 2).
+
+**3. Características que pesan en el negocio.** *Escalabilidad:* la malla se reenruta sola en
+9 s (Lab 2) y el puente usa una sesión por nodo, así que el costo crece de forma lineal. Lo que
+no escala es la PSK compartida, y pasar de ~20 nodos exige claves por dispositivo (ADR-006), un
+costo que va al precio. *Interoperabilidad:* Thread, CoAP, CBOR, DTLS y MQTT son abiertos, y un
+OTBR apagado no detiene el riego (Lab 5). Daniela no queda atada a GreenField (§7), lo que
+reduce su riesgo de compra y amplía el mercado.
 
 ---
 
-## 9. Auditoría de confiabilidad (primera versión: Lab 4)
+## 9. Auditoría de confiabilidad (versión final: Labs 4–8)
 
-| Característica | ¿Atendida? | Cómo | Brechas |
+| Característica | ¿Atendida? | Cómo (evidencia) | Brechas |
 |---|---|---|---|
-| Availability | **Sí, con evidencia (Lab 4)** | Un sensor muerto se ve como **5.03 a los 60 s** (60,1 / 60,9 s) y termina la observación; un nodo muerto, como **silencio** y `ResponseTimeout` a los **≈ 83 s**; el heartbeat CON cada 45 s pone plazo al silencio (Lab 3). El tablero muestra "Waiting: no fresh reading" y se vuelve a registrar solo | Ningún componente genera aún una **alarma** cuando faltan heartbeats: hoy lo nota una persona. La gráfica del tablero queda plana en el último valor. El primer contacto después de un reinicio falla 2 veces |
-| Confidentiality | No | La malla cifra a nivel MAC con la network key de Thread, pero CoAP viaja sin DTLS | → **Lab 6** (DTLS / OSCORE) |
-| Integrity | **Parcial (Lab 4)** | **Del dato físico:** resolución de 0,0625 °C, ruido de ±0,034 °C, exactitud de ±0,5 °C declarada en el contrato; la plausibilidad rechazó 90 °C (rango) y 31,5 °C (salto). **Del mensaje:** CBOR + CDDL, cargas inválidas → `4.00` (Lab 3) | Un valor **creíble pero falso (25,5 °C) se aceptó**: ningún filtro en un solo nodo lo detiene; hace falta redundancia o calibración. **Offset contra referencia no medido** (exactitud del datasheet sin verificar). Integridad frente a actores maliciosos → **Lab 6** |
-| Reliability | **Sí, con evidencia (Lab 4)** | **0 % de fallos de lectura** con la radio tranquila (64) y ocupada a 10 pings/s (75), con 1 200/1 200 pings entregados; enlace con umbral de −78 dBm y 20 dB de margen (Lab 1) | Solo probamos el DS18B20 (la comparación con DHT/BMP280 depende de la tabla de la clase); falta probar en campo, con vegetación (Lab 1) y en ventanas largas |
-| Resilience | **Parcial (Lab 4)** | El sensor **se recupera solo** en la primera lectura después de reconectarlo (`Sensor back`); el tablero se vuelve a registrar solo; la red sobrevive al reinicio (dataset en NVS); la malla se recupera en 9 s (Lab 2) | Después de un reinicio **la radio no arranca sola** (`MANUAL_START`), **los contadores se pierden** y **los observadores deben registrarse de nuevo**. Falta probar la pérdida del leader (Lab 2, Tarea F) |
-| Safety | Parcial (Labs 3–4) | La válvula cierra sola por tiempo máximo y al perder la red (Lab 3); la regla de riego no usa datos vencidos: ante un 5.03 no inicia riegos y pasa al horario de respaldo a los 10 min, ante el silencio declara el nodo caído a los ≈ 83–90 s (§7, Lab 4) | Diseñado, aún no implementado en el firmware ni en el gateway |
-| Compliance | | | |
+| **Availability** | **Sí, con simulacros (Labs 4, 5, 7, 8)** | • **Sensor muerto** = 5.03 a los 60 s; **nodo muerto** = silencio y `ResponseTimeout` a los ≈ 83 s (Lab 4).<br>• Con el OTBR apagado, el **riego local sigue** (PUT `2.04`, Lab 5); tras el apagón, la flota vuelve en **31–40 s** (Lab 8).<br>• Watchdog: un firmware colgado vuelve solo en **≈ 97 s**.<br>• Inundación: **0 reinicios**; estrés 20/20 (Lab 8).<br>• Reunión automática a la red al arrancar. | • Tras un reinicio, el tablero tarda **≈ 135 s** en ver el nodo (temporizador de 150 s del puente, ADR-008).<br>• **Arranque en frío y prueba nocturna de 12 h no realizados.**<br>• El puente es un punto único de falla para la **visibilidad**. |
+| **Confidentiality** | **Sí (Lab 6)** | • DTLS 1.2 con AES-128-CCM-8 de punta a punta; 5683 cerrado.<br>• Captura sin ningún byte legible (`a1 61 74` ausente).<br>• Cifrado de enlace de Thread en la malla. | • **Del puente en adelante, en claro:** broker anónimo sin TLS y Grafana anónimo (§7).<br>• El patrón de tráfico sigue a la vista.<br>• PSK compartida por toda la finca. |
+| **Integrity** | **Sí para el mensaje (Lab 6); parcial para el dato (Lab 4)** | • Etiqueta CCM-8 en cada registro y anti-replay.<br>• Cargas inválidas → `4.00` (Labs 3 y 8).<br>• Plausibilidad: 90 °C y 31,5 °C rechazados (Lab 4). | • Un valor **creíble pero falso** (25,5 °C) pasa.<br>• Offset contra referencia **no medido**.<br>• **Integridad del firmware: sin actualización firmada** (pilar 2, plan abajo).<br>• Dos versiones de Zephyr en el mismo release (ADR-008). |
+| **Reliability** | **Sí (Labs 4, 8)** | • 0 % de fallos de lectura con la radio tranquila y ocupada (Lab 4).<br>• Suite de punta a punta **10/10**.<br>• Estrés **100 %** de GET atendidos con 167 ms de promedio.<br>• 0 reinicios no planeados en ≈ 0,8 h observadas (Lab 8). | Prueba de 12 h no realizada; falta probar en campo, con vegetación (Lab 1) |
+| **Resilience** | **Sí (Labs 2, 5, 8)** | • La malla se reenruta en 9 s (Lab 2).<br>• Con el OTBR caído, S sigue alcanzable por C (Lab 8).<br>• Particiones separadas se fusionan solas en < 2 s.<br>• El OTBR vuelve solo con `autostart.conf`.<br>• El límite de tasa (`4.29` en la 9.ª) protege al nodo de ráfagas.<br>• Sesiones DTLS que expiran a los 120 s. | • **Tabla de 4 observadores agotable** sin la clave (Lab 7).<br>• El límite de tasa por dirección IP se evade con muchas direcciones.<br>• 4 sesiones DTLS por nodo. |
+| **Safety** | **Sí, mostrado (Lab 8)** | • **La válvula se cierra sola** al quedar sin vecinos: `FAILSAFE … closing it` **30,6 s** después de `leader`.<br>• Arranca cerrada.<br>• Orden falsificada rechazada (Lab 6).<br>• Regla de riego sin datos vencidos, diseñada en el Lab 4. | • Tiempo total del corte al cierre **151–196 s**: no se puede afirmar < 180 s, porque lo domina Thread.<br>• El *lease* de 30 min del Lab 3 y la regla de riego siguen sin implementar. |
+| **Compliance** | **Parcial** | • Banda ISM de 2,4 GHz con potencias de módulos certificados; canal 25 fuera de las redes Wi-Fi vecinas (ADR-001).<br>• Protocolos estándar del IETF (RFC 7252, 7641, 8949, 6347, 8516).<br>• Claves fuera del repositorio (Lab 8). | • Sin evaluación formal de protección de datos (Ley 1581 de 2012 en Colombia) para la telemetría ni para los datos de la finca.<br>• Retención ilimitada en InfluxDB.<br>• Sin política de divulgación de vulnerabilidades. |
+
+**Pilar 2, actualización de firmware firmada: brecha documentada, con plan.** El Golden Master
+v1.0.0 se instala por USB. El plan (ADR-008):
+1. MCUboot con dos ranuras (≈ 669 KB por imagen en 4 MB de flash).
+2. Imágenes firmadas con ECDSA P-256 y clave privada fuera del repo.
+3. Descarga por CoAPS en bloques (RFC 7959) o SMP sobre CoAP.
+4. Reversión automática si la imagen nueva no reporta `/sys/health` en 5 min.
+5. Prueba de aceptación: actualizar 1 nodo de la finca y verificar que `ver` cambia en
+   Grafana sin visita.
+
+La brecha de **detección** que dejó el Lab 6 **quedó cerrada en el Lab 7**: un nodo callado, una
+batería baja, una clave probada (71 s) y un reinicio se ven en rojo en el tablero. Lo que quedaba
+para el Lab 8 era **actuar sin intervención humana**: watchdog, reunión automática a la red,
+válvula a prueba de fallos y límite de tasa.
 
 ---
 
 ## 10. Construction Viewpoint — Patrón de sistema IoT (Lab 8)
 
-| Elemento del patrón | Categoría | Nuestro sistema |
-|---|---|---|
-| IoT System | | |
-| IoT Components | | |
-| Digital Network | | |
-| IoT Devices | | |
-| Primary Capability (observation) | | |
-| Primary Capability (control) | | |
-| Secondary Capability (processing) | | |
-| Secondary Capability (transferring) | | |
-| Secondary Capability (storage) | | |
+Tabla 12 de ISO/IEC 30141 §6.7, llenada con lo que **se compiló y se flasheó** (v1.0.0), no con
+lo que se pensaba construir:
+
+| Patrón de sistema IoT (Tabla 12) | SoilSense v1.0.0 |
+|---|---|
+| **Componentes y dispositivos IoT** | 2 nodos ESP32-C6 con `lab8_golden` v1.0.0: **north** (S, sonda DS18B20 en GPIO18 y válvula) y **south** (C, temperatura simulada y válvula); el **OTBR** = ESP32-S3-N16R8 con `lab5_border_router` + `autostart.conf` y un ESP32-C6 con `lab5_rcp`; el **portátil de la flota** con Docker (Mosquitto, Telegraf, InfluxDB y Grafana) y el puente `coap_mqtt_bridge.py` |
+| **Red digital** | Malla **Thread** 1.1 sobre IEEE 802.15.4 (2,4 GHz, canal 25, red `SoilSense-GFT`) con 6LoWPAN e IPv6 (mesh-local `fde5:…/64`, OMR `fda3:d62e:1c20:1::/64`); **Wi-Fi** 802.11 de 2,4 GHz (hotspot WPA2); NAT64 `/96` hacia el Internet IPv4; MQTT sobre TCP en la red local |
+| **Capacidades primarias: observación y control** | **Observación:** temperatura del suelo con el DS18B20, resolución de 0,0625 °C, cada 2 s, con plausibilidad y frescura (Max-Age, 5.03). **Control:** `/act/valve` (`{"v": 0\|1}`, PUT CON idempotente), con cierre automático a los 30 s sin vecinos |
+| **Capacidades secundarias: procesamiento, transferencia, almacenamiento** | **Procesamiento:** plausibilidad, frescura, umbral de Observe (0,5 °C) + heartbeat (45 s), límite de tasa y watchdog en el nodo; descifrado y traducción CBOR → JSON en el puente. **Transferencia:** CoAP Observe/CON sobre DTLS en la malla y el Wi-Fi; MQTT hacia el broker. **Almacenamiento:** NVS (dataset Thread) en cada nodo; Wi-Fi y dataset en la flash del OTBR; series de tiempo en InfluxDB |
+| **Interfaces: de red, humana, de aplicación** | **De red:** radio 802.15.4 (nodos y RCP), Wi-Fi (S3), UART Spinel a 460 800 bps (S3 ↔ RCP). **Humana:** Grafana (:3000) para Edwin y Gustavo, el tablero de Daniela (:5000) en el celular, la consola serie de cada placa y el LED de rol y válvula. **De aplicación:** CoAPS en el 5684 con `/env/temp`, `/act/valve` y `/sys/health` (contratos CDDL en `docs/api.md`); MQTT con los tópicos `soilsense/<nodo>/{env,health}` en JSON |
+| **Complementarias: seguridad, orquestación, gestión** | **Seguridad:** DTLS 1.2 PSK (`TLS_PSK_WITH_AES_128_CCM_8`), cifrado de enlace de Thread (network key), PSK en `secrets.conf` fuera de git, límite de tasa (`4.29`). **Orquestación:** `docker compose` (los 4 servicios de la flota) y la reunión automática a la red. **Gestión:** `/sys/health` con `ver` (OMD), watchdog de 10 s, `autostart.conf` del OTBR y comandos de consola (`health`, `soilsense stats`, `ot …`). **Ausente:** actualización remota firmada (pilar 2) |
 
 ---
 
@@ -1770,6 +3074,98 @@ editor de texto sobre los logs crudos.
 | `lab4/sensor_results.json` | Resultados del script. |
 | `lab4/ds18b20_ruido_soplido.png` | Gráfica del minuto sin tocar y de la prueba de soplido. |
 | `lab4/dashboard_sensor_perdido.png` · `lab4/dashboard_sensor_recuperado.png` | Tablero de Daniela con el sensor desconectado ("Waiting: no fresh reading") y recuperado. |
-| `lab4/cableado.jpg` | Foto del cableado de la sonda en S. |
+| `lab4/cableado_1.png` · `lab4/cableado_2.png` | Fotos de la placa S y del cableado de la sonda (rojo → 3V3, negro → GND, amarillo → GPIO18). |
 
 Para regenerar el análisis (desde `firmware/DDR/lab4/`): `python3 scripts/sensor_analysis.py logs/lab4_S.log`.
+
+## Anexo E — Evidencia y reproducibilidad (Lab 5)
+
+| Archivo | Contenido |
+|---|---|
+| `lab5/logs/lab5_S.log` | Consola de S: unión a la red del OTBR, `ot ipaddr` con y sin OMR, `soilsense stats` (DS18B20), los GET y PUT del tablero (00:11:34–00:12:35), **NAT64** `ot ping 8.8.8.8` (l. 107–119), PUT de C con el OTBR apagado (l. 122) y `leader` a las 00:25:36 |
+| `lab5/logs/lab5_C.log` | Consola de la placa en `ttyACM0` del PC de Mateo durante la mudanza a la red del OTBR (arranque con el overlay del DHT22, dataset, `ot netdata show` vacío antes del Wi-Fi) |
+| `lab5/logs/lab5_laptop.log` | Portátil: ruta `proto ra`, direcciones de `wlo1`, ping a S, 2 series de 10 GET CoAP, el tablero (6 PUT), ping al OTBR con el ahorro apagado |
+| `lab5/04_lab5_dashboard_coap_telefono_ok.jpg` | Tablero en el celular: Observe conectado, `a16174f94ea4`, `Valve: open` (15:36) |
+| `lab5/02_lab5_hotspot_vivo_y53s_24ghz.jpg` | Hotspot en 2,4 GHz, WPA2 |
+| `lab5/03_lab5_diagnostico_404_ot_coap_conflict.jpg` | Diagnóstico del `4.04` (`ot coap start` en el servidor) |
+| `hardware/01_hardware_4_placas_c6_s3.jpg` | Las cuatro placas del banco |
+
+**Dataset activo de la red del OTBR (`ot dataset active -x`):**
+
+```
+0e0800000000000100004a0300000f35060004001fffe002087ee766009e7974230708fde59930380c695205104204302050772bb34fc94c7df3671ec00410655d6ebfb252db4bd4b476d4a2ab4e420c0402a0f7f8000300001901025a17030d536f696c53656e73652d474654
+```
+
+Decodificado: nombre `SoilSense-GFT` (`03 0d …`), canal 25 (`00 03 00 00 19`), PAN ID
+`0x5a17` (`01 02 5a 17`), prefijo mesh-local `fde5:9930:380c:6952::/64` (`07 08 …`) y PAN ID
+extendido `7ee766009e797423` (`02 08 …`). El dataset contiene la **network key** (`05 10 …`):
+se publica aquí porque la red era de laboratorio y ya fue desmontada. En producción, un dataset
+nunca va al repositorio.
+
+**Fuera de los logs de nuestro PC** (consolas de la S3 y de C en el PC de Juan, resumidas en su
+bitácora): `ot rcp version`, `ot version`, `wifi status`, `ot br state`, `ot netdata show`,
+`ot router table`, `ot child table`, el `ot ping` de C → S y la respuesta de C al PUT con el OTBR
+apagado. Las series de Wi-Fi de las 14:31 (7,69 ms) y de las 15:42 (291,8 ms) se transcribieron
+de la terminal (se tomaron fuera de `script`).
+
+**Reproducir:** SOP-05 §1–§5, con S compilado desde `firmware/lab4_sensors` con
+`-DEXTRA_CONF_FILE=usb_console.conf -DEXTRA_DTC_OVERLAY_FILE="usb_console.overlay;sensors/ds18b20.overlay"`.
+
+## Anexo F — Evidencia y reproducibilidad (Lab 6)
+
+| Archivo | Contenido |
+|---|---|
+| `lab6/logs/lab6_S.log` y `lab6/logs/lab6_S_consola.txt` | Consola de S con `lab6_secure`: arranque (`CoAPS … UDP 5684`), GET y PUT de C (00:06:59, 00:07:17), los GET del portátil y los 5 PUT del tablero cifrado |
+| `lab6/logs/lab6_laptop.log` | 5683 rechazado, CoAPS con la clave del equipo (164 ms, mediana de 36 ms), clave incorrecta (10 s), vuelos `-v`, tablero, sesiones simultáneas |
+| `lab6/logs/lab6.pcap` | Captura del Wi-Fi (`udp port 5684`), 9 paquetes |
+| `lab6/wireshark_appdata.png` | Wireshark: registro Application Data desplegado (Epoch 1, Length 33) |
+| `lab6/logs/lab6_captura_wireshark_terminal.txt` | `tcpdump -nn -r` con los tamaños y la búsqueda de `a1 61 74` (`False`) |
+
+**Pendiente:** la captura del celular con el tablero cifrado (Tarea E).
+
+## Anexo G — Evidencia y reproducibilidad (Lab 7)
+
+| Archivo | Contenido |
+|---|---|
+| `lab7/logs/lab7_S.log` | Consola de north: `health`, GET y notificaciones de `/sys/health` (43–45 B), los 16 handshakes fallidos de las sondas con clave incorrecta |
+| `lab7/logs/lab7_laptop.log` | `GET /sys/health` decodificado, ruta manual, puentes, `mosquitto_sub` |
+| `lab7/logs/lab7_drills.log` | `mosquitto_sub -F '%I %t %p'`: reportes de salud con hora; `hsfail` 8 → 12 a las 18:00:00 |
+| `lab7/bridge_incidente_observers.txt` | El bucle de re-registro por la tabla de observadores agotada |
+| `lab7/05`–`07` | Flota en verde (celular) |
+| `lab7/08`, `09` | Simulacro de nodo callado (south en rojo) |
+| `lab7/10` | Puente detenido → los dos nodos en rojo |
+| `lab7/11`, `12`, `16` | Batería baja (2 895 mV en rojo); uptime que cae por el reinicio |
+| `lab7/13`, `14`, `15`, `grafana_hsfail_y_bateria_rojo.png` | `hsfail` 4 y 8 en rojo |
+| `lab7/grafana_primera_vista.png` | Primera vista con los dos nodos (portátil) |
+
+**Flota:** `tools/fleet` (`docker compose up -d`). **Puente:**
+`python3 tools/coap_mqtt_bridge.py --psk <clave> --node north=<S-omr> --node south=<C-omr>`.
+
+## Anexo H — Evidencia y reproducibilidad (Lab 8)
+
+| Archivo | Contenido |
+|---|---|
+| `lab8/logs/lab8_e2e.log` | `test_e2e.py` 10/10 y el log del puente durante los simulacros (re-registros, los 26 intentos fallidos, la vuelta tras el apagón) |
+| `lab8/logs/lab8_S.log` | Terminal del portátil: `GET /sys/health` con `ver`, suite, puente |
+| `lab8/logs/lab8_drills.log` | Reportes de salud con hora de 18:41 a 19:18: el aislamiento, la inundación, los reinicios y el apagón |
+| `lab8/logs/lab8_S_consola_e2e.txt` | Consola de S: arranque v1.0.0, watchdog, reunión a la red, `rate_limit … 4.29` (×4), handshakes fallidos |
+| `lab8/logs/lab8_e2e_y_bridge.txt` | Copia de la suite y del puente |
+| `lab8/17`–`20` | Grafana con v1.0.0, inundación sin reinicios, huella del aislamiento en el RSSI |
+
+**Consolas pegadas en la sesión de trabajo** (válvula a prueba de fallos de S con
+`denylist` → `leader` → `FAILSAFE`; `health stall` de C con `rst:0xc (SW_CPU)`; `health stall` de
+S): transcritas en §2. El pentest de red falsa y el apagón con GET/PUT locales vienen de la
+bitácora de Juan.
+
+**Build reproducible:**
+
+```bash
+cd firmware/lab8_golden
+cp secrets.conf.example secrets.conf      # CONFIG_LAB_PSK="<clave del equipo>", nunca en git
+west build -p always -d build_s -b esp32c6_devkitc/esp32c6/hpcore . -- \
+  -DEXTRA_CONF_FILE="usb_console.conf;secrets.conf" \
+  -DEXTRA_DTC_OVERLAY_FILE="usb_console.overlay;sensors/ds18b20.overlay"
+```
+
+**Pendientes declarados:** arranque en frío en el peor orden, prueba nocturna de 12 h y el video
+de demostración de 2 minutos (Tarea E).

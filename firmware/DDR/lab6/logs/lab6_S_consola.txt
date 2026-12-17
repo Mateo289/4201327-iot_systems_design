@@ -1,0 +1,163 @@
+OPENTHREAD_CONFIG_UDP_FORWARD_ENABLE=0
+OPENTHREAD_CONFIG_UPTIME_ENABLE=1
+OPENTHREAD_CONFIG_VERHOEFF_CHECKSUM_ENABLE=0
+OPENTHREAD_CONFIG_WAKEUP_COORDINATOR_ENABLE=0
+OPENTHREAD_CONFIG_WAKEUP_END_DEVICE_ENABLE=0
+OPENTHREAD_CONFIG_THREAD_VERSION=OT_THREAD_VERSION_1_1
+OPENTHREAD_CONFIG_NET_DIAG_VENDOR_NAME=Zephyr
+OPENTHREAD_CONFIG_NET_DIAG_VENDOR_MODEL=Zephyr-OpenThread
+OPENTHREAD_CONFIG_NET_DIAG_VENDOR_SW_VERSION=Zephyr-OT-v1.0
+OPENTHREAD_CONFIG_DEVICE_POWER_SUPPLY=OT_POWER_SUPPLY_EXTERNAL
+OPENTHREAD_SPINEL_CONFIG_RCP_RESTORATION_MAX_COUNT=2
+OPENTHREAD_CONFIG_ENABLE_BUILTIN_MBEDTLS=0
+OPENTHREAD_CONFIG_ENABLE_BUILTIN_MBEDTLS_MANAGEMENT=0
+PACKAGE_NAME=OPENTHREAD
+OPENTHREAD_PLATFORM_POSIX=0
+OPENTHREAD_PLATFORM_NEXUS=0
+OPENTHREAD_CONFIG_NCP_INFRA_IF_ENABLE=0
+OPENTHREAD_CONFIG_NCP_DNSSD_ENABLE=0
+OPENTHREAD_CONFIG_NCP_CLI_STREAM_ENABLE=0
+OPENTHREAD_CONFIG_NCP_HDLC_ENABLE=1
+MBEDTLS_SSL_EXPORT_KEYS
+__ZEPHYR__=1
+__LINUX_ERRNO_EXTENSIONS__
+PICOLIBC_DOUBLE_PRINTF_SCANF
+ZVFS_EVENTFD_SIZE=1
+ZVFS_OPEN_SIZE=10
+_POSIX_THREAD_SAFE_FUNCTIONS=200809L
+ESP_PLATFORM
+SOC_MMU_PAGE_SIZE=0x10000
+__DECLARE_RCC_ATOMIC_ENV
+__DECLARE_RCC_RC_ATOMIC_ENV
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG_ENABLED=1
+CONFIG_ESP_CONSOLE_ROM_SERIAL_PORT_NUM=-1
+CONFIG_APP_BUILD_USE_FLASH_SECTIONS
+asm=__asm__
+typeof=__typeof__
+ESP_PLATFORM
+CONFIG_ESP_COEX_ENABLED
+CONFIG_IEEE802154_ENABLED
+CONFIG_IEEE802154_RX_BUFFER_SIZE=20
+CONFIG_IEEE802154_CCA_MODE=1
+CONFIG_IEEE802154_CCA_THRESHOLD=-60
+CONFIG_IEEE802154_PENDING_TABLE_SIZE=20
+CONFIG_IEEE802154_INTERFACE_NUM=1
+ZCBOR_CANONICAL
+K_HEAP_MEM_POOL_SIZE=4376
+MBEDTLS_CONFIG_FILE=config-mbedtls.h
+TF_PSA_CRYPTO_CONFIG_FILE=config-tf-psa-crypto.h
+-- west flash: using runner esp32
+reset after flashing requested
+Flashing esp32c6 chip on /dev/ttyACM0 (921600bps)
+esptool v5.4.0
+Connected to ESP32-C6 on /dev/ttyACM0:
+Chip type:          ESP32-C6 (QFN40) (revision v0.2)
+Features:           Wi-Fi 6, BT 5 (LE), IEEE802.15.4, Single Core + LP Core, 160MHz, Unknown Embedded Flash
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+MAC:                e8:f6:0a:ff:fe:fd:28:a4
+BASE MAC:           e8:f6:0a:fd:28:a4
+MAC_EXT:            ff:fe
+
+Stub flasher running.
+Changing baud rate to 921600...
+Changed.
+
+Configuring flash size...
+WARNING: Set flash_size 8MB is larger than the available flash size of 4MB.
+Flash will be erased from 0x00000000 to 0x0009efff...
+Wrote 647360 bytes at 0x00000000 in 4.0 seconds (1301.4 kbit/s).
+Hash of data verified.
+
+Hard resetting via RTS pin...
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure$ script -f ~/lab6_S.log
+Script iniciado, el fichero de anotación de salida es '/home/teo/lab6_S.log'.
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure$ source ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure$ cd ~/4201327-iot_systems_design/firmware/lab6_secure/build_s
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab6_secure/build_s$ west espressif monitor -p /dev/ttyACM0
+--- idf_monitor on /dev/ttyACM0 115200 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+[00:00:00.078,000] <inf> ieee802154_esESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200e706
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3ac4
+SHA-256 comparison failed:
+Calculated: 728686cdc2ef6f77494eb43e92b509aba840b0a31b868f32714d50e5a833c859
+Expected: 0000000030950000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 16:11:06
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12fc8h ( 77768)
+I (boot): DRAM	: lma=00012ff0h vma=40812fe0h size=03ac4h ( 15044)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0ef34h ( 61236)
+I (boot): IROM	: lma=00030000h vma=42000000h size=6e0c0h (450752)
+I (boot): libc heap size 271 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+
+[00:00:00.079,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+[00:00:00.093,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+[00:00:00.093,000] <inf> fs_nvs: alloc wra: 1, d10
+[00:00:00.093,000] <inf> fs_nvs: data wra: 1, 654
+[00:00:00.501,000] <inf> ieee802154_esp32: Iface initialized
+***** delaying boot 1500ms (per build configuration) *****
+*** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+WARNING: Using a potentially insecure PSA ITS encryption key provider.
+[00:00:02.001,000] <wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.
+[00:00:02.003,000] <inf> lab6_secure: SoilSense node ready: CoAPS /env/temp (ds18b20) and /act/valve on UDP 5684, PSK identity "soilsense-pilot". OpenThread commands start with "ot".
+[00:00:02.003,000] <inf> reading: Reading ds18b20 every 2 s
+uart:~$ # Lab 6 Tarea B
+#: command not found
+uart:~$ ot ifconfig up
+Done
+uart:~$ ot thread start
+Done
+[00:01:07.950,000] <inf> lab6_secure: Thread role: detached
+[00:01:35.658,000] <inf> lab6_secure: Thread role: child
+uart:~$ ot ipaddr
+fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+fde5:9930:380c:6952:0:ff:fe00:d402
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b
+fe80:0:0:0:fce6:2157:2f23:bda8
+Done
+[00:02:12.880,000] <inf> lab6_secure: Thread role: router
+[00:06:59.939,000] <inf> env_temp: GET /env/temp from fde5:9930:380c:6952:8221:cad1:4184:95d1: 2.05, 28.75 C, 1s old, Max-Age 59 (CBOR a16174f94f30)
+[00:06:59.962,000] <inf> env_temp: GET /env/temp from fde5:9930:380c:6952:8221:cad1:4184:95d1: 2.05, 28.75 C, 1s old, Max-Age 59 (CBOR a16174f94f30)
+[00:06:59.985,000] <inf> env_temp: GET /env/temp from fde5:9930:380c:6952:8221:cad1:4184:95d1: 2.05, 28.75 C, 1s old, Max-Age 59 (CBOR a16174f94f30)
+[00:07:17.116,000] <inf> valve: PUT /act/valve from fde5:9930:380c:6952:8221:cad1:4184:95d1 (CON): OPEN -> 2.04, CoAP 15 B, request 25 B
+--- 1 messages dropped ---
+[00:11:25.892,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:11:25.927,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:11:25.963,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:11:26.000,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:11:26.035,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:11:26.073,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:11:26.112,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:11:26.147,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:11:26.183,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.81 C, 1s old, Max-Age 59 (CBOR a16174f94ef4)
+[00:13:30.772,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 27.06 C, 0s old, Max-Age 60 (CBOR a16174f94ec4)
+[00:15:37.177,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: 2.05, 26.38 C, 0s old, Max-Age 60 (CBOR a16174f94e98)
+[00:17:09.596,000] <inf> valve: GET /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd: OPEN -> 2.05, CoAP 15 B, request 18 B
+[00:17:09.629,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (observe): 2.05, 26.06 C, 0s old, Max-Age 60 (CBOR a16174f94e84)
+[00:17:28.176,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): OPEN, no change -> 2.04, CoAP 15 B, request 25 B
+[00:17:55.074,000] <inf> env_temp: notify (heartbeat, CON): T=25.94 C, delta=0.12 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 1]
+[00:18:09.018,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): CLOSED -> 2.04, CoAP 15 B, request 25 B
+[00:18:40.121,000] <inf> env_temp: notify (heartbeat, CON): T=25.81 C, delta=0.12 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 2]
+[00:18:46.162,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): OPEN -> 2.04, CoAP 15 B, request 25 B
+[00:18:53.356,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): CLOSED -> 2.04, CoAP 15 B, request 25 B
+[00:18:53.966,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:70ac:14c9:6a43:b2bd (CON): OPEN -> 2.04, CoAP 15 B, request 25 B
+[00:19:25.167,000] <inf> env_temp: notify (heartbeat, CON): T=25.75 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 3]
+[00:20:10.213,000] <inf> env_temp: notify (heartbeat, CON): T=25.69 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 4]
+[00:20:55.259,000] <inf> env_temp: notify (heartbeat, CON): T=25.56 C, delta=0.12 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 5]
+uart:~$ 

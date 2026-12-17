@@ -1,0 +1,608 @@
+Script iniciado en 2026-12-15 18:28:14-05:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab8_golden/build_s$ source ~/zephyrproject/env.shteo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab8_golden/build_s$ source ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab8_golden/build_s$ cd ~/4201327-iot_systems_design/firmware/lab8_golden/build_scd ~/4201327-iot_systems_design/firmware/lab8_golden/build_s
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab8_golden/build_s$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> get /sys/healthpython3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> get /sys/health
+python3: can't open file '/home/teo/4201327-iot_systems_design/firmware/lab8_golden/build_s/tools/coap_client.py': [Errno 2] No such file or directory
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab8_golden/build_s$ cd ~/4201327-iot_systems_designcd ~/4201327-iot_systems_design
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ pkill -f coap_mqtt_bridge(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ pkill -f coap_mqtt_bridge
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> get /sys/health(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_client.py --host fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --psk <clave-del-equipo> get /sys/health
+DTLS handshake: 770 ms
+[1] Code: 2.05  RTT: 412 ms
+Payload (CBOR): {'batt': 3296, 'rssi': -40, 'up': 244, 'hsfail': 0, 'ver': '1.0.0'} [a56462617474190ce06472737369382762757018f46668736661696c006376657265312e302e30]
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ script -f ~/lab8_e2e.log(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ script -f ~/lab8_e2e.log
+Script iniciado, el fichero de anotación de salida es '/home/teo/lab8_e2e.log'.
+]666;vte[00:08:37.437,000] <wrn> dtls_stats: DTLS handshake failed (-0x7180), 1 so far
+uart:~$ [00:08:38.433,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 2 so far
+uart:~$ uart:~$ [00:08:40.434,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 3 so far
+uart:~$ uart:~$ [00:08:44.440,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 4 so far
+uart:~$ uart:~$ [00:08:45.620,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.44 C, 0s old, Max-Age 60 (CBOR a16174f94e1c)
+uart:~$ [00:08:45.656,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 53 B
+uart:~$ uart:~$ [00:08:48.325,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 53 B
+uart:~$ uart:~$ [00:09:00.675,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.50 C, 1s old, Max-Age 59 (CBOR a16174f94e20)
+uart:~$ uart:~$ [00:09:02.119,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.50 C, 0s old, Max-Age 60 (CBOR a16174f94e20)
+uart:~$ uart:~$ [00:09:03.506,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.44 C, 0s old, Max-Age 60 (CBOR a16174f94e1c)
+uart:~$ uart:~$ [00:09:06.621,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.50 C, 1s old, Max-Age 59 (CBOR a16174f94e20)
+uart:~$ uart:~$ [00:09:08.010,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.50 C, 0s old, Max-Age 60 (CBOR a16174f94e20)
+uart:~$ uart:~$ [00:09:09.491,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.50 C, 0s old, Max-Age 60 (CBOR a16174f94e20)
+uart:~$ uart:~$ [00:09:10.879,000] <i[PASS] stress (20 paced GETs): 20/20 served, latency min/avg/max 35/167/1766 ms
+[PASS] burst -> 4.29: first 4.29 at request 9
+=== Summary ===
+  PASS  plain CoAP refused: no answer on UDP 5683
+  PASS  wrong key refused: no session
+  PASS  DTLS session: handshake 198 ms
+  PASS  /env/temp contract: 2.05 {'t': 24.4375}
+  PASS  /sys/health contract: 2.05 {'batt': 3292, 'rssi': -41, 'up': 528, 'hsfail': 4, 'ver': '1.0.0'}
+  PASS  valve round trip: open, read, close; avg 103 ms
+  PASS  unknown path -> 4.04: 4.04
+  PASS  bad valve payload -> 4.00: 4.00
+  PASS  stress (20 paced GETs): 20/20 served, latency min/avg/max 35/167/1766 ms
+  PASS  burst -> 4.29: first 4.29 at request 9
+10 passed, 0 failed
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_mqtt_bridge.py --psk <clave-del-equipo> --node north=fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --node south=fda3:d62e:1c20:1:4097:32f4:5c8a:9e6a(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_mqtt_bridge.py --psk <clave-del-equipo> --node north=fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --node south=fda3:d62e:1c20:1:4097:32f4:5c8a:9e6a
+[bridge] publishing to localhost:1883 under soilsense/#
+[north] session up, handshake 927 ms
+[north] soilsense/north/env <- {'t': 24.4375}
+[south] session up, handshake 1663 ms
+[south] soilsense/south/env <- {'t': 23.96875}
+[south] soilsense/south/health <- {'batt': 3278, 'rssi': -32, 'up': 1354, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3290, 'rssi': -39, 'up': 625, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.609375}
+[south] soilsense/south/env <- {'t': 25.140625}
+[north] soilsense/north/env <- {'t': 24.5}
+[south] soilsense/south/env <- {'t': 24.390625}
+[south] soilsense/south/health <- {'batt': 3277, 'rssi': -32, 'up': 1415, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3289, 'rssi': -39, 'up': 686, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.78125}
+[south] soilsense/south/env <- {'t': 24.296875}
+[north] soilsense/north/env <- {'t': 24.4375}
+[south] soilsense/south/env <- {'t': 25.03125}
+[south] soilsense/south/env <- {'t': 25.59375}
+[south] soilsense/south/env <- {'t': 24.78125}
+[south] soilsense/south/env <- {'t': 24.0}
+[south] soilsense/south/health <- {'batt': 3276, 'rssi': -28, 'up': 1476, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3288, 'rssi': -38, 'up': 746, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.484375}
+[north] soilsense/north/env <- {'t': 24.375}
+[south] soilsense/south/env <- {'t': 24.109375}
+[south] soilsense/south/env <- {'t': 24.640625}
+[south] soilsense/south/env <- {'t': 25.203125}
+[south] soilsense/south/env <- {'t': 24.5625}
+[north] soilsense/north/env <- {'t': 24.375}
+[south] soilsense/south/env <- {'t': 24.03125}
+[south] soilsense/south/health <- {'batt': 3275, 'rssi': -26, 'up': 1536, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3287, 'rssi': -38, 'up': 806, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.4375}
+[south] soilsense/south/env <- {'t': 24.046875}
+[south] soilsense/south/env <- {'t': 24.703125}
+[south] soilsense/south/env <- {'t': 25.296875}
+[north] soilsense/north/env <- {'t': 24.3125}
+[south] soilsense/south/env <- {'t': 24.546875}
+[south] soilsense/south/health <- {'batt': 3274, 'rssi': -27, 'up': 1596, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.859375}
+[north] soilsense/north/health <- {'batt': 3286, 'rssi': -38, 'up': 866, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.390625}
+[north] soilsense/north/env <- {'t': 24.3125}
+[south] soilsense/south/env <- {'t': 25.0}
+[south] soilsense/south/env <- {'t': 25.5}
+[south] soilsense/south/env <- {'t': 24.953125}
+[south] soilsense/south/env <- {'t': 24.34375}
+[south] soilsense/south/health <- {'batt': 3273, 'rssi': -27, 'up': 1656, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3285, 'rssi': -38, 'up': 926, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.625}
+[north] soilsense/north/env <- {'t': 24.3125}
+[south] soilsense/south/env <- {'t': 24.171875}
+[south] soilsense/south/env <- {'t': 24.765625}
+[south] soilsense/south/env <- {'t': 25.34375}
+[south] soilsense/south/env <- {'t': 24.65625}
+[north] soilsense/north/env <- {'t': 24.25}
+[south] soilsense/south/env <- {'t': 23.96875}
+[south] soilsense/south/health <- {'batt': 3272, 'rssi': -28, 'up': 1716, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3284, 'rssi': -37, 'up': 986, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.53125}
+[south] soilsense/south/env <- {'t': 25.046875}
+[north] soilsense/north/env <- {'t': 24.25}
+[south] soilsense/south/env <- {'t': 24.421875}
+[south] soilsense/south/health <- {'batt': 3271, 'rssi': -29, 'up': 1776, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.796875}
+[north] soilsense/north/health <- {'batt': 3283, 'rssi': -38, 'up': 1046, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.4375}
+[north] soilsense/north/env <- {'t': 24.25}
+[south] soilsense/south/env <- {'t': 24.96875}
+[south] soilsense/south/env <- {'t': 25.484375}
+[south] soilsense/south/env <- {'t': 24.9375}
+[south] soilsense/south/env <- {'t': 24.40625}
+[south] soilsense/south/health <- {'batt': 3270, 'rssi': -29, 'up': 1836, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.90625}
+[north] soilsense/north/health <- {'batt': 3282, 'rssi': -38, 'up': 1106, 'hsfail': 4, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 24.453125}
+[south] soilsense/south/env <- {'t': 24.96875}
+[south] soilsense/south/env <- {'t': 25.5625}
+[south] soilsense/south/env <- {'t': 24.828125}
+[south] soilsense/south/env <- {'t': 24.3125}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/health <- {'batt': 3269, 'rssi': -30, 'up': 1896, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3281, 'rssi': -38, 'up': 1166, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.75}
+[south] soilsense/south/env <- {'t': 24.359375}
+[south] soilsense/south/env <- {'t': 25.015625}
+[south] soilsense/south/env <- {'t': 25.578125}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 24.953125}
+[south] soilsense/south/env <- {'t': 24.421875}
+[south] soilsense/south/health <- {'batt': 3268, 'rssi': -31, 'up': 1956, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.921875}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -38, 'up': 1226, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.640625}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 25.234375}
+[south] soilsense/south/env <- {'t': 24.53125}
+[south] soilsense/south/env <- {'t': 23.953125}
+[south] soilsense/south/health <- {'batt': 3267, 'rssi': -32, 'up': 2016, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -38, 'up': 1286, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.421875}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 23.9375}
+[south] soilsense/south/env <- {'t': 24.53125}
+[south] soilsense/south/env <- {'t': 25.0625}
+[south] soilsense/south/env <- {'t': 24.453125}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/health <- {'batt': 3266, 'rssi': -31, 'up': 2076, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 23.859375}
+[north] soilsense/north/env <- {'t': 24.1875}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 24.5625}
+[south] soilsense/south/env <- {'t': 25.1875}
+[south] soilsense/south/env <- {'t': 24.65625}
+[south] soilsense/south/env <- {'t': 24.125}
+[south] soilsense/south/health <- {'batt': 3265, 'rssi': -31, 'up': 2136, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.453125}
+[south] soilsense/south/env <- {'t': 24.15625}
+[south] soilsense/south/env <- {'t': 24.796875}
+[south] soilsense/south/env <- {'t': 25.3125}
+[south] soilsense/south/env <- {'t': 24.65625}
+[south] soilsense/south/env <- {'t': 23.953125}
+[south] soilsense/south/health <- {'batt': 3264, 'rssi': -30, 'up': 2196, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.609375}
+[south] soilsense/south/env <- {'t': 25.234375}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 1586 ms
+[north] soilsense/north/env <- {'t': 24.1875}
+[north] soilsense/north/health <- {'batt': 3275, 'rssi': -65, 'up': 1511, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.671875}
+[south] soilsense/south/env <- {'t': 24.0625}
+[south] soilsense/south/health <- {'batt': 3263, 'rssi': -30, 'up': 2256, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.484375}
+[south] soilsense/south/env <- {'t': 24.234375}
+[south] soilsense/south/env <- {'t': 24.828125}
+[north] soilsense/north/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 25.34375}
+[north] soilsense/north/health <- {'batt': 3274, 'rssi': -38, 'up': 1571, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.6875}
+[south] soilsense/south/env <- {'t': 24.15625}
+[south] soilsense/south/health <- {'batt': 3262, 'rssi': -30, 'up': 2316, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.5625}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 24.859375}
+[south] soilsense/south/env <- {'t': 25.453125}
+[north] soilsense/north/health <- {'batt': 3273, 'rssi': -37, 'up': 1632, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.796875}
+[south] soilsense/south/env <- {'t': 24.296875}
+[south] soilsense/south/health <- {'batt': 3261, 'rssi': -31, 'up': 2377, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 23.734375}
+[south] soilsense/south/env <- {'t': 24.421875}
+[south] soilsense/south/env <- {'t': 24.96875}
+[south] soilsense/south/env <- {'t': 25.46875}
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3272, 'rssi': -36, 'up': 1692, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.78125}
+[south] soilsense/south/env <- {'t': 24.140625}
+[south] soilsense/south/health <- {'batt': 3260, 'rssi': -31, 'up': 2437, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.609375}
+[south] soilsense/south/env <- {'t': 24.171875}
+[south] soilsense/south/env <- {'t': 24.859375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 25.421875}
+[north] soilsense/north/health <- {'batt': 3271, 'rssi': -36, 'up': 1752, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.90625}
+[south] soilsense/south/env <- {'t': 24.203125}
+[south] soilsense/south/health <- {'batt': 3259, 'rssi': -31, 'up': 2497, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.65625}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.4375}
+[south] soilsense/south/env <- {'t': 25.046875}
+[south] soilsense/south/env <- {'t': 25.546875}
+[north] soilsense/north/health <- {'batt': 3270, 'rssi': -37, 'up': 1812, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.9375}
+[south] soilsense/south/env <- {'t': 24.265625}
+[south] soilsense/south/health <- {'batt': 3258, 'rssi': -33, 'up': 2557, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 23.53125}
+[south] soilsense/south/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 24.875}
+[south] soilsense/south/env <- {'t': 25.4375}
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/health <- {'batt': 3269, 'rssi': -36, 'up': 1872, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.578125}
+[south] soilsense/south/env <- {'t': 24.078125}
+[south] soilsense/south/health <- {'batt': 3257, 'rssi': -34, 'up': 2617, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.484375}
+[south] soilsense/south/env <- {'t': 24.8125}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 25.390625}
+[north] soilsense/north/health <- {'batt': 3268, 'rssi': -36, 'up': 1932, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.796875}
+[south] soilsense/south/env <- {'t': 24.171875}
+[south] soilsense/south/health <- {'batt': 3256, 'rssi': -30, 'up': 2677, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.671875}
+[north] soilsense/north/env <- {'t': 24.0}
+[south] soilsense/south/env <- {'t': 24.171875}
+[south] soilsense/south/env <- {'t': 24.671875}
+[south] soilsense/south/env <- {'t': 25.21875}
+[north] soilsense/north/health <- {'batt': 3267, 'rssi': -37, 'up': 1992, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.578125}
+[south] soilsense/south/env <- {'t': 23.75}
+[south] soilsense/south/health <- {'batt': 3255, 'rssi': -28, 'up': 2737, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.34375}
+[south] soilsense/south/env <- {'t': 24.96875}
+[south] soilsense/south/env <- {'t': 25.59375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3266, 'rssi': -37, 'up': 2052, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.828125}
+[south] soilsense/south/env <- {'t': 24.25}
+[south] soilsense/south/health <- {'batt': 3254, 'rssi': -28, 'up': 2797, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.703125}
+[south] soilsense/south/env <- {'t': 24.421875}
+[south] soilsense/south/env <- {'t': 25.09375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3265, 'rssi': -39, 'up': 2112, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.546875}
+[south] soilsense/south/env <- {'t': 23.984375}
+[south] soilsense/south/health <- {'batt': 3253, 'rssi': -28, 'up': 2857, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.4375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.625}
+[south] soilsense/south/env <- {'t': 25.171875}
+[north] soilsense/north/health <- {'batt': 3264, 'rssi': -41, 'up': 2172, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.578125}
+[south] soilsense/south/env <- {'t': 23.9375}
+[south] soilsense/south/health <- {'batt': 3252, 'rssi': -29, 'up': 2917, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.65625}
+[south] soilsense/south/env <- {'t': 25.234375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3263, 'rssi': -42, 'up': 2232, 'hsfail': 4, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.34375}
+[south] soilsense/south/env <- {'t': 23.84375}
+[south] soilsense/south/health <- {'batt': 3251, 'rssi': -28, 'up': 2977, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.375}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 159 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3298, 'rssi': -41, 'up': 135, 'hsfail': 1, 'ver': '1.0.0'}
+[south] no notification for 150 s: registering again
+[south] session up, handshake 218 ms
+[south] soilsense/south/env <- {'t': 23.875}
+[south] soilsense/south/health <- {'batt': 3299, 'rssi': -31, 'up': 97, 'hsfail': 1, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.125}
+[south] soilsense/south/env <- {'t': 24.375}
+[north] soilsense/north/health <- {'batt': 3297, 'rssi': -41, 'up': 196, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.984375}
+[north] soilsense/north/health <- {'batt': 3297, 'rssi': -41, 'up': 196, 'hsfail': 1, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.359375}
+[south] soilsense/south/env <- {'t': 23.734375}
+[south] soilsense/south/health <- {'batt': 3298, 'rssi': -33, 'up': 157, 'hsfail': 1, 'ver': '1.0.0'}
+[north] no notification for 150 s: registering again
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] no notification for 150 s: registering again
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] session up, handshake 4320 ms
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/health <- {'batt': 3295, 'rssi': -38, 'up': 328, 'hsfail': 0, 'ver': '1.0.0'}
+[south] session up, handshake 1381 ms
+[south] soilsense/south/env <- {'t': 25.28125}
+[south] soilsense/south/health <- {'batt': 3290, 'rssi': -39, 'up': 610, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.53125}
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/health <- {'batt': 3294, 'rssi': -38, 'up': 388, 'hsfail': 0, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/health <- {'batt': 3293, 'rssi': -36, 'up': 448, 'hsfail': 0, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0}
+[south] no notification for 150 s: registering again
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/health <- {'batt': 3292, 'rssi': -127, 'up': 509, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] session up, handshake 1347 ms
+[south] soilsense/south/env <- {'t': 23.65625}
+[south] soilsense/south/health <- {'batt': 3287, 'rssi': -34, 'up': 821, 'hsfail': 0, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0}
+[south] soilsense/south/env <- {'t': 24.21875}
+[north] soilsense/north/health <- {'batt': 3291, 'rssi': -35, 'up': 569, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.875}
+[south] soilsense/south/env <- {'t': 25.453125}
+[south] soilsense/south/env <- {'t': 24.9375}
+[south] soilsense/south/env <- {'t': 24.390625}
+[north] soilsense/north/env <- {'t': 24.0}
+[south] soilsense/south/env <- {'t': 23.84375}
+[south] soilsense/south/health <- {'batt': 3286, 'rssi': -34, 'up': 881, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.359375}
+[north] soilsense/north/health <- {'batt': 3290, 'rssi': -36, 'up': 629, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 25.046875}
+[south] soilsense/south/env <- {'t': 25.578125}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 25.03125}
+[south] soilsense/south/env <- {'t': 24.34375}
+[south] soilsense/south/env <- {'t': 23.75}
+[south] soilsense/south/health <- {'batt': 3285, 'rssi': -34, 'up': 942, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.34375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3289, 'rssi': -35, 'up': 689, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.953125}
+[south] soilsense/south/env <- {'t': 25.5625}
+[south] soilsense/south/env <- {'t': 25.015625}
+[south] soilsense/south/env <- {'t': 24.484375}
+[south] soilsense/south/env <- {'t': 23.96875}
+[south] soilsense/south/health <- {'batt': 3284, 'rssi': -34, 'up': 1002, 'hsfail': 0, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0}
+[south] soilsense/south/env <- {'t': 24.484375}
+[north] soilsense/north/health <- {'batt': 3288, 'rssi': -36, 'up': 749, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 25.03125}
+[south] soilsense/south/env <- {'t': 25.5625}
+[south] soilsense/south/env <- {'t': 25.0}
+[south] soilsense/south/env <- {'t': 24.359375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 23.84375}
+[south] soilsense/south/health <- {'batt': 3283, 'rssi': -38, 'up': 1062, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.390625}
+[north] soilsense/north/health <- {'batt': 3287, 'rssi': -36, 'up': 809, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 25.03125}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.4375}
+[south] soilsense/south/env <- {'t': 23.828125}
+[south] soilsense/south/health <- {'batt': 3282, 'rssi': -45, 'up': 1122, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.4375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3286, 'rssi': -36, 'up': 869, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 25.203125}
+[south] soilsense/south/env <- {'t': 24.453125}
+[south] soilsense/south/env <- {'t': 23.9375}
+[south] soilsense/south/health <- {'batt': 3281, 'rssi': -49, 'up': 1182, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.4375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.09375}
+[north] soilsense/north/health <- {'batt': 3285, 'rssi': -35, 'up': 929, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.75}
+[south] soilsense/south/env <- {'t': 25.265625}
+[south] soilsense/south/env <- {'t': 24.734375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.125}
+[south] soilsense/south/env <- {'t': 23.578125}
+[south] soilsense/south/health <- {'batt': 3280, 'rssi': -42, 'up': 1242, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3284, 'rssi': -37, 'up': 989, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.75}
+[south] soilsense/south/env <- {'t': 25.34375}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.765625}
+[south] soilsense/south/env <- {'t': 24.109375}
+[south] soilsense/south/env <- {'t': 23.53125}
+[south] soilsense/south/health <- {'batt': 3279, 'rssi': -39, 'up': 1302, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.171875}
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/health <- {'batt': 3283, 'rssi': -38, 'up': 1049, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.765625}
+[south] soilsense/south/env <- {'t': 25.375}
+[south] soilsense/south/env <- {'t': 24.8125}
+[south] soilsense/south/env <- {'t': 24.1875}
+[south] soilsense/south/env <- {'t': 23.609375}
+[south] soilsense/south/health <- {'batt': 3278, 'rssi': -37, 'up': 1362, 'hsfail': 0, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0625}
+[south] soilsense/south/env <- {'t': 24.28125}
+[north] soilsense/north/health <- {'batt': 3282, 'rssi': -39, 'up': 1109, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 24.921875}
+[south] soilsense/south/env <- {'t': 25.453125}
+[south] soilsense/south/env <- {'t': 24.90625}
+[north] soilsense/north/env <- {'t': 24.0}
+[south] soilsense/south/env <- {'t': 24.140625}
+[south] soilsense/south/health <- {'batt': 3277, 'rssi': -39, 'up': 1422, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 23.515625}
+[south] soilsense/south/env <- {'t': 24.25}
+[north] soilsense/north/health <- {'batt': 3281, 'rssi': -39, 'up': 1169, 'hsfail': 0, 'ver': '1.0.0'}
+[south] soilsense/south/env <- {'t': 25.0625}
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -40, 'up': 1229, 'hsfail': 0, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -40, 'up': 1289, 'hsfail': 0, 'ver': '1.0.0'}
+[north] soilsense/north/env <- {'t': 24.0}
+[south] no notification for 150 s: registering again
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/health <- {'batt': 3278, 'rssi': -40, 'up': 1349, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 24.0}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 24.0}
+[north] soilsense/north/health <- {'batt': 3277, 'rssi': -40, 'up': 1409, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 24.0}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/health <- {'batt': 3276, 'rssi': -42, 'up': 1470, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 24.0}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/health <- {'batt': 3275, 'rssi': -44, 'up': 1530, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.9375}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.9375}
+[north] soilsense/north/health <- {'batt': 3274, 'rssi': -45, 'up': 1590, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.875}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/health <- {'batt': 3273, 'rssi': -45, 'up': 1650, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.875}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/health <- {'batt': 3272, 'rssi': -46, 'up': 1710, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.875}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.875}
+[north] soilsense/north/health <- {'batt': 3271, 'rssi': -45, 'up': 1770, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.9375}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/health <- {'batt': 3270, 'rssi': -45, 'up': 1830, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.875}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/health <- {'batt': 3269, 'rssi': -45, 'up': 1890, 'hsfail': 0, 'ver': '1.0.0'}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 23.875}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] no notification for 150 s: registering again
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+t in 60 s
+uart:~$ uart:~$ [00:13:44.385,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 11]
+uart:~$ uart:~$ [00:14:29.432,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 12]
+uart:~$ [00:14:29.436,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:15:14.479,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 13]
+uart:~$ uart:~$ [00:15:29.498,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:15:59.526,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 14]
+uart:~$ uart:~$ [00:16:29.560,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:16:44.573,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 15]
+uart:~$ uart:~$ [00:17:29.619,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 16]
+uart:~$ [00:17:29.624,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:18:14.665,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 17]
+uart:~$ uart:~$ [00:18:29.686,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:18:59.712,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 18]
+uart:~$ uart:~$ [00:19:29.748,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:19:44.759,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 19]
+uart:~$ uart:~$ [00:20:29.805,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 20]
+uart:~$ [00:20:29.810,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:21:14.853,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 21]
+uart:~$ uart:~$ [00:21:29.872,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:21:59.900,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 22]
+uart:~$ uart:~$ [00:22:29.934,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:22:44.947,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 23]
+uart:~$ uart:~$ [00:22:57.477,000] <wrn> DS18B20: CRC does not match
+uart:~$ [00:22:57.477,000] <wrn> reading: Read failed (-5) after 763148 us
+uart:~$ uart:~$ [00:23:29.994,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 24]
+uart:~$ [00:23:29.998,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:24:15.041,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 25]
+uart:~$ uart:~$ [00:24:30.060,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:25:00.088,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 26]
+uart:~$ uart:~$ [00:25:30.122,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:25:45.135,000] <inf> env_temp: notify (heartbeat, CON): T=23.94 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 27]
+uart:~$ uart:~$ [00:26:30.182,000] <inf> env_temp: notify (heartbeat, CON): T=23.94 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 28]
+uart:~$ [00:26:30.186,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:27:15.229,000] <inf> env_temp: notify (heartbeat, CON): T=23.88 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 29]
+uart:~$ uart:~$ [00:27:30.248,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:28:00.276,000] <inf> env_temp: notify (heartbeat, CON): T=23.88 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 30]
+uart:~$ uart:~$ [00:28:30.310,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:28:45.323,000] <inf> env_temp: notify (heartbeat, CON): T=23.88 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 31]
+uart:~$ uart:~$ [00:29:30.370,000] <inf> env_temp: notify (heartbeat, CON): T=23.88 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 32]
+uart:~$ [00:29:30.374,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:30:15.417,000] <inf> env_temp: notify (heartbeat, CON): T=23.94 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 33]
+uart:~$ uart:~$ [00:30:30.436,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:31:00.464,000] <inf> env_temp: notify (heartbeat, CON): T=23.88 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 34]
+uart:~$ uart:~$ [00:31:30.498,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:31:45.511,000] <inf> env_temp: notify (heartbeat, CON): T=23.88 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 35]
+uart:~$ uart:~$ [00:32:30.558,000] <inf> env_temp: notify (heartbeat, CON): T=23.88 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 36]
+uart:~$ [00:32:30.562,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$ [00:33:15.604,000] <inf> env_temp: notify (heartbeat, CON): T=23.88 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 37]
+uart:~$ uart:~$ [00:33:30.624,000] <inf> health: notify /sys/health (CON): CoAP 55 B, next in 60 s
+uart:~$ uart:~$

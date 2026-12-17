@@ -1,0 +1,308 @@
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_mqtt_bridge.py --psk <clave-del-equipo> --node north=fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --node south=fda3:d62e:1c20:1:4097:32f4:5c8a:9e6a6a
+[bridge] publishing to localhost:1883 under soilsense/#
+[south] session up, handshake 415 ms
+[south] soilsense/south/env <- {'t': 25.390625}
+[south] soilsense/south/health <- {'batt': 3270, 'rssi': -32, 'up': 1818, 'hsfail': 0}
+[north] session up, handshake 1297 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3283, 'rssi': -43, 'up': 1027, 'hsfail': 0}
+[south] soilsense/south/env <- {'t': 24.828125}
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3282, 'rssi': -42, 'up': 1088, 'hsfail': 0}
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3281, 'rssi': -42, 'up': 1148, 'hsfail': 0}
+[north] soilsense/north/env <- {'t': 24.125}
+[south] no notification for 150 s: registering again
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1208, 'hsfail': 0}
+Terminado                  python3 tools/coap_mqtt_bridge.py --psk <clave-del-equipo> --node north=fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --node south=fda3:d62e:1c20:1:4097:32f4:5c8a:9e6a
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design$ python3 tools/coap_mqtt_bridge.py --psk <clave-del-equipo> --node north=fda3:d62e:1c20:1:78b8:3ff3:d604:f49f --node south=fda3:d62e:1c20:1:4097:32f4:5c8a:9e6a
+[bridge] publishing to localhost:1883 under soilsense/#
+[north] session up, handshake 518 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1231, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 163 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1231, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 160 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1232, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 154 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1232, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 172 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1232, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 159 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1232, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 168 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1233, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 160 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1233, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 159 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1233, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 197 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1233, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 161 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1234, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] session up, handshake 7596 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1241, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 161 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1242, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 166 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1242, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 162 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1242, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 157 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1242, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 179 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1243, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 234 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1243, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 162 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1243, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 159 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1243, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 159 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1244, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 1212 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1245, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 160 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1245, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 181 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1246, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 301 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1246, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 296 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1247, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 263 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1247, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 172 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1248, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 216 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1248, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 260 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1248, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 254 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1248, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 1267 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1250, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 273 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1250, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 1299 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1252, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 1298 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1253, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 313 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1253, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 265 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1254, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 212 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1254, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 270 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1254, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 272 ms
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1255, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 266 ms
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1255, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 159 ms
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1258, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 273 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1258, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 285 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1259, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 206 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1259, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 296 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3280, 'rssi': -42, 'up': 1259, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 233 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1260, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 206 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1260, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 223 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1263, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 265 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1263, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 1246 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1265, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 217 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1265, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 264 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1265, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 275 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1266, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 262 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1266, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 272 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1266, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 171 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1267, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 161 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1267, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 161 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1267, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 156 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1267, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 156 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1268, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 158 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1268, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 164 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1268, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 194 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1268, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 163 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1269, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 187 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1269, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 200 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1269, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 161 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1269, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 160 ms
+[north] soilsense/north/env <- {'t': 24.125}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1270, 'hsfail': 0}
+[north] no notification for 150 s: registering again
+[north] session up, handshake 1150 ms
+[north] soilsense/north/env <- {'t': 24.0625}
+[north] soilsense/north/health <- {'batt': 3279, 'rssi': -42, 'up': 1274, 'hsfail': 0}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[north] soilsense/north/env <- {'t': 24.125}
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+[south] handshake timed out after 10 s (wrong key, or server unreachable); retrying in 10 s
+

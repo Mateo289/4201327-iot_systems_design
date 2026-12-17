@@ -1,0 +1,464 @@
+Script iniciado en 2026-12-15 17:17:27-05:00 [TERM="xterm-256color" TTY="/dev/pts/6" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab7_telemetry$ source ~/zephyrproject/env.shteo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab7_telemetry$ source ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab7_telemetry$ cd ~/4201327-iot_systems_design/firmware/lab7_telemetry/build_scd ~/4201327-iot_systems_design/firmware/lab7_telemetry/build_s
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab7_telemetry/build_s$ west espressif monitor -p /dev/ttyACM0west espressif monitor -p /dev/ttyACM0
+--- idf_monitor on /dev/ttyACM0 115200 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+0:00:00.078,000] <inf> ieee802154_esESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200edba
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3b44
+SHA-256 comparison failed:
+Calculated: ea820fe96c08b2bf20129487a27e05373d3d7ab5277cdeb3702ce2c4e30081b8
+Expected: 00000000b0940000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 17:16:28
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12fc8h ( 77768)
+I (boot): DRAM	: lma=00012ff0h vma=40812fe0h size=03b44h ( 15172)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0f1c4h ( 61892)
+I (boot): IROM	: lma=00030000h vma=42000000h size=6e800h (452608)
+I (boot): libc heap size 271 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+uart:~$ [00:00:00.076,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+uart:~$ [00:00:00.089,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+uart:~$ [00:00:00.089,000] <inf> fs_nvs: alloc wra: 1, c60
+uart:~$ [00:00:00.089,000] <inf> fs_nvs: data wra: 1, 840
+uart:~$ [00:00:00.652,000] <inf> ieee802154_esp32: Iface initialized
+uart:~$ ***** delaying boot 1500ms (per build configuration) *****
+uart:~$ *** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+uart:~$ WARNING: Using a potentially insecure PSA ITS encryption key provider.
+uart:~$ [00:00:02.153,000] <wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.
+uart:~$ [00:00:02.154,000] <inf> lab7_telemetry: SoilSense node ready: CoAPS /env/temp (ds18b20), /act/valve and /sys/health on UDP 5684, PSK identity "soilsense-pilot". OpenThread commands start with "ot".
+uart:~$ [00:00:02.154,000] <inf> reading: Reading ds18b20 every 2 s
+uart:~$ uart:~$ ot ifconfig up
+Done
+uart:~$ ot thread start
+Done
+uart:~$ [00:00:21.716,000] <inf> lab7_telemetry: Thread role: detached
+uart:~$ uart:~$ [00:00:50.572,000] <inf> lab7_telemetry: Thread role: child
+uart:~$ uart:~$ [00:00:54.451,000] <inf> lab7_telemetry: Thread role: router
+uart:~$ uart:~$ health
+batt:   3299 mV (simulated)
+rssi:   -41 dBm
+up:     62 s
+hsfail: 0 failed DTLS handshakes
+period: 60 s
+uart:~$ ot ipaddr
+fde5:9930:380c:6952:0:ff:fe00:cc00
+fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b
+fe80:0:0:0:fce6:2157:2f23:bda8
+Done
+uart:~$ [00:06:15.822,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:12:00.928,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378 (observe): 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ [00:12:00.964,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378 (observe): 2.05, CoAP 45 B
+uart:~$ uart:~$ [00:12:46.918,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 1]
+uart:~$ uart:~$ [00:13:01.938,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:13:31.965,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 2]
+uart:~$ uart:~$ [00:14:02.000,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:14:17.012,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 3]
+uart:~$ uart:~$ [00:15:02.058,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 4]
+uart:~$ [00:15:02.063,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:15:47.107,000] <inf> env_temp: notify (heartbeat, CON): T=24.19 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 5]
+uart:~$ uart:~$ [00:16:02.126,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:16:32.153,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 6]
+uart:~$ uart:~$ [00:17:02.188,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:17:07.523,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378 (observe): 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:17:07.563,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378 (observe): 2.05, CoAP 45 B
+uart:~$ uart:~$ [00:17:53.236,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 7]
+uart:~$ uart:~$ [00:18:08.257,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:18:38.283,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 8]
+uart:~$ uart:~$ [00:19:08.320,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:19:22.953,000] <inf> lab7_telemetry: Thread role: leader
+uart:~$ [00:19:23.330,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 9]
+uart:~$ uart:~$ [00:20:08.377,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 10]
+uart:~$ [00:20:08.478,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:20:31.673,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:31.717,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:31.919,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:31.962,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:32.165,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:32.204,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:32.396,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:32.432,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:32.642,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:32.680,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:32.877,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:32.918,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:33.125,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:33.163,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:33.363,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:33.400,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:33.598,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:33.640,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:33.876,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ uart:~$ [00:20:33.928,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:34.133,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:34.175,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:20:41.809,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:41.850,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:42.049,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:42.084,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:42.292,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:42.330,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:42.530,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:42.569,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:42.763,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:42.803,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:43.026,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:43.065,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:43.349,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:43.386,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:43.591,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:43.629,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:43.825,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:43.863,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:44.063,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:44.099,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:20:45.348,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:45.382,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:45.707,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:45.751,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:46.090,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:46.261,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:46.602,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:46.639,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:46.996,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:47.034,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:47.339,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:47.586,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:47.805,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:48.012,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:48.277,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:48.312,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:48.617,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:48.653,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:48.948,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:48.989,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:20:50.292,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:50.328,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:50.638,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:50.674,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:20:52.015,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:52.051,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:20:53.391,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:53.426,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 11]
+uart:~$ [00:20:53.433,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:53.790,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:53.826,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:54.128,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:54.169,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:54.420,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:54.457,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:54.764,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:54.802,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:55.112,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.06 C, 0s old, Max-Age 60 (CBOR a16174f94e04)
+uart:~$ [00:20:55.148,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:55.457,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.06 C, 0s old, Max-Age 60 (CBOR a16174f94e04)
+uart:~$ [00:20:55.513,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:55.858,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.06 C, 0s old, Max-Age 60 (CBOR a16174f94e04)
+uart:~$ uart:~$ [00:20:58.489,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:58.799,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:20:58.836,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:59.159,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:59.199,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:20:59.445,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:59.481,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:20:59.837,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:20:59.878,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:00.162,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:00.196,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:00.440,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:00.475,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:00.737,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ uart:~$ [00:21:03.499,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:03.812,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:03.846,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:21:05.132,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:05.168,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:05.424,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:05.464,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:05.765,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:05.800,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:06.113,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ uart:~$ [00:21:06.150,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:06.456,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:06.494,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:06.803,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:06.840,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:07.051,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:07.088,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:21:07.287,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:07.326,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:07.542,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:07.579,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:07.773,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:07.809,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:08.004,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:08.042,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:08.241,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:08.276,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:21:08.477,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:08.516,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:08.549,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ [00:21:08.747,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:08.788,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:08.989,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:09.026,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:09.255,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:09.294,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:21:09.536,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:09.575,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:09.773,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ [00:21:09.809,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ [00:21:10.030,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ [00:21:10.065,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ uart:~$ [00:21:14.136,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378 (observe): 2.05, 24.06 C, 1s old, Max-Age 59 (CBOR a16174f94e04)
+uart:~$ [00:21:14.176,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:21:59.495,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 12]
+uart:~$ uart:~$ [00:22:08.612,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:22:44.543,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 13]
+uart:~$ uart:~$ [00:23:29.589,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 14]
+uart:~$ uart:~$ [00:24:14.635,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 15]
+uart:~$ uart:~$ ot ifconfig up
+Done
+uart:~$ [00:24:59.682,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 16]
+uart:~$ uart:~$ [00:29:06.490,000] <wrn> dtls_stats: DTLS handshake failed (-0x7180), 1 so far
+uart:~$ uart:~$ [00:29:07.504,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 2 so far
+uart:~$ uart:~$ [00:29:09.485,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 3 so far
+uart:~$ uart:~$ [00:29:13.487,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 4 so far
+uart:~$ uart:~$ [00:34:06.174,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378 (observe): 2.05, 24.00 C, 1s old, Max-Age 59 (CBOR a16174f94e00)
+uart:~$ [00:34:06.213,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378 (observe): 2.05, CoAP 45 B
+uart:~$ uart:~$ [00:34:51.274,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 17]
+uart:~$ uart:~$ [00:35:06.390,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:35:36.320,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 18]
+uart:~$ uart:~$ [00:36:06.453,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:36:21.366,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 19]
+uart:~$ uart:~$ [00:36:34.279,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:36:56.338,000] <wrn> dtls_stats: DTLS handshake failed (-0x7180), 5 so far
+uart:~$ uart:~$ [00:36:57.389,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 6 so far
+uart:~$ uart:~$ [00:36:59.448,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 7 so far
+uart:~$ uart:~$ [00:37:03.402,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 8 so far
+uart:~$ uart:~$ [00:37:06.413,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 20]
+uart:~$ [00:37:06.514,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:37:51.459,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 21]
+uart:~$ uart:~$ [00:38:06.576,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:38:36.505,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 22]
+uart:~$ uart:~$ [00:39:06.637,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:39:21.551,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 23]
+uart:~$ uart:~$ [00:40:06.597,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 24]
+uart:~$ [00:40:06.698,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:40:51.643,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 25]
+uart:~$ uart:~$ [00:41:06.760,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:41:12.263,000] <wrn> dtls_stats: DTLS handshake failed (-0x7180), 9 so far
+uart:~$ [00:41:13.257,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 10 so far
+uart:~$ uart:~$ [00:41:15.262,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 11 so far
+uart:~$ uart:~$ [00:41:19.262,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 12 so far
+uart:~$ uart:~$ [00:41:36.689,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 26]
+uart:~$ uart:~$ [00:42:06.821,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:42:21.736,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 27]
+uart:~$ uart:~$ [00:43:06.782,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 28]
+uart:~$ [00:43:06.882,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:43:51.828,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.06 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 29]
+uart:~$ uart:~$ [00:44:06.944,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:44:36.875,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 30]
+uart:~$ uart:~$ [00:45:07.006,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:45:21.921,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 31]
+uart:~$ uart:~$ [00:46:06.967,000] <inf> env_temp: notify (heartbeat, CON): T=24.00 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 32]
+uart:~$ [00:46:07.067,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:46:52.013,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 33]
+uart:~$ uart:~$ [00:47:07.128,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:47:37.059,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 34]
+uart:~$ uart:~$ [00:48:07.190,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:48:22.106,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 35]
+uart:~$ uart:~$ [00:49:07.152,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 36]
+uart:~$ [00:49:07.251,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:49:52.198,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 37]
+uart:~$ uart:~$ [00:50:07.313,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:50:37.244,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 38]
+uart:~$ uart:~$ [00:51:07.375,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:51:22.290,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 39]
+uart:~$ uart:~$ [00:52:07.336,000] <inf> env_temp: notify (heartbeat, CON): T=24.06 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 40]
+uart:~$ [00:52:07.436,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:52:52.382,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.06 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 41]
+uart:~$ uart:~$ [00:53:07.497,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:53:37.428,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 42]
+uart:~$ uart:~$ [00:54:07.558,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:54:22.474,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 43]
+uart:~$ uart:~$ [00:55:07.521,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 44]
+uart:~$ [00:55:07.619,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:55:52.568,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 45]
+uart:~$ uart:~$ [00:56:07.681,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:56:37.614,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 46]
+uart:~$ uart:~$ [00:57:07.742,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:57:22.661,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 47]
+uart:~$ uart:~$ [00:58:07.708,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 0s old, CoAP 21 B [threshold 0, heartbeat 48]
+uart:~$ [00:58:07.803,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:58:52.754,000] <inf> env_temp: notify (heartbeat, CON): T=24.12 C, delta=0.00 C, 45s since last, reading 1s old, CoAP 21 B [threshold 0, heartbeat 49]
+uart:~$ uart:~$ [00:59:07.864,000] <inf> health: notify /sys/health (CON): CoAP 45 B, next in 60 s
+uart:~$ uart:~$ [00:59:12.260,000] <wrn> dtls_stats: DTLS handshake failed (-0x7180), 13 so far
+uart:~$ [00:59:13.260,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 14 so far
+uart:~$ uart:~$ [00:59:15.259,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 15 so far
+uart:~$ uart:~$ [00:59:19.263,000] <wrn> dtls_stats: DTLS handshake failed (-0x7700), 16 so far
+uart:~$ uart:~$ [00:59:20.530,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 1s old, Max-Age 59 (CBOR a16174f94e0c)
+uart:~$ [00:59:20.579,000] <inf> health: GET /sys/health from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, CoAP 43 B
+uart:~$ uart:~$ [00:59:32.211,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 1s old, Max-Age 59 (CBOR a16174f94e0c)
+uart:~$ uart:~$ [00:59:33.681,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:35.105,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:36.633,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:38.023,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:39.827,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:41.240,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:42.684,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)uart:~$ uart:~$ [00:59:44.114,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:45.503,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:46.977,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:48.616,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:50.097,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:51.488,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:52.881,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:54.354,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:55.785,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 0s old, Max-Age 60 (CBOR a16174f94e08)
+uart:~$ uart:~$ [00:59:57.219,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ uart:~$ [00:59:58.669,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 1s old, Max-Age 59 (CBOR a16174f94e0c)
+uart:~$ uart:~$ [01:00:00.060,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.12 C, 1s old, Max-Age 59 (CBOR a16174f94e08)
+uart:~$ uart:~$ [01:00:12.524,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 1s old, Max-Age 59 (CBOR a16174f94e0c)
+uart:~$ [01:00:12.658,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 1s old, Max-Age 59 (CBOR a16174f94e0c)
+uart:~$ [01:00:12.864,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 1s old, Max-Age 59 (CBOR a16174f94e0c)
+uart:~$ [01:00:13.028,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ [01:00:13.065,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ [01:00:13.442,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ [01:00:13.479,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ uart:~$ uart:~$ [01:00:13.690,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ [01:00:13.788,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ [01:00:13.891,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 0s old, Max-Age 60 (CBOR a16174f94e0c)
+uart:~$ [01:00:14.332,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 1s old, Max-Age 59 (CBOR a16174f94e0c)
+uart:~$ [01:00:14.504,000] <inf> env_temp: GET /env/temp from 2803:1800:133f:38ae:edd2:e370:c992:9378: 2.05, 24.19 C, 1s old, Max-Age 59 (CBOR a16174f94e0c)
+uart:~$ uart:~$ uart:~$ ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x4 (DOWNLOAD(USB/UART0/SDIO_FEI_FEO))
+Saved PC:0x4200edba
+waiting for download
+� �� �� �� �� �� �� �� ��� �� �� �� �� �� �� �� �� �� �� ��� �ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x4 (DOWNLOAD(USB/UART0/SDIO_FEI_FEO))
+Saved PC:0x400228dc
+waiting for download
+�ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x4 (DOWNLOAD(USB/UART0/SDIO_FEI_FEO))
+Saved PC:0x40022ef0
+waiting for download
+device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+Waiting for the device to reconnect
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x400228dc
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3b44
+SHA-256 comparison failed:
+Calculated: ea820fe96c08b2bf20129487a27e05373d3d7ab5277cdeb3702ce2c4e30081b8
+Expected: 00000000b0940000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 17:16:28
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12fc8h ( 77768)
+I (boot): DRAM	: lma=00012ff0h vma=40812fe0h size=03b44h ( 15172)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0f1c4h ( 61892)
+I (boot): IROM	: lma=00030000h vma=42000000h size=6e800h (452608)
+I (boot): libc heap size 271 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+HWaiting for the device to reconnect
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200edba
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3b44
+SHA-256 comparison failed:
+Calculated: ea820fe96c08b2bf20129487a27e05373d3d7ab5277cdeb3702ce2c4e30081b8
+Expected: 00000000b0940000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 17:16:28
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12fc8h ( 77768)
+I (boot): DRAM	: lma=00012ff0h vma=40812fe0h size=03b44h ( 15172)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0f1c4h ( 61892)
+I (boot): IROM	: lma=00030000h vma=42000000h size=6e800h (452608)
+I (boot): libc heap size 271 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[00:00:00.078,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+uart:~$ $ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[00:00:00.089,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+uart:~$ $ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[00:00:00.089,000] <inf> fs_nvs: alloc wra: 1, be0
+uart:~$ $ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[00:00:00.089,000] <inf> fs_nvs: data wra: 1, 96c
+device reports readiness to read but returned no data (device disconnected or multiple access on port?)
+uart:~$ $ UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU[1D$ UUUWaiting for the device to reconnect
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4002f476
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x12fc8
+load:0x40812fe0,len:0x3b44
+SHA-256 comparison failed:
+Calculated: ea820fe96c08b2bf20129487a27e05373d3d7ab5277cdeb3702ce2c4e30081b8
+Expected: 00000000b0940000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 17:16:28
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=12fc8h ( 77768)
+I (boot): DRAM	: lma=00012ff0h vma=40812fe0h size=03b44h ( 15172)
+I (boot): DROM	: lma=00020000h vma=42800000h size=0f1c4h ( 61892)
+I (boot): IROM	: lma=00030000h vma=42000000h size=6e800h (452608)
+I (boot): libc heap size 271 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+uart:~$ [00:00:00.080,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+uart:~$ [00:00:00.090,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+uart:~$ [00:00:00.090,000] <inf> fs_nvs: alloc wra: 1, bd0
+uart:~$ [00:00:00.090,000] <inf> fs_nvs: data wra: 1, 9cc
+uart:~$ [00:00:00.781,000] <inf> ieee802154_esp32: Iface initialized
+uart:~$ ***** delaying boot 1500ms (per build configuration) *****
+uart:~$ *** Booting Zephyr OS build v4.4.0-13939-g2f0bc11264a8 (delayed boot 1500ms) ***
+uart:~$ WARNING: Using a potentially insecure PSA ITS encryption key provider.
+uart:~$ [00:00:02.281,000] <wrn> secure_storage: Using a potentially insecure PSA ITS encryption key provider.
+uart:~$ [00:00:02.282,000] <inf> lab7_telemetry: SoilSense node ready: CoAPS /env/temp (ds18b20), /act/valve and /sys/health on UDP 5684, PSK identity "soilsense-pilot". OpenThread commands start with "ot".
+uart:~$ [00:00:02.283,000] <inf> reading: Reading ds18b20 every 2 s
+uart:~$ uart:~$
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab7_telemetry/build_s$

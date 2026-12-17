@@ -1,0 +1,142 @@
+Script iniciado en 2026-12-15 14:00:43-05:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="88" LINES="26"]
+teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors$ source ~/zephyrproject/env.shteo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors$ source ~/zephyrproject/env.sh
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors$  cd ~/4201327-iot_systems_design/firmware/lab4_sensors/build_ccd ~/4201327-iot_systems_design/firmware/lab4_sensors/build_c
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors/build_c$ ls /dev/ttyACM*ls /dev/ttyACM*
+/dev/ttyACM0
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors/build_c$ west espressif monitor -p /dev/ttyACM0west espressif monitor -p /dev/ttyACM0
+--- idf_monitor on /dev/ttyACM0 115200 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x15 (USB_UART_HPSYS),boot:0x7c (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200e446
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x13558
+load:0x40813570,len:0x496c
+SHA-256 comparison failed:
+Calculated: 383ab7768f268e33990f92da748e3a8450628a77ce32f730e684c68e70c54194
+Expected: 0000000000810000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 10:18:57
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=13558h ( 79192)
+I (boot): DRAM	: lma=00013580h vma=40813570h size=0496ch ( 18796)
+I (boot): DROM	: lma=00020000h vma=42070000h size=0e7c4h ( 59332)
+I (boot): IROM	: lma=00030000h vma=42000000h size=67a10h (424464)
+I (boot): libc heap size 303 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+uart:~$ [00:00:00.075,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+uart:~$ [00:00:00.084,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+uart:~$ [00:00:00.084,000] <inf> fs_nvs: alloc wra: 0, c28
+uart:~$ [00:00:00.084,000] <inf> fs_nvs: data wra: 0, bf4
+uart:~$ uart:~$ [00:00:00.900,000] <inf> ieee802154_esp32: Iface initialized
+uart:~$ ***** delaying boot 1500ms (per build configuration) *****
+uart:~$ *** Booting Zephyr OS build v4.5.0-rc3 (delayed boot 1500ms) ***
+uart:~$ WARNING: Using an insecure PSA ITS encryption key provider.
+uart:~$ [00:00:02.400,000] <wrn> secure_storage: Using an insecure PSA ITS encryption key provider.
+uart:~$ [00:00:02.402,000] <inf> lab4_sensors: SoilSense node ready: CoAP /env/temp (dht22) and /act/valve on UDP 5683. OpenThread commands start with "ot".
+uart:~$ [00:00:02.402,000] <inf> reading: Reading dht22 every 2 s
+uart:~$ [00:00:02.420,000] <wrn> reading: Read failed (-5) after 18157 us
+uart:~$ uart:~$ [00:00:04.420,000] <wrn> reading: Read failed (-5) after 18117 us
+uart:~$ uart:~$ [00:00:06.420,000] <err> reading: Sensor lost: 3 failed reads in a row; retrying every 2 s
+uart:~$ uart:~$ # Lab 5 Tarea C
+#: command not found
+uart:~$ ot factoryreset
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0xc (SW_CPU),boot:0x7c (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200e446
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0x13558
+load:0x40813570,len:0x496c
+SHA-256 comparison failed:
+Calculated: 383ab7768f268e33990f92da748e3a8450628a77ce32f730e684c68e70c54194
+Expected: 0000000000810000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x40800294
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 15 2026 10:18:57
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=13558h ( 79192)
+I (boot): DRAM	: lma=00013580h vma=40813570h size=0496ch ( 18796)
+I (boot): DROM	: lma=00020000h vma=42070000h size=0e7c4h ( 59332)
+I (boot): IROM	: lma=00030000h vma=42000000h size=67a10h (424464)
+I (boot): libc heap size 303 kB.
+I (spi_flash): detected chip: boya
+I (spi_flash): flash io: dio
+E (spi_flash): Detected size(4096k) smaller than the size in the binary image header(8192k). Probe failed.
+PHY: libbtbb version: e4897a5, Apr 10 2026, 13:53:26
+uart:~$ [00:00:00.075,000] <inf> ieee802154_esp32: IEEE 802154 radio initialized
+uart:~$ [00:00:00.098,000] <inf> fs_nvs: 8 Sectors of 4096 bytes
+uart:~$ [00:00:00.098,000] <inf> fs_nvs: alloc wra: 1, f18
+uart:~$ [00:00:00.098,000] <inf> fs_nvs: data wra: 1, 80
+uart:~$ uart:~$ [00:00:00.117,000] <inf> ieee802154_esp32: Iface initialized
+uart:~$ ***** delaying boot 1500ms (per build configuration) *****
+uart:~$ *** Booting Zephyr OS build v4.5.0-rc3 (delayed boot 1500ms) ***
+uart:~$ WARNING: Using an insecure PSA ITS encryption key provider.
+uart:~$ [00:00:01.617,000] <wrn> secure_storage: Using an insecure PSA ITS encryption key provider.
+uart:~$ [00:00:01.618,000] <inf> lab4_sensors: SoilSense node ready: CoAP /env/temp (dht22) and /act/valve on UDP 5683. OpenThread commands start with "ot".
+uart:~$ [00:00:01.618,000] <inf> reading: Reading dht22 every 2 s
+uart:~$ [00:00:01.637,000] <wrn> reading: Read failed (-5) after 18157 us
+uart:~$ uart:~$ [00:00:03.636,000] <wrn> reading: Read failed (-5) after 18117 us
+uart:~$ uart:~$ [00:00:05.636,000] <err> reading: Sensor lost: 3 failed reads in a row; retrying every 2 s
+uart:~$ uart:~$ ot dataset set active 0e0800000000000100004a0300000f35060004001fffe002087ee766009e7974230708fde59930380c695205104204302050772bb34fc94c7df3671ec00410655d6ebfb252db4bd4b476d4a2ab4e420c0402a0f7f8000300001901025a17030d536f696c53656e73652d474654
+Done
+uart:~$ ot ifconfig up
+Done
+uart:~$ ot thread start
+Done
+uart:~$ [00:00:34.216,000] <inf> status_led: Thread role: detached
+uart:~$ uart:~$ [00:00:35.482,000] <inf> status_led: Thread role: child
+uart:~$ uart:~$ ot coap start
+Done
+uart:~$ [00:01:05.962,000] <inf> status_led: Thread role: router
+uart:~$ uart:~$ ot ipaddr
+fde5:9930:380c:6952:0:ff:fe00:cc00
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b
+fe80:0:0:0:fce6:2157:2f23:bda8
+Done
+uart:~$ ot netdata show
+Prefixes:
+Routes:
+Services:
+Contexts:
+Commissioning:
+26328 - - -
+Done
+uart:~$ ot netdata showot ipaddrot coap startot thread startot coap startot ipaddr
+fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+fde5:9930:380c:6952:0:ff:fe00:cc00
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b
+fe80:0:0:0:fce6:2157:2f23:bda8
+Done
+uart:~$ ot ipaddr
+fda3:d62e:1c20:1:78b8:3ff3:d604:f49f
+fde5:9930:380c:6952:0:ff:fe00:cc00
+fde5:9930:380c:6952:1032:e7e2:1e0b:4c4b
+fe80:0:0:0:fce6:2157:2f23:bda8
+Done
+uart:~$ soilsense stats
+sensor:    dht22
+last good: none yet
+reads:     1193 in 2384 s: 1193 failed (100.0 %), 0 rejected
+read time: min 18117 us, avg 18135 us, max 18166 us
+now:       1193 failed reads in a row
+uart:~$ ot coap stop
+Done
+uart:~$ [00:42:19.039,000] <inf> valve: PUT /act/valve from 2803:1800:133f:38ae:d3e8:41eb:7433:d903 (CON): OPEN -> 2.04, CoAP 13 B, request 18 B
+uart:~$ uart:~$
+(.venv) teo@teo-HP-Laptop-14-dq2xxx:~/4201327-iot_systems_design/firmware/lab4_sensors/build_c$
